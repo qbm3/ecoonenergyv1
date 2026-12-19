@@ -82,6 +82,20 @@
   }
   .seg:hover { background: rgba(0,0,0,.14); }
   .seg[aria-pressed="true"], .seg[aria-selected="true"] { background: #000; color: #fff; }
+  /* Service tabs: a white frame, active tab black, the rest muted */
+  .ptabs { display: flex; gap: 4px; padding: 5px; border-radius: 10px; background: #fff; width: 100%; }
+  .ptab {
+    flex: 1; min-height: 44px; padding: 0 10px; border-radius: 7px; border: 0; cursor: pointer; background: transparent;
+    font: 500 14px/1.2 var(--font-body); color: #7A7A7A;
+    transition: transform .1s ease-out, background-color .2s ease, color .2s ease;
+  }
+  .ptab:hover { background: #F1F1F1; color: #000; }
+  .ptab[aria-selected="true"] { background: #000; color: #fff; }
+  .ptab:active { transform: scale(.97); }
+  @media (min-width: 640px) {
+    .ptabs { width: auto; }
+    .ptab { flex: none; min-width: 160px; padding: 0 20px; font-size: 15px; }
+  }
   .dseg {
     flex: 1; height: 46px; border-radius: 6px; border: 0; cursor: pointer; background: var(--color-d3);
     font: 500 15px var(--font-body); color: #fff; transition: transform .1s ease-out, background-color .2s ease;
@@ -179,7 +193,7 @@
   .bar.run { animation: none; width: 100%; }
   .row.open .body, .rev.on, dialog.sheet[open] > div { animation: fadein .2s ease both; }
   .zoom, .flink, .media img, .media .tag { transition: none; }
-  .btn:active, .tab:active, .seg:active, .dseg:active, .row-b:active, .sq:active { transform: none; }
+  .btn:active, .tab:active, .seg:active, .dseg:active, .ptab:active, .row-b:active, .sq:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .tab, .btn-gry { background: #555; -webkit-backdrop-filter: none; backdrop-filter: none; }

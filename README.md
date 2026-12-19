@@ -23,7 +23,7 @@ Run `npm run build` before committing so `assets/css/styles.css` matches your ch
 
 At the top of `assets/js/main.js`:
 
-- `WHATSAPP_NUMBER`: digits only, e.g. `2348031234567`. Every WhatsApp and phone link and the number shown in the nav and footer update from this.
+- `WHATSAPP_NUMBER`: digits only (set to `2348165309432`). Every WhatsApp and phone link and the number shown in the nav and footer update from this.
 - `PAYSTACK_PUBLIC_KEY`: your Paystack public key. Until it is set, the "Pay" button sends the booking details to WhatsApp instead.
 - `PRICES` and `DISCOUNT`: draft prices from the planning notes. Confirm before launch.
 
@@ -43,3 +43,7 @@ assets/js/main.js      price card, booking form, service list, slider, reviews, 
 assets/img/            photos, logo, favicon
 assets/icons/          your dot phone and WhatsApp icons (the other dot icons are inline in index.html)
 ```
+
+## Hero video
+
+`assets/video/hero.mp4` loops muted behind the hero, under a 25% black overlay. It is cropped from the source clip to remove the watermark at the bottom. `assets/img/hero-poster.jpg` shows while it loads, and stays still for visitors who turn on reduced motion.

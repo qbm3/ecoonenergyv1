@@ -25,7 +25,7 @@
       <a class="tab flex-1" href="#approach">Our approach <svg class="ico text-[10px] opacity-80" viewBox="0 0 20 12" aria-hidden="true"><use href="#i-chev"/></svg></a>
       <a class="tab flex-1" href="#offer">What we offer <svg class="ico text-[10px] opacity-80" viewBox="0 0 20 12" aria-hidden="true"><use href="#i-chev"/></svg></a>
       <a class="tab flex-1" href="#reviews">Reviews <svg class="ico text-[10px] opacity-80" viewBox="0 0 20 12" aria-hidden="true"><use href="#i-chev"/></svg></a>
-      <a class="tab flex-1" href="#" data-wa data-wa-text="Hi Eco One, I'd like to book a detail.">WhatsApp <span data-wa-label>+234 [000 000 0000]</span> <svg class="ico text-[15px] opacity-80" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <a class="tab flex-1" href="#" data-wa data-wa-text="Hi Eco One, I'd like to book a detail.">WhatsApp <span data-wa-label>+234 816 530 9432</span> <svg class="ico text-[15px] opacity-80" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg></a>
     </nav>
     <span class="flex-1 lg:hidden"></span>
     <a class="btn btn-go !h-[38px] flex-none" href="#book">Book a detail</a>
@@ -46,8 +46,8 @@
 
 <!-- Hero -->
 <section class="relative overflow-hidden min-h-[100svh] lg:min-h-0 lg:h-[940px] flex flex-col">
-  <img src="assets/img/hero-foam-wheel.jpg" alt="A sports car covered in foam during a detail" class="absolute inset-0 size-full object-cover object-[60%_50%]" fetchpriority="high">
-  <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.75)_0%,rgba(0,0,0,.35)_45%,rgba(0,0,0,.1)_100%),linear-gradient(0deg,rgba(0,0,0,.9)_0%,rgba(0,0,0,0)_55%)]"></div>
+  <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true" data-hero-video><source src="assets/video/hero.mp4" type="video/mp4"></video>
+  <div class="absolute inset-0 bg-black/25"></div>
   <div class="wrap relative flex-1 flex flex-col justify-end gap-10 pt-36 pb-6 md:pb-9 lg:pt-[330px]">
     <h1 class="hd text-[clamp(52px,8.9vw,128px)] leading-[.98] tracking-[-.045em] max-w-[900px] lg:mb-auto">Beyond the ordinary wash.</h1>
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
@@ -122,9 +122,10 @@
   <div class="wrap flex flex-col gap-12 lg:gap-16">
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
       <div class="flex flex-col gap-[22px]"><span class="lbl text-[#555]">What we offer</span><h2 class="hd h2">Specialist care for what you drive.</h2></div>
-      <div role="tablist" aria-label="Service type" class="flex gap-1.5 w-full sm:w-auto">
-        <button type="button" role="tab" id="tab-car" class="seg sm:!w-[170px] sm:!flex-none" aria-selected="true" aria-controls="svc-car" data-tab>Car detailing</button>
-        <button type="button" role="tab" id="tab-boat" class="seg sm:!w-[170px] sm:!flex-none" aria-selected="false" aria-controls="svc-boat" data-tab tabindex="-1">Boat detailing</button>
+      <div role="tablist" aria-label="Service type" class="ptabs">
+        <button type="button" role="tab" id="tab-car" class="ptab" aria-selected="true" aria-controls="svc-car" data-tab>Car detailing</button>
+        <button type="button" role="tab" id="tab-boat" class="ptab" aria-selected="false" aria-controls="svc-boat" data-tab tabindex="-1">Boat detailing</button>
+        <button type="button" role="tab" id="tab-power" class="ptab" aria-selected="false" aria-controls="svc-power" data-tab tabindex="-1"><span class="sm:hidden">Mobile power</span><span class="hidden sm:inline">Quiet mobile power</span></button>
       </div>
     </div>
     <div id="svc-car" role="tabpanel" aria-labelledby="tab-car" class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-8 lg:gap-14 items-start" data-group>
@@ -212,9 +213,52 @@
         </div>
       </div>
 
+    <div id="svc-power" role="tabpanel" aria-labelledby="tab-power" class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-8 lg:gap-14 items-start" data-group hidden>
+        <div class="media relative rounded-[18px] overflow-hidden h-[340px] md:h-[480px] lg:h-[600px] bg-[#1a1a1a] lg:order-2">
+          <img class="absolute inset-0 size-full object-cover on" src="assets/img/power-side.jpg" alt="The Eco One van, which carries our battery system" loading="lazy">
+          <div class="tag on absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Shoots and productions</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">Quoted per booking</div></div><img class="absolute inset-0 size-full object-cover" src="assets/img/power-three-quarter.jpg" alt="The Eco One van parked at an outdoor venue" loading="lazy">
+          <div class="tag absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Pop-ups and small events</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">Quoted per booking</div></div><img class="absolute inset-0 size-full object-cover" src="assets/img/power-parked.jpg" alt="The Eco One van with its side door open, ready to work" loading="lazy">
+          <div class="tag absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Power where there is no socket</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">Quoted per booking</div></div>
+        </div>
+        <div class="lg:order-1">
+        <div class="row open">
+          <button type="button" class="row-b" aria-expanded="true" aria-controls="power-b0"><span class="row-t">Shoots and productions</span><span class="hidden sm:inline text-[15px] text-[#555]">Quoted per booking</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <div class="body" id="power-b0">
+            <div class="pb-[26px] flex flex-col gap-[18px]">
+              <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted per booking</p>
+              <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Silent battery power for lights, cameras and monitors. No generator noise on set and no fumes.</p>
+              <a class="btn btn-blk self-start" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+            </div>
+            <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
+          </div>
+        </div><div class="row">
+          <button type="button" class="row-b" aria-expanded="false" aria-controls="power-b1"><span class="row-t">Pop-ups and small events</span><span class="hidden sm:inline text-[15px] text-[#555]">Quoted per booking</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <div class="body" id="power-b1">
+            <div class="pb-[26px] flex flex-col gap-[18px]">
+              <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted per booking</p>
+              <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Clean, quiet power for stalls, sound and lighting at launches, markets and private events.</p>
+              <a class="btn btn-blk self-start" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+            </div>
+            <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
+          </div>
+        </div><div class="row">
+          <button type="button" class="row-b" aria-expanded="false" aria-controls="power-b2"><span class="row-t">Power where there is no socket</span><span class="hidden sm:inline text-[15px] text-[#555]">Quoted per booking</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <div class="body" id="power-b2">
+            <div class="pb-[26px] flex flex-col gap-[18px]">
+              <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted per booking</p>
+              <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Run tools, lights or essentials for a few hours at sites, estates or marinas without a power point.</p>
+              <a class="btn btn-blk self-start" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+            </div>
+            <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
+          </div>
+        </div>
+        <div class="row"></div>
+        </div>
+      </div>
+
     <div class="flex flex-col gap-7 mt-4 lg:mt-10">
       <h3 class="hd text-[30px] md:text-[40px]">More services, coming soon</h3>
-      <ul class="snap scroll-px-5 sm:scroll-px-0 flex sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 overflow-x-auto sm:overflow-visible -mx-5 px-5 sm:mx-0 sm:px-0">
+      <ul class="snap scroll-px-5 sm:scroll-px-0 flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 overflow-x-auto sm:overflow-visible -mx-5 px-5 sm:mx-0 sm:px-0">
         <li class="w-[78%] sm:w-auto flex-none bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[240px] flex flex-col justify-between gap-8 text-white">
           <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sun"/></svg></span><span class="lbl !text-[11px] text-grey">Coming soon</span></div>
           <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em]">Solar panel care</h4><p class="text-sm leading-normal text-grey mt-2.5">Cleaning and a visual condition report for accessible panels.</p></div>
@@ -222,10 +266,6 @@
 <li class="w-[78%] sm:w-auto flex-none bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[240px] flex flex-col justify-between gap-8 text-white">
           <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-glass"/></svg></span><span class="lbl !text-[11px] text-grey">Coming soon</span></div>
           <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em]">Glass and facade cleaning</h4><p class="text-sm leading-normal text-grey mt-2.5">Specialist cleaning for homes, offices and estates.</p></div>
-        </li>
-<li class="w-[78%] sm:w-auto flex-none bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[240px] flex flex-col justify-between gap-8 text-white">
-          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="lbl !text-[11px] text-grey">Coming soon</span></div>
-          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em]">Quiet mobile power</h4><p class="text-sm leading-normal text-grey mt-2.5">Battery power for shoots, pop-ups and small events.</p></div>
         </li>
 <li class="w-[78%] sm:w-auto flex-none bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[240px] flex flex-col justify-between gap-8 text-white">
           <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-pulse"/></svg></span><span class="lbl !text-[11px] text-grey">Coming soon</span></div>
@@ -247,7 +287,7 @@
       <div class="flex flex-col gap-[22px]"><span class="lbl text-silver">Before and after</span><h2 class="hd h2">The detail is in the difference.</h2></div>
       <p class="lead text-silver max-w-[520px]">Drag across to see what a professional detail does that a wash cannot.</p>
     </div>
-    <div class="relative rounded-[18px] overflow-hidden h-[460px] md:h-[560px] lg:h-[680px] bg-[#111]" data-compare style="--pos:50%">
+    <div class="relative overflow-hidden h-[460px] md:h-[560px] lg:h-[680px] bg-[#111]" data-compare style="--pos:50%">
       <img src="assets/img/before-after-wheel.jpg" alt="After: a clean, detailed alloy wheel" class="absolute inset-0 size-full object-cover" loading="lazy">
       <div class="absolute inset-y-0 left-0 w-[var(--pos)] overflow-hidden pointer-events-none">
         <img src="assets/img/before-after-wheel.jpg" alt="" class="absolute top-0 left-0 h-full max-w-none object-cover [filter:brightness(.42)_contrast(.7)_blur(1px)]" data-compare-before loading="lazy">
@@ -377,8 +417,8 @@
         <p class="text-lg md:text-[22px] leading-[1.45]">Premium mobile car and boat care in Ikoyi, Victoria Island and Lekki Phase 1 and 2.</p>
         <a class="btn btn-blk self-start" href="#book">Reserve a detail <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <div class="text-[15px] leading-[1.9] mt-2.5">
-          <a href="#" data-wa class="flex items-center gap-2 hover:underline"><svg class="ico text-[15px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp <span data-wa-label>+234 [000 000 0000]</span></a>
-          <a href="#" data-tel class="flex items-center gap-2 hover:underline"><svg class="ico text-[15px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-wa-label>+234 [000 000 0000]</span></a>
+          <a href="#" data-wa class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp <span data-wa-label>+234 816 530 9432</span></a>
+          <a href="#" data-tel class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-wa-label>+234 816 530 9432</span></a>
           <span class="block">[hello@ecoone.ng]</span>
           <span class="block">Instagram @[handle]</span>
         </div>
@@ -436,8 +476,8 @@
   <symbol id="i-glass" viewBox="0 0 20 20"><circle cx="2" cy="2" r="1.3"/><circle cx="6" cy="2" r="1.3"/><circle cx="10" cy="2" r="1.3"/><circle cx="14" cy="2" r="1.3"/><circle cx="18" cy="2" r="1.3"/><circle cx="2" cy="6" r="1.3"/><circle cx="10" cy="6" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="10" cy="14" r="1.3"/><circle cx="18" cy="14" r="1.3"/><circle cx="2" cy="18" r="1.3"/><circle cx="6" cy="18" r="1.3"/><circle cx="10" cy="18" r="1.3"/><circle cx="14" cy="18" r="1.3"/><circle cx="18" cy="18" r="1.3"/></symbol>
   <symbol id="i-pulse" viewBox="0 0 20 20"><circle cx="14" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="6" cy="14" r="1.3"/></symbol>
   <symbol id="i-ring" viewBox="0 0 20 20"><circle cx="6" cy="2" r="1.3"/><circle cx="10" cy="2" r="1.3"/><circle cx="14" cy="2" r="1.3"/><circle cx="2" cy="6" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="18" cy="14" r="1.3"/><circle cx="6" cy="18" r="1.3"/><circle cx="10" cy="18" r="1.3"/><circle cx="14" cy="18" r="1.3"/></symbol>
-  <symbol id="i-wa" viewBox="0 0 20 20"><circle cx="18.4" cy="9.6" r="1"/><circle cx="17.33" cy="13.6" r="1"/><circle cx="14.4" cy="16.53" r="1"/><circle cx="10.4" cy="17.6" r="1"/><circle cx="2.4" cy="9.6" r="1"/><circle cx="3.47" cy="5.6" r="1"/><circle cx="6.4" cy="2.67" r="1"/><circle cx="10.4" cy="1.6" r="1"/><circle cx="14.4" cy="2.67" r="1"/><circle cx="17.33" cy="5.6" r="1"/><circle cx="2.0" cy="18.2" r="1"/><circle cx="7.6" cy="6.6" r="1"/><circle cx="7.9" cy="10.0" r="1"/><circle cx="10.4" cy="12.6" r="1"/><circle cx="13.6" cy="12.6" r="1"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 20 20"><circle cx="6.4" cy="2.4" r="1"/><circle cx="3.2" cy="3.0" r="1"/><circle cx="7.6" cy="6.0" r="1"/><circle cx="2.4" cy="6.4" r="1"/><circle cx="3.3" cy="9.9" r="1"/><circle cx="5.4" cy="13.1" r="1"/><circle cx="8.4" cy="15.9" r="1"/><circle cx="12.0" cy="17.4" r="1"/><circle cx="14.0" cy="12.4" r="1"/><circle cx="17.5" cy="17.3" r="1"/><circle cx="17.4" cy="13.9" r="1"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
 </svg>
 
 <script src="assets/js/main.js" defer></script>

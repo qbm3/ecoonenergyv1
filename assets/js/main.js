@@ -5,7 +5,7 @@
    PAYSTACK_PUBLIC_KEY: "pk_live_..." (or "pk_test_..." while testing).
    While the Paystack key is empty, "Pay" sends the booking to WhatsApp instead. */
 const CONFIG = {
-  WHATSAPP_NUMBER: '',
+  WHATSAPP_NUMBER: '2348165309432',
   PAYSTACK_PUBLIC_KEY: '',
   DISCOUNT: 0.15,
   PRICES: {
@@ -206,6 +206,18 @@ booking.addEventListener('submit', async e => {
 });
 
 render();
+
+/* ---------- Hero video ---------- */
+// Plays muted on loop. With reduced motion on, it stops on its first frame.
+const heroVideo = $('[data-hero-video]');
+if (heroVideo) {
+  const syncVideo = () => {
+    if (reduceMotion.matches) { heroVideo.pause(); heroVideo.removeAttribute('autoplay'); }
+    else heroVideo.play().catch(() => {});
+  };
+  syncVideo();
+  reduceMotion.addEventListener('change', syncVideo);
+}
 
 /* ---------- Service tabs and accordion ---------- */
 const tabs = $$('[data-tab]');
