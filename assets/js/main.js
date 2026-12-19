@@ -208,15 +208,20 @@ booking.addEventListener('submit', async e => {
 render();
 
 /* ---------- Hero video ---------- */
-// Plays muted on loop. With reduced motion on, it stops on its first frame.
+// Muted, inline and looping, so phones allow it to autoplay. Phones get a lighter file.
+// If a phone still blocks autoplay (Low Power Mode, data saver), it starts on the first tap or scroll.
 const heroVideo = $('[data-hero-video]');
 if (heroVideo) {
-  const syncVideo = () => {
-    if (reduceMotion.matches) { heroVideo.pause(); heroVideo.removeAttribute('autoplay'); }
-    else heroVideo.play().catch(() => {});
-  };
-  syncVideo();
-  reduceMotion.addEventListener('change', syncVideo);
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+  heroVideo.setAttribute('muted', '');
+  heroVideo.src = window.matchMedia('(max-width: 767px)').matches ? heroVideo.dataset.srcSm : heroVideo.dataset.srcLg;
+  const tryPlay = () => heroVideo.play().catch(() => {});
+  tryPlay();
+  heroVideo.addEventListener('canplay', tryPlay, { once: true });
+  const kick = () => { tryPlay(); ['touchstart', 'scroll', 'click'].forEach(e => window.removeEventListener(e, kick)); };
+  ['touchstart', 'scroll', 'click'].forEach(e => window.addEventListener(e, kick, { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });
 }
 
 /* ---------- Service tabs and accordion ---------- */
@@ -292,29 +297,66 @@ sizeBefore();
 window.addEventListener('resize', sizeBefore);
 range.addEventListener('input', () => compare.style.setProperty('--pos', range.value + '%'));
 
-/* ---------- Reviews: one at a time, moves every 6 s, pauses on hover ---------- */
+/* ---------- Reviews: slide in one at a time ----------
+   The next button fills with green over 6 s. When it is full, the next review slides in.
+   Hovering or focusing the reviews pauses the fill; swiping left or right on touch screens changes review. */
+const REV_MS = 6000;
 const revWrap = $('[data-reviews]');
 const revs = $$('.rev', revWrap);
-const pips = $('[data-pips]');
+const pips = $('[data-pips]', revWrap);
+const revNext = $('[data-rev-next]');
+const revPrev = $('[data-rev-prev]');
 let rev = 0;
-let revTimer = null;
 revs.forEach(() => { const p = document.createElement('span'); p.className = 'pip'; pips.appendChild(p); });
-function showRev(i) {
+revNext.classList.add('sq-prog');
+revNext.style.setProperty('--rev-ms', REV_MS + 'ms');
+
+function showRev(i, dir = 1) {
   rev = (i + revs.length) % revs.length;
-  revs.forEach((r, j) => r.classList.toggle('on', j === rev));
+  revs.forEach((r, j) => {
+    r.classList.toggle('back', dir < 0);
+    r.classList.toggle('on', j === rev);
+  });
   $$('.pip', pips).forEach((p, j) => p.classList.toggle('on', j === rev));
 }
-function revStop() { clearInterval(revTimer); revTimer = null; }
-function revStart() { revStop(); if (!reduceMotion.matches) revTimer = setInterval(() => showRev(rev + 1), 6000); }
-$('[data-rev-prev]').addEventListener('click', () => { showRev(rev - 1); revStart(); });
-$('[data-rev-next]').addEventListener('click', () => { showRev(rev + 1); revStart(); });
+function revStop() { revNext.classList.toggle('run', false); revNext.classList.toggle('paused', false); }
+function revStart() {
+  revStop();
+  if (reduceMotion.matches) return;
+  void revNext.offsetWidth; // restart the fill from empty
+  revNext.classList.add('run');
+}
+function revPause(on) { if (revNext.classList.contains('run')) revNext.classList.toggle('paused', on); }
+revNext.addEventListener('animationend', e => {
+  if (e.animationName !== 'revink') return;
+  showRev(rev + 1, 1);
+  revStart();
+});
+revPrev.addEventListener('click', () => { showRev(rev - 1, -1); revStart(); });
+revNext.addEventListener('click', () => { showRev(rev + 1, 1); revStart(); });
+
 const reviewsSection = $('#reviews');
-reviewsSection.addEventListener('mouseenter', revStop);
-reviewsSection.addEventListener('mouseleave', revStart);
-reviewsSection.addEventListener('focusin', revStop);
+reviewsSection.addEventListener('mouseenter', () => revPause(true));
+reviewsSection.addEventListener('mouseleave', () => revPause(false));
+reviewsSection.addEventListener('focusin', () => revPause(true));
+reviewsSection.addEventListener('focusout', e => { if (!reviewsSection.contains(e.relatedTarget)) revPause(false); });
+
+// Swipe on touch screens
+let touchX = null;
+revWrap.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+revWrap.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) < 40) return;
+  showRev(rev + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  revStart();
+});
+
+// Only run while the section is on screen
+new IntersectionObserver(([entry]) => (entry.isIntersecting ? revStart() : revStop()), { threshold: 0.3 }).observe(reviewsSection);
 reduceMotion.addEventListener('change', () => (reduceMotion.matches ? revStop() : revStart()));
 showRev(0);
-revStart();
 
 /* ---------- Sticky mobile CTA: hide over the booking form and footer ---------- */
 const sticky = $('[data-sticky-cta]');

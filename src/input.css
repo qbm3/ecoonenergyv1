@@ -45,6 +45,16 @@
   .lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
   .lbl::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
+  /* Live "coming soon" dot: a green light that pulses */
+  .lbl.live::before { background: var(--color-green); box-shadow: 0 0 0 0 rgba(55,252,77,.6); animation: beep 1.6s ease-out infinite; }
+  @keyframes beep {
+    0% { box-shadow: 0 0 0 0 rgba(55,252,77,.6); opacity: 1; }
+    50% { opacity: .55; }
+    70% { box-shadow: 0 0 0 7px rgba(55,252,77,0); }
+    100% { box-shadow: 0 0 0 0 rgba(55,252,77,0); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lbl.live::before { animation: none; } }
+
   .ico { width: 1em; height: 1em; flex: none; fill: currentColor; }
 
   /* Translucent grey nav tabs */
@@ -83,17 +93,21 @@
   .seg:hover { background: rgba(0,0,0,.14); }
   .seg[aria-pressed="true"], .seg[aria-selected="true"] { background: #000; color: #fff; }
   /* Service tabs: a white frame, active tab black, the rest muted */
-  .ptabs { display: flex; gap: 4px; padding: 5px; border-radius: 10px; background: #fff; width: 100%; }
+  .ptabs { display: flex; gap: 4px; padding: 5px; border-radius: 10px; background: #fff; width: 100%; box-sizing: border-box; }
   .ptab {
-    flex: 1; min-height: 44px; padding: 0 10px; border-radius: 7px; border: 0; cursor: pointer; background: transparent;
-    font: 500 14px/1.2 var(--font-body); color: #7A7A7A;
+    flex: 1; min-height: 44px; padding: 0 10px; border-radius: 7px; border: 0; cursor: pointer; background: #EBEBEB;
+    font: 500 14px/1.2 var(--font-body); color: #3A3A3A;
     transition: transform .1s ease-out, background-color .2s ease, color .2s ease;
   }
-  .ptab:hover { background: #F1F1F1; color: #000; }
+  .ptab:hover { background: #DCDCDC; color: #000; }
   .ptab[aria-selected="true"] { background: #000; color: #fff; }
   .ptab:active { transform: scale(.97); }
   @media (min-width: 640px) {
-    .ptabs { width: auto; }
+    .ptabs { width: max-content; flex: none; align-self: flex-start; }
+    .ptab { white-space: nowrap; }
+  }
+  @media (min-width: 1024px) {
+    .ptabs { align-self: flex-end; }
     .ptab { flex: none; min-width: 160px; padding: 0 20px; font-size: 15px; }
   }
   .dseg {
@@ -150,10 +164,18 @@
     display: inline-flex; align-items: center; justify-content: center; transition: transform .1s ease-out, background-color .2s ease;
   }
   .sq:hover { background: var(--color-green); color: #000; }
-  .pip { width: 8px; height: 8px; border-radius: 50%; background: #C4C4C4; transition: background-color .2s ease; }
-  .pip.on { background: #000; }
+  .pip { width: 8px; height: 8px; border-radius: 4px; background: #C4C4C4; transition: background-color .3s ease, width .3s ease; }
+  .pip.on { background: #000; width: 22px; }
   .rev { display: none; }
-  .rev.on { display: block; animation: fadein .5s ease both; }
+  .rev.on { display: block; animation: revin .6s cubic-bezier(.2,.8,.2,1) both; }
+  .rev.on.back { animation-name: revback; }
+
+  /* Next-review button: fills with green, then moves on */
+  .sq-prog { position: relative; overflow: hidden; isolation: isolate; }
+  .sq-prog::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-green); transform: scaleX(0); transform-origin: left; }
+  .sq-prog.run { animation: revink var(--rev-ms, 6s) linear both; }
+  .sq-prog.run::before { animation: revfill var(--rev-ms, 6s) linear both; }
+  .sq-prog.paused, .sq-prog.paused::before { animation-play-state: paused; }
 
   /* Dotted footer backdrop */
   .dots {
@@ -172,9 +194,23 @@
   @media (min-width: 768px) { .flink { font-size: 38px; } }
   .flink:hover { padding-left: 8px; }
 
-  dialog.sheet { border: 0; padding: 0; background: transparent; max-width: 480px; width: calc(100% - 40px); }
+  dialog.sheet { border: 0; padding: 0; margin: auto; inset: 0; position: fixed; background: transparent; max-width: 480px; width: calc(100% - 40px); max-height: calc(100dvh - 40px); }
   dialog.sheet::backdrop { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   dialog.sheet[open] > div { animation: pop .3s cubic-bezier(.2,.9,.25,1) both; }
+
+  /* Bubble pit under the footer: a fixed, lit floor behind the page */
+  :root { --pit-h: clamp(220px, 36vh, 340px); }
+  .pit-space { height: var(--pit-h); }
+  .pit {
+    position: fixed; left: 0; right: 0; bottom: 0; height: var(--pit-h); z-index: -1; visibility: hidden; overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 125%, rgba(55,252,77,.55) 0%, rgba(55,252,77,.16) 38%, rgba(55,252,77,0) 70%),
+      linear-gradient(180deg, #000 0%, #020a03 55%, #06200a 100%);
+  }
+  .pit.show { visibility: visible; }
+  .pit::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(55,252,77,.6); box-shadow: 0 0 24px 6px rgba(55,252,77,.35); }
+  .pit canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: reduce) { .pit-space, .pit { display: none; } }
 
   .menu { display: none; }
   .menu.open { display: flex; animation: fadein .2s ease both; }
@@ -186,6 +222,10 @@
 
 @keyframes grow { from { width: 0 } to { width: 100% } }
 @keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
+@keyframes revin { from { opacity: 0; transform: translateX(48px) } to { opacity: 1; transform: none } }
+@keyframes revback { from { opacity: 0; transform: translateX(-48px) } to { opacity: 1; transform: none } }
+@keyframes revfill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes revink { 0%, 80% { color: #fff } 100% { color: #000 } }
 @keyframes pop { from { opacity: 0; transform: scale(.95) translateY(8px) } to { opacity: 1; transform: none } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -198,3 +238,13 @@
 @media (prefers-reduced-transparency: reduce) {
   .tab, .btn-gry { background: #555; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Pixel dissolve buttons (assets/js/pixels.js). Unlayered so it wins over utility colours. */
+.pix { position: relative; isolation: isolate; overflow: hidden; transition: color .15s ease; }
+.pix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.pix.btn-go:hover, .pix.btn-blk:hover { background: var(--pix-base); }
+.pix.btn-go { --pix-base: var(--color-green); }
+.pix.btn-blk { --pix-base: #000; }
+.pix.pix-on { color: var(--pix-ink, #000); }
+.pix.pix-on .text-green { color: var(--pix-ink, #000); transition: color .15s ease; }
+

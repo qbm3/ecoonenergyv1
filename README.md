@@ -46,4 +46,12 @@ assets/icons/          your dot phone and WhatsApp icons (the other dot icons ar
 
 ## Hero video
 
-`assets/video/hero.mp4` loops muted behind the hero, under a 25% black overlay. It is cropped from the source clip to remove the watermark at the bottom. `assets/img/hero-poster.jpg` shows while it loads, and stays still for visitors who turn on reduced motion.
+`assets/video/hero.mp4` loops muted behind the hero, under a 40% black overlay. It is cropped from the source clip to remove the watermark at the bottom. `assets/img/hero-poster.jpg` shows while it loads. Phones load the lighter `assets/video/hero-sm.mp4`.
+
+## Bubble pit under the footer
+
+`assets/js/bubbles.js` runs the bubble drop at the very bottom of the page: bubbles fall into a lit pit under the footer, bounce and settle, then the footer drops and pops them. Tune it with the constants at the top of that file (gravity, bounce, rest time). The pit height is `--pit-h` in `src/input.css`. It is off for visitors who turn on reduced motion.
+
+## Pixel dissolve buttons
+
+`assets/js/pixels.js` gives a button a pixel-by-pixel colour fill on hover. Add `data-pix="#fill colour"` (and optionally `data-pix-ink="#text colour"`) to any button or link to use it. Pixel size and speed are set at the top of the file.

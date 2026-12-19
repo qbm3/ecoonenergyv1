@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=9">
 </head>
 <body>
 
@@ -25,10 +25,10 @@
       <a class="tab flex-1" href="#approach">Our approach <svg class="ico text-[10px] opacity-80" viewBox="0 0 20 12" aria-hidden="true"><use href="#i-chev"/></svg></a>
       <a class="tab flex-1" href="#offer">What we offer <svg class="ico text-[10px] opacity-80" viewBox="0 0 20 12" aria-hidden="true"><use href="#i-chev"/></svg></a>
       <a class="tab flex-1" href="#reviews">Reviews <svg class="ico text-[10px] opacity-80" viewBox="0 0 20 12" aria-hidden="true"><use href="#i-chev"/></svg></a>
-      <a class="tab flex-1" href="#" data-wa data-wa-text="Hi Eco One, I'd like to book a detail.">WhatsApp <span data-wa-label>+234 816 530 9432</span> <svg class="ico text-[15px] opacity-80" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <a class="tab flex-1" href="#" data-wa data-wa-text="Hi Eco One, I'd like to book a detail." aria-label="WhatsApp +234 816 530 9432"><span data-wa-label>+234 816 530 9432</span> <svg class="ico text-[15px] opacity-80" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg></a>
     </nav>
     <span class="flex-1 lg:hidden"></span>
-    <a class="btn btn-go !h-[38px] flex-none" href="#book">Book a detail</a>
+    <a class="btn btn-go !h-[38px] flex-none" href="#book" data-pix="#ffffff">Book a detail</a>
     <button type="button" class="tab lg:!hidden !px-3 flex-none" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
       <span class="sr-only">Menu</span>
       <span data-menu-open class="flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-grid"/></svg></span><span data-menu-close class="hidden"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-close"/></svg></span>
@@ -46,13 +46,13 @@
 
 <!-- Hero -->
 <section class="relative overflow-hidden min-h-[100svh] lg:min-h-0 lg:h-[940px] flex flex-col">
-  <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true" data-hero-video><source src="assets/video/hero.mp4" type="video/mp4"></video>
-  <div class="absolute inset-0 bg-black/25"></div>
+  <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/img/hero-poster.jpg" aria-hidden="true" data-hero-video data-src-sm="assets/video/hero-sm.mp4" data-src-lg="assets/video/hero.mp4"></video>
+  <div class="absolute inset-0 bg-black/50"></div>
   <div class="wrap relative flex-1 flex flex-col justify-end gap-10 pt-36 pb-6 md:pb-9 lg:pt-[330px]">
-    <h1 class="hd text-[clamp(52px,8.9vw,128px)] leading-[.98] tracking-[-.045em] max-w-[900px] lg:mb-auto">Beyond the ordinary wash.</h1>
+    <h1 class="hd text-[clamp(52px,8.9vw,128px)] leading-[.98] tracking-[-.045em] max-w-[900px] lg:mb-auto">Better care for what moves you</h1>
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
       <div class="max-w-[520px] flex flex-col gap-6">
-        <p class="text-lg md:text-xl leading-normal text-[#E2E2E2]">Professional detailing for cars and boats, delivered to your driveway, office or marina in Ikoyi, Victoria Island and Lekki.</p>
+        <p class="text-lg md:text-xl leading-normal text-[#E2E2E2]">Detailed automobile and marine maintenance services and energy support coming to you in ease.</p>
         <div class="flex flex-wrap gap-2">
           <a class="btn btn-go" href="#book">Book a detail</a>
           <a class="btn btn-gry" href="#offer">Explore our services <svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -86,8 +86,8 @@
 <section id="approach" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-16 lg:gap-24">
     <div class="grid lg:grid-cols-2 gap-8 lg:gap-10">
-      <div class="flex flex-col gap-[22px]"><span class="lbl text-silver">Our approach</span><h2 class="hd h2">Professional care,<br class="hidden sm:block"> delivered with convenience.</h2></div>
-      <div class="lg:pt-10 flex flex-col gap-7">
+      <div class="flex flex-col gap-[22px]"><!-- <span class="lbl text-silver">Our approach</span> --><h2 class="hd h2">Professional care,<br class="hidden sm:block"> delivered with convenience.</h2></div>
+      <div class="flex flex-col gap-7">
         <p class="lead text-[#D0D0D0] max-w-[620px]">A car wash cleans the surface. Eco One details it: trained crews, a structured process and the right products for every surface. Every visit is recorded, so you know exactly what was done.</p>
         <div class="flex flex-wrap gap-2"><a class="btn btn-go" href="#book">Book a detail</a><a class="btn btn-gry" href="#offer">Explore our services</a></div>
       </div>
@@ -121,7 +121,7 @@
 <section id="offer" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-12 lg:gap-16">
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
-      <div class="flex flex-col gap-[22px]"><span class="lbl text-[#555]">What we offer</span><h2 class="hd h2">Specialist care for what you drive.</h2></div>
+      <div class="flex flex-col gap-[22px]"><!-- <span class="lbl text-[#555]">What we offer</span> --><h2 class="hd h2">Specialist care for what you drive.</h2></div>
       <div role="tablist" aria-label="Service type" class="ptabs">
         <button type="button" role="tab" id="tab-car" class="ptab" aria-selected="true" aria-controls="svc-car" data-tab>Car detailing</button>
         <button type="button" role="tab" id="tab-boat" class="ptab" aria-selected="false" aria-controls="svc-boat" data-tab tabindex="-1">Boat detailing</button>
@@ -131,38 +131,38 @@
     <div id="svc-car" role="tabpanel" aria-labelledby="tab-car" class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-8 lg:gap-14 items-start" data-group>
         <div class="media relative rounded-[18px] overflow-hidden h-[340px] md:h-[480px] lg:h-[600px] bg-[#1a1a1a] lg:order-2">
           <img class="absolute inset-0 size-full object-cover on" src="assets/img/car-exterior.jpg" alt="Car covered in foam during an exterior detail" loading="lazy">
-          <div class="tag on absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Exterior detailing</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">From ₦30,000</div></div><img class="absolute inset-0 size-full object-cover" src="assets/img/car-interior.jpg" alt="Dashboard being detailed" loading="lazy">
-          <div class="tag absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Interior detailing</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">From ₦55,000</div></div><img class="absolute inset-0 size-full object-cover" src="assets/img/car-full-reset.jpg" alt="Paint being machine polished" loading="lazy">
-          <div class="tag absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Full reset</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">From ₦80,000</div></div>
+          <div class="tag on absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Tier 1</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">From ₦30,000</div></div><img class="absolute inset-0 size-full object-cover" src="assets/img/car-interior.jpg" alt="Dashboard being detailed" loading="lazy">
+          <div class="tag absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Tier 2</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">From ₦55,000</div></div><img class="absolute inset-0 size-full object-cover" src="assets/img/car-full-reset.jpg" alt="Paint being machine polished" loading="lazy">
+          <div class="tag absolute right-3 bottom-3 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 min-w-[200px] md:min-w-[220px]"><div class="lbl !text-xs">Tier 3</div><div class="hd text-[24px] md:text-[28px] mt-2 tracking-[-.02em]">From ₦80,000</div></div>
         </div>
         <div class="lg:order-1">
         <div class="row open">
-          <button type="button" class="row-b" aria-expanded="true" aria-controls="car-b0"><span class="row-t">Exterior detailing</span><span class="hidden sm:inline text-[15px] text-[#555]">From ₦30,000</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <button type="button" class="row-b" aria-expanded="true" aria-controls="car-b0"><span class="row-t">Tier 1</span><span class="hidden sm:inline text-[15px] text-[#555]">From ₦30,000</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
           <div class="body" id="car-b0">
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">From ₦30,000</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Hand wash, decontamination, wheels, tyres, glass and a protective finish.</p>
-              <a class="btn btn-blk self-start" href="#book" data-package="Executive Exterior">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#book" data-package="Executive Exterior">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
         </div><div class="row">
-          <button type="button" class="row-b" aria-expanded="false" aria-controls="car-b1"><span class="row-t">Interior detailing</span><span class="hidden sm:inline text-[15px] text-[#555]">From ₦55,000</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <button type="button" class="row-b" aria-expanded="false" aria-controls="car-b1"><span class="row-t">Tier 2</span><span class="hidden sm:inline text-[15px] text-[#555]">From ₦55,000</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
           <div class="body" id="car-b1">
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">From ₦55,000</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Vacuum, upholstery, dashboard, trim and interior glass, cleaned with the right product for each surface.</p>
-              <a class="btn btn-blk self-start" href="#book" data-package="Premium In &amp; Out">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#book" data-package="Premium In &amp; Out">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
         </div><div class="row">
-          <button type="button" class="row-b" aria-expanded="false" aria-controls="car-b2"><span class="row-t">Full reset</span><span class="hidden sm:inline text-[15px] text-[#555]">From ₦80,000</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <button type="button" class="row-b" aria-expanded="false" aria-controls="car-b2"><span class="row-t">Tier 3</span><span class="hidden sm:inline text-[15px] text-[#555]">From ₦80,000</span><span class="arrow flex"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
           <div class="body" id="car-b2">
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">From ₦80,000</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Our most complete service: deep interior, polish, protection and a written condition report.</p>
-              <a class="btn btn-blk self-start" href="#book" data-package="Deep Refresh">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#book" data-package="Deep Refresh">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
@@ -184,7 +184,7 @@
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted by boat size</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Above-waterline hull cleaning using marine-safe, non-abrasive methods.</p>
-              <a class="btn btn-blk self-start" href="#book" data-kind-link="marine">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#book" data-kind-link="marine">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
@@ -194,7 +194,7 @@
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted by boat size</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Decks, non-slip surfaces, cockpit, glass and fittings, finished properly.</p>
-              <a class="btn btn-blk self-start" href="#book" data-kind-link="marine">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#book" data-kind-link="marine">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
@@ -204,7 +204,7 @@
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted by boat size</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Cabin and suitable upholstery cleaned at your berth.</p>
-              <a class="btn btn-blk self-start" href="#book" data-kind-link="marine">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#book" data-kind-link="marine">Book this service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
@@ -227,7 +227,7 @@
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted per booking</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Silent battery power for lights, cameras and monitors. No generator noise on set and no fumes.</p>
-              <a class="btn btn-blk self-start" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
@@ -237,7 +237,7 @@
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted per booking</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Clean, quiet power for stalls, sound and lighting at launches, markets and private events.</p>
-              <a class="btn btn-blk self-start" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
@@ -247,7 +247,7 @@
             <div class="pb-[26px] flex flex-col gap-[18px]">
               <p class="sm:hidden text-[15px] text-[#555] -mt-2">Quoted per booking</p>
               <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[520px]">Run tools, lights or essentials for a few hours at sites, estates or marinas without a power point.</p>
-              <a class="btn btn-blk self-start" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="btn btn-blk self-start" data-pix="#37FC4D" data-pix-ink="#000" href="#" data-wa data-wa-text="Hi Eco One, I'd like to ask about quiet mobile power.">Ask about availability <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
             </div>
             <div class="h-0.5 bg-[#D6D6D6] -mb-px"><div class="bar"></div></div>
           </div>
@@ -260,20 +260,20 @@
       <h3 class="hd text-[30px] md:text-[40px]">More services, coming soon</h3>
       <ul class="snap scroll-px-5 sm:scroll-px-0 flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 overflow-x-auto sm:overflow-visible -mx-5 px-5 sm:mx-0 sm:px-0">
         <li class="w-[78%] sm:w-auto flex-none bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[240px] flex flex-col justify-between gap-8 text-white">
-          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sun"/></svg></span><span class="lbl !text-[11px] text-grey">Coming soon</span></div>
-          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em]">Solar panel care</h4><p class="text-sm leading-normal text-grey mt-2.5">Cleaning and a visual condition report for accessible panels.</p></div>
+          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sun"/></svg></span><span class="lbl live !text-[11px] text-grey">Coming soon</span></div>
+          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em] min-h-[2.3em]">Solar panel care</h4><p class="text-sm leading-normal text-grey mt-2.5">Cleaning and a visual condition report for accessible panels.</p></div>
         </li>
 <li class="w-[78%] sm:w-auto flex-none bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[240px] flex flex-col justify-between gap-8 text-white">
-          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-glass"/></svg></span><span class="lbl !text-[11px] text-grey">Coming soon</span></div>
-          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em]">Glass and facade cleaning</h4><p class="text-sm leading-normal text-grey mt-2.5">Specialist cleaning for homes, offices and estates.</p></div>
+          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-glass"/></svg></span><span class="lbl live !text-[11px] text-grey">Coming soon</span></div>
+          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em] min-h-[2.3em]">Glass and facade cleaning</h4><p class="text-sm leading-normal text-grey mt-2.5">Specialist cleaning for homes, offices and estates.</p></div>
         </li>
 <li class="w-[78%] sm:w-auto flex-none bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[240px] flex flex-col justify-between gap-8 text-white">
-          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-pulse"/></svg></span><span class="lbl !text-[11px] text-grey">Coming soon</span></div>
-          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em]">Vehicle health check</h4><p class="text-sm leading-normal text-grey mt-2.5">Tyres, 12 V battery and fault-code scan, added to any wash.</p></div>
+          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-pulse"/></svg></span><span class="lbl live !text-[11px] text-grey">Coming soon</span></div>
+          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em] min-h-[2.3em]">Vehicle health check</h4><p class="text-sm leading-normal text-grey mt-2.5">Tyres, 12 V battery and fault-code scan, added to any wash.</p></div>
         </li>
 <li class="w-[78%] sm:w-auto flex-none bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[240px] flex flex-col justify-between gap-8 text-white">
-          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ring"/></svg></span><span class="lbl !text-[11px] text-grey">Coming soon</span></div>
-          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em]">ECO memberships</h4><p class="text-sm leading-normal text-grey mt-2.5">Scheduled care plans for families, fleets and estates.</p></div>
+          <div class="flex justify-between items-start"><span class="text-green flex"><svg class="ico text-2xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ring"/></svg></span><span class="lbl live !text-[11px] text-grey">Coming soon</span></div>
+          <div><h4 class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em] min-h-[2.3em]">ECO ONE Membership</h4><p class="text-sm leading-normal text-grey mt-2.5">Scheduled care plans for families, fleets and estates.</p></div>
         </li>
       </ul>
     </div>
@@ -284,7 +284,7 @@
 <section class="bg-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-10 lg:gap-14">
     <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
-      <div class="flex flex-col gap-[22px]"><span class="lbl text-silver">Before and after</span><h2 class="hd h2">The detail is in the difference.</h2></div>
+      <div class="flex flex-col gap-[22px]"><!-- <span class="lbl text-silver">Before and after</span> --><h2 class="hd h2">The detail is in the difference.</h2></div>
       <p class="lead text-silver max-w-[520px]">Drag across to see what a professional detail does that a wash cannot.</p>
     </div>
     <div class="relative overflow-hidden h-[460px] md:h-[560px] lg:h-[680px] bg-[#111]" data-compare style="--pos:50%">
@@ -296,8 +296,8 @@
       <div class="absolute inset-y-0 left-[var(--pos)] w-0.5 -ml-px bg-green pointer-events-none"></div>
       <div class="absolute top-1/2 left-[var(--pos)] w-[60px] h-11 -mt-[22px] -ml-[30px] rounded-lg bg-green text-black flex items-center justify-center pointer-events-none"><svg class="ico !w-[30px] !h-[13px]" viewBox="0 0 28 12" aria-hidden="true"><use href="#i-drag"/></svg></div>
       <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" class="absolute inset-0 size-full opacity-0 cursor-ew-resize m-0" data-compare-range>
-      <span class="btn btn-gry !h-[34px] absolute top-4 left-4 pointer-events-none">Before</span>
-      <span class="btn btn-go !h-[34px] absolute top-4 right-4 pointer-events-none">After</span>
+      <span class="btn !bg-white !text-black !h-[34px] !rounded-none absolute top-4 left-4 pointer-events-none">Before</span>
+      <span class="btn btn-go !h-[34px] !rounded-none absolute top-4 right-4 pointer-events-none">After</span>
       <span class="absolute bottom-4 left-4 right-4 text-[13px] text-white/70 pointer-events-none">Sample photo. Real Eco One before and after to come.</span>
     </div>
   </div>
@@ -306,32 +306,32 @@
 <!-- Reviews -->
 <section id="reviews" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]" aria-roledescription="carousel" aria-label="Customer reviews">
   <div class="wrap grid lg:grid-cols-2 gap-10">
-    <div class="flex flex-col gap-[22px]"><span class="lbl text-[#555]">Reviews</span><h2 class="hd h2">Trusted across<br>the Island</h2><span class="text-sm text-[#666]">Moves on its own. Hover to pause.</span></div>
+    <div class="flex flex-col gap-[22px]"><!-- <span class="lbl text-[#555]">Reviews</span> --><h2 class="hd h2">Trusted by many<br>like you</h2></div>
     <div class="flex flex-col gap-10 min-h-[300px] md:min-h-[330px]" data-reviews>
       <div class="flex-1" aria-live="polite">
         <figure class="rev on" aria-roledescription="slide" aria-label="Review 1 of 6">
-            <blockquote class="hd text-[24px] md:text-[34px] leading-[1.3] tracking-[-.02em] text-[#111]">“[Customer review 1: one or two sentences about the result, the crew or the convenience.]”</blockquote>
-            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><div class="size-12 rounded-lg bg-[#CFCFCF] flex items-center justify-center text-[13px] text-[#555]">[A]</div><div><div class="text-base text-[#111]">[First name]</div><div class="text-sm text-[#666]">[Area] · [Vehicle]</div></div></figcaption>
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“Having them come to my office while I got on with my day was exactly what I needed. The car was ready before I was done with work. Very convenient.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/daniel-adebayo.jpg" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Daniel Adebayo</div><div class="text-sm text-[#666]">Victoria Island</div></div></figcaption>
           </figure>
 <figure class="rev" aria-roledescription="slide" aria-label="Review 2 of 6">
-            <blockquote class="hd text-[24px] md:text-[34px] leading-[1.3] tracking-[-.02em] text-[#111]">“[Customer review 2: one or two sentences about the result, the crew or the convenience.]”</blockquote>
-            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><div class="size-12 rounded-lg bg-[#CFCFCF] flex items-center justify-center text-[13px] text-[#555]">[A]</div><div><div class="text-base text-[#111]">[First name]</div><div class="text-sm text-[#666]">[Area] · [Vehicle]</div></div></figcaption>
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“I pay attention to how my car is handled, especially the interior and finishing. I appreciated the care they put into the details. Nothing felt rushed.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/rhodes-da-silva.jpg" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Rhodes Da Silva</div><div class="text-sm text-[#666]">VI</div></div></figcaption>
           </figure>
 <figure class="rev" aria-roledescription="slide" aria-label="Review 3 of 6">
-            <blockquote class="hd text-[24px] md:text-[34px] leading-[1.3] tracking-[-.02em] text-[#111]">“[Customer review 3: one or two sentences about the result, the crew or the convenience.]”</blockquote>
-            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><div class="size-12 rounded-lg bg-[#CFCFCF] flex items-center justify-center text-[13px] text-[#555]">[A]</div><div><div class="text-base text-[#111]">[First name]</div><div class="text-sm text-[#666]">[Area] · [Vehicle]</div></div></figcaption>
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“I’m particular about who I allow to work on my car. The team was courteous, careful and communicated clearly throughout the service. That matters to me.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/femi-balogun.jpg" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Femi Balogun</div><div class="text-sm text-[#666]">Lekki</div></div></figcaption>
           </figure>
 <figure class="rev" aria-roledescription="slide" aria-label="Review 4 of 6">
-            <blockquote class="hd text-[24px] md:text-[34px] leading-[1.3] tracking-[-.02em] text-[#111]">“[Customer review 4: one or two sentences about the result, the crew or the convenience.]”</blockquote>
-            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><div class="size-12 rounded-lg bg-[#CFCFCF] flex items-center justify-center text-[13px] text-[#555]">[A]</div><div><div class="text-base text-[#111]">[First name]</div><div class="text-sm text-[#666]">[Area] · [Vehicle]</div></div></figcaption>
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“The difference was in the details. The interior felt properly refreshed, the exterior finish was excellent and the overall experience was seamless.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/nneka-ibe.jpg" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Nneka Ibe</div><div class="text-sm text-[#666]">Falomo</div></div></figcaption>
           </figure>
 <figure class="rev" aria-roledescription="slide" aria-label="Review 5 of 6">
-            <blockquote class="hd text-[24px] md:text-[34px] leading-[1.3] tracking-[-.02em] text-[#111]">“[Customer review 5: one or two sentences about the result, the crew or the convenience.]”</blockquote>
-            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><div class="size-12 rounded-lg bg-[#CFCFCF] flex items-center justify-center text-[13px] text-[#555]">[A]</div><div><div class="text-base text-[#111]">[First name]</div><div class="text-sm text-[#666]">[Area] · [Vehicle]</div></div></figcaption>
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“Being able to book a service around my own schedule is a big advantage. I didn’t have to rearrange anything just to get my car properly detailed.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/oluwaseun-martins.jpg" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Oluwaseun Martins</div><div class="text-sm text-[#666]">Lekki</div></div></figcaption>
           </figure>
 <figure class="rev" aria-roledescription="slide" aria-label="Review 6 of 6">
-            <blockquote class="hd text-[24px] md:text-[34px] leading-[1.3] tracking-[-.02em] text-[#111]">“[Customer review 6: one or two sentences about the result, the crew or the convenience.]”</blockquote>
-            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><div class="size-12 rounded-lg bg-[#CFCFCF] flex items-center justify-center text-[13px] text-[#555]">[A]</div><div><div class="text-base text-[#111]">[First name]</div><div class="text-sm text-[#666]">[Area] · [Vehicle]</div></div></figcaption>
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“Getting reliable care for a boat isn’t always straightforward. Having a team that understands the different surfaces and comes prepared makes a real difference.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/ifeoma-ekwueme.jpg" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Ifeoma Ekwueme</div><div class="text-sm text-[#666]">Ikoyi</div></div></figcaption>
           </figure>
       </div>
       <div class="flex items-center justify-between">
@@ -349,7 +349,7 @@
 <section id="book" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-10 lg:gap-14">
     <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
-      <div class="flex flex-col gap-[22px]"><span class="lbl text-silver">Book</span><h2 class="hd text-[clamp(44px,5vw,72px)] leading-none">Reserve your detail</h2></div>
+      <div class="flex flex-col gap-[22px]"><!-- <span class="lbl text-silver">Book</span> --><h2 class="hd text-[clamp(44px,5vw,72px)] leading-none">Book your detail now</h2></div>
       <div class="flex flex-col gap-[18px]">
         <p class="lead text-[#D0D0D0] max-w-[560px]">Choose your service and time. We confirm instantly on WhatsApp and arrive fully equipped.</p>
         <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-silver">
@@ -398,7 +398,7 @@
             <div class="mt-auto pt-6"><div class="text-sm text-green-ink">Total</div><div class="hd text-[clamp(56px,6vw,88px)] leading-none tracking-[-.05em] mt-1.5" data-out="total">₦46,750</div></div>
           </div>
           <p data-show="marine" hidden class="text-base leading-[1.6] text-green-ink mt-2.5 flex-1">Boat care is priced by size. We confirm your quote on WhatsApp before you pay.</p>
-          <button type="submit" class="btn btn-blk w-full !h-14 !text-base mt-3"><span data-out="pay">Pay ₦46,750 securely</span> <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <button type="submit" class="btn btn-blk w-full !h-14 !text-base mt-3" data-pix="#ffffff" data-pix-ink="#000"><span data-out="pay">Pay ₦46,750 securely</span> <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
           <p class="text-[13px] text-green-ink text-center">Secured by Paystack. Draft prices, to confirm before launch.</p>
         </div>
         <a class="btn btn-gry !h-[52px] !justify-between !px-5" href="#" data-wa data-wa-text="Hi Eco One, I have a question about booking a detail.">Questions? Chat with us <svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -410,17 +410,17 @@
 </main>
 
 <!-- Footer: green card on a dotted backdrop -->
-<footer class="dots p-3 md:p-4 pb-28 md:pb-[120px]">
-  <div class="bg-green text-black rounded-[20px] p-6 md:p-10 grid lg:grid-cols-2 gap-10">
+<footer class="bg-black px-3 pt-3 md:px-4 md:pt-4">
+  <div class="bg-green text-black rounded-[20px] p-6 md:p-10 grid lg:grid-cols-2 gap-10" data-pit-lid>
     <div class="flex flex-col justify-between gap-12 lg:gap-[60px]">
       <div class="flex flex-col gap-[22px] max-w-[420px]">
         <p class="text-lg md:text-[22px] leading-[1.45]">Premium mobile car and boat care in Ikoyi, Victoria Island and Lekki Phase 1 and 2.</p>
-        <a class="btn btn-blk self-start" href="#book">Reserve a detail <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn-blk self-start" data-pix="#ffffff" data-pix-ink="#000" href="#book">Reserve a detail <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <div class="text-[15px] leading-[1.9] mt-2.5">
-          <a href="#" data-wa class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp <span data-wa-label>+234 816 530 9432</span></a>
-          <a href="#" data-tel class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-phone"/></svg>Call <span data-wa-label>+234 816 530 9432</span></a>
-          <span class="block">[hello@ecoone.ng]</span>
-          <span class="block">Instagram @[handle]</span>
+          <a href="#" data-wa class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 20 20" aria-label="WhatsApp" role="img"><use href="#i-wa"/></svg><span data-wa-label>+234 816 530 9432</span></a>
+          <a href="#" data-tel class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 20 20" aria-label="Call" role="img"><use href="#i-phone"/></svg><span data-wa-label>+234 816 530 9432</span></a>
+          <a href="mailto:support@ecoonenergy.com" class="block hover:underline">support@ecoonenergy.com</a>
+          <a href="https://instagram.com/ecoonenergy" target="_blank" rel="noopener" class="flex items-center gap-2 hover:underline" aria-label="Instagram ecoonenergy"><svg class="ico text-[17px] text-black" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>ecoonenergy</a>
         </div>
       </div>
       <img src="assets/img/logo-black.png" alt="Eco One" class="w-full max-w-[560px] h-auto">
@@ -433,13 +433,17 @@
         <a class="flink" href="#book">Reserve a detail <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </nav>
       <div class="lg:text-right text-sm leading-[1.8]">
-        © 2026 Eco One · A 0xCarbon product<br>
+        © 2026 Eco One<br>
         <a href="#" class="hover:underline">Terms</a> · <a href="#" class="hover:underline">Privacy</a> · <a href="#" class="hover:underline">Cancellations and refunds</a><br>
         Ikoyi · Victoria Island · Lekki Phase 1 · Lekki Phase 2
       </div>
     </div>
   </div>
 </footer>
+
+<!-- Bubble pit: revealed under the footer at the very bottom of the page (see assets/js/bubbles.js) -->
+<div class="pit-space" data-pit-space aria-hidden="true"></div>
+<div class="pit" data-pit aria-hidden="true"><canvas></canvas></div>
 
 <!-- Sticky mobile CTA -->
 <div class="md:hidden fixed inset-x-0 bottom-0 z-30 p-3 transition-transform duration-300" data-sticky-cta>
@@ -477,9 +481,12 @@
   <symbol id="i-pulse" viewBox="0 0 20 20"><circle cx="14" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="6" cy="14" r="1.3"/></symbol>
   <symbol id="i-ring" viewBox="0 0 20 20"><circle cx="6" cy="2" r="1.3"/><circle cx="10" cy="2" r="1.3"/><circle cx="14" cy="2" r="1.3"/><circle cx="2" cy="6" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="18" cy="14" r="1.3"/><circle cx="6" cy="18" r="1.3"/><circle cx="10" cy="18" r="1.3"/><circle cx="14" cy="18" r="1.3"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.5" cy="6.5" r="1.4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
 </svg>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
+<script src="assets/js/bubbles.js?v=9" defer></script>
+<script src="assets/js/pixels.js?v=9" defer></script>
 </body>
 </html>
