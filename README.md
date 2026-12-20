@@ -55,3 +55,7 @@ assets/icons/          your dot phone and WhatsApp icons (the other dot icons ar
 ## Pixel dissolve buttons
 
 `assets/js/pixels.js` gives a button a pixel-by-pixel colour fill on hover. Add `data-pix="#fill colour"` (and optionally `data-pix-ink="#text colour"`) to any button or link to use it. Pixel size and speed are set at the top of the file.
+
+## Images
+
+Photos are served as WebP in several widths (`name-640/960/1400/1600.webp`) through `srcset`, so each screen downloads only the size it needs. The original .jpg files are kept as masters. To add a photo, export it the same way (WebP, quality about 80) and copy an existing `<img>` tag.
