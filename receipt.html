@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your receipt · Eco One</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=13">
+</head>
+<body class="min-h-svh flex flex-col">
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 20 20"><circle cx="10" cy="2" r="1.3"/><circle cx="14" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="14" cy="14" r="1.3"/><circle cx="10" cy="18" r="1.3"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol><symbol id="i-check" viewBox="0 0 20 16"><circle cx="18" cy="2" r="1.3"/><circle cx="14" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="6" cy="14" r="1.3"/></symbol><symbol id="i-dl" viewBox="0 0 20 20"><path d="M9 2h2v10.2l3.3-3.3 1.4 1.4L10 16 4.3 10.3l1.4-1.4L9 12.2V2zM3 17h14v2H3z"/></symbol><symbol id="i-share" viewBox="0 0 20 20"><path d="M15 13a3 3 0 0 0-2.2 1l-5.9-3.2a3 3 0 0 0 0-1.6L12.8 6A3 3 0 1 0 12 4c0 .3 0 .5.1.8L6.2 8a3 3 0 1 0 0 4l5.9 3.2A3 3 0 1 0 15 13z"/></symbol></defs></svg>
+
+<header class="flex items-center justify-between gap-3 px-3 pt-3 md:px-5 md:pt-5">
+  <a href="index.html" aria-label="Eco One home" class="h-[38px] px-3.5 rounded-md bg-green flex items-center flex-none"><img src="assets/img/logo-black.png" alt="Eco One" class="h-4 md:h-[18px] w-auto"></a>
+  <a href="index.html" class="tab !flex-none !px-4">Back to the site</a>
+</header>
+
+<main class="wrap flex-1 py-10 md:py-14">
+  <div class="mx-auto max-w-[1080px] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-8 lg:gap-14 items-start">
+
+    <!-- Receipt image -->
+    <div class="order-2 lg:order-1">
+      <div class="rc-frame" data-rc-frame>
+        <div class="rc-skel" data-rc-skel aria-hidden="true"></div>
+        <img data-rc-img alt="" class="w-full h-auto rounded-[18px] outline outline-1 outline-white/10" hidden>
+      </div>
+    </div>
+
+    <!-- Status and actions -->
+    <div class="order-1 lg:order-2 lg:sticky lg:top-8 flex flex-col gap-6" aria-live="polite">
+      <div data-rc-state="loading">
+        <span class="lbl live">Confirming payment</span>
+        <h1 class="hd h2 mt-4">One moment&hellip;</h1>
+        <p class="lead text-silver mt-4">We&rsquo;re checking with Paystack that your payment went through. This takes a few seconds.</p>
+      </div>
+
+      <div data-rc-state="paid" hidden>
+        <span class="lbl text-green">Payment received</span>
+        <h1 class="hd h2 mt-4">You&rsquo;re booked, <span data-rc="first"></span>.</h1>
+        <p class="lead text-silver mt-4">Booking <strong class="text-white font-medium" data-rc="ref"></strong>. We&rsquo;ll confirm your slot on WhatsApp shortly. Keep this receipt for your records.</p>
+        <div class="flex flex-col gap-2.5 mt-8">
+          <button type="button" class="btn btn-go w-full !h-14 !justify-between !px-5" data-rc-wa><span>Send to Eco One on WhatsApp</span><svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg></button>
+          <button type="button" class="btn btn-wht w-full !h-14 !justify-between !px-5" data-rc-download><span>Download receipt</span><svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-dl"/></svg></button>
+          <button type="button" class="btn btn-gry w-full !h-14 !justify-between !px-5" data-rc-share><span>Share receipt</span><svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-share"/></svg></button>
+        </div>
+        <div class="rc-share mt-2.5" data-rc-sharebar hidden>
+          <p class="text-sm text-silver mb-2.5">Share to</p>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+            <a class="rc-chip" data-share="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="rc-chip" data-share="x" target="_blank" rel="noopener">X</a>
+            <a class="rc-chip" data-share="facebook" target="_blank" rel="noopener">Facebook</a>
+            <a class="rc-chip" data-share="email">Email</a>
+            <button type="button" class="rc-chip" data-share="copy">Copy link</button>
+          </div>
+        </div>
+        <p class="text-[13px] text-grey mt-5">A copy of your payment confirmation was also sent to your email by Paystack.</p>
+      </div>
+
+      <div data-rc-state="pending" hidden>
+        <span class="lbl">Payment not confirmed yet</span>
+        <h1 class="hd h2 mt-4">We&rsquo;re still checking</h1>
+        <p class="lead text-silver mt-4">If you completed the payment, it can take a minute to show. This page checks again automatically. If you were charged and this doesn&rsquo;t update, message us with your booking code <strong class="text-white font-medium" data-rc="ref"></strong>.</p>
+        <div class="flex flex-col gap-2.5 mt-8">
+          <button type="button" class="btn btn-wht w-full !h-14 !justify-between !px-5" data-rc-retry><span>Check again</span><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <a class="btn btn-gry w-full !h-14 !justify-between !px-5" data-rc-help target="_blank" rel="noopener"><span>Chat with us on WhatsApp</span><svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+
+      <div data-rc-state="error" hidden>
+        <span class="lbl">Receipt not found</span>
+        <h1 class="hd h2 mt-4">We couldn&rsquo;t find that booking</h1>
+        <p class="lead text-silver mt-4" data-rc="error">Please check the link, or message us and we&rsquo;ll help.</p>
+        <a class="btn btn-gry w-full !h-14 !justify-between !px-5 mt-8" data-rc-help target="_blank" rel="noopener"><span>Chat with us on WhatsApp</span><svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      </div>
+
+      <p class="sr-only" data-rc-text></p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/config.js?v=13"></script>
+<script src="assets/js/receipt.js?v=13" defer></script>
+</body>
+</html>

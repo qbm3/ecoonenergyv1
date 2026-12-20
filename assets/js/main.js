@@ -1,20 +1,4 @@
-/* Eco One landing page
-   ---------------------------------------------------------------
-   Settings: fill these in before launch.
-   WHATSAPP_NUMBER: international format, digits only, e.g. "2348031234567".
-   PAYSTACK_PUBLIC_KEY: "pk_live_..." (or "pk_test_..." while testing).
-   While the Paystack key is empty, "Pay" sends the booking to WhatsApp instead. */
-const CONFIG = {
-  WHATSAPP_NUMBER: '2348165309432',
-  PAYSTACK_PUBLIC_KEY: '',
-  DISCOUNT: 0.15,
-  PRICES: {
-    'Executive Exterior': 30000,
-    'Premium In & Out': 55000,
-    'Deep Refresh': 80000,
-    'Signature Reset': 110000,
-  },
-};
+/* Eco One landing page. Settings (WhatsApp number, bookings link, prices) are in config.js. */
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -179,29 +163,108 @@ function loadPaystack() {
   });
 }
 
+// Talks to the bookings sheet script. Plain-text body avoids a CORS preflight, which Apps Script can't answer.
+async function bookingsApi(params, body) {
+  const url = CONFIG.BOOKINGS_URL + (params ? '?' + new URLSearchParams(params) : '');
+  const res = await fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'Something went wrong');
+  return data;
+}
+
+// Prices and the launch discount come from the sheet, so the team can change them without touching code.
+if (CONFIG.BOOKINGS_URL) {
+  bookingsApi({ action: 'prices' }).then(d => {
+    if (d.prices && Object.keys(d.prices).length) CONFIG.PRICES = d.prices;
+    if (typeof d.discount === 'number') CONFIG.DISCOUNT = d.discount;
+    const save = $('[data-out="save"]', booking);
+    if (save && save.previousElementSibling) save.previousElementSibling.textContent = CONFIG.DISCOUNT ? `${Math.round(CONFIG.DISCOUNT * 100)}% launch discount` : 'Discount';
+    render();
+  }).catch(() => {});
+}
+
+const payBtn = $('button[type="submit"]', booking);
+const payNote = $('[data-pay-note]', booking);
+let lastBooking = null; // reuse the same booking if the customer closes Paystack and tries again
+
+function setBusy(on, label) {
+  payBtn.disabled = on;
+  payBtn.setAttribute('aria-busy', String(on));
+  if (label) $('[data-out="pay"]', booking).textContent = label;
+  if (!on) render();
+}
+function showNote(text, isError) {
+  if (!payNote) return;
+  payNote.textContent = text;
+  payNote.classList.toggle('pay-err', !!isError);
+}
+
+function bookingPayload() {
+  const f = booking.elements;
+  return {
+    kind: state.kind, pkg: state.pkg, vtype: state.vtype, count: state.count, boat: f.boat.value,
+    name: f.name.value.trim(), whatsapp: f.whatsapp.value.trim(), email: f.email.value.trim(),
+    area: f.area.value, datetime: f.datetime.value, address: f.address.value.trim(), coupon: f.coupon.value.trim(),
+  };
+}
+
+function receiptUrl(ref, key) {
+  return new URL('receipt.html' + (ref ? `?ref=${encodeURIComponent(ref)}&k=${encodeURIComponent(key)}` : ''), location.href).href;
+}
+
 booking.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!validate()) return;
+  if (payBtn.disabled || !validate()) return;
+  showNote('');
 
-  // Boats, or no Paystack key yet: send the request on WhatsApp.
-  if (state.kind === 'marine' || !CONFIG.PAYSTACK_PUBLIC_KEY) {
+  // No sheet connected yet: send the request on WhatsApp, as before.
+  if (!CONFIG.BOOKINGS_URL) {
     window.open(waLink(bookingSummary()), '_blank', 'noopener');
     return;
   }
 
+  // Boats: save the request, then continue on WhatsApp for the quote.
+  if (state.kind === 'marine') {
+    const win = window.open('', '_blank'); // opened now, so the browser doesn't block it after the wait
+    setBusy(true, 'Saving your request\u2026');
+    try {
+      const d = await bookingsApi(null, { action: 'book', booking: bookingPayload() });
+      const link = waLink(bookingSummary() + `\nBooking code: ${d.ref}`);
+      if (win) win.location.href = link; else location.href = link;
+      showNote(`Request saved. Your booking code is ${d.ref}.`);
+    } catch (err) {
+      if (win) win.close();
+      showNote(err.message + '. Please try again or chat with us on WhatsApp.', true);
+    }
+    setBusy(false);
+    return;
+  }
+
+  setBusy(true, 'Saving your booking\u2026');
   try {
+    const payload = bookingPayload();
+    const key = JSON.stringify(payload);
+    let d = lastBooking && lastBooking.key === key ? lastBooking.data : null;
+    if (!d) {
+      d = await bookingsApi(null, { action: 'book', booking: { ...payload, returnUrl: receiptUrl() } });
+      lastBooking = { key, data: d };
+    }
+    // Show the price the sheet worked out (it includes any coupon).
+    $('[data-out="was"]', booking).textContent = naira(d.price);
+    $('[data-out="save"]', booking).textContent = '\u2212' + naira(d.discount);
+    $('[data-out="total"]', booking).textContent = naira(d.amount);
+
+    setBusy(true, 'Opening secure checkout\u2026');
     await loadPaystack();
-    const popup = new window.PaystackPop();
-    popup.newTransaction({
-      key: CONFIG.PAYSTACK_PUBLIC_KEY,
-      email: booking.elements.email.value.trim(),
-      amount: state.total * 100, // kobo
-      currency: 'NGN',
-      metadata: { custom_fields: [{ display_name: 'Booking', variable_name: 'booking', value: bookingSummary() }] },
-      onSuccess: tx => { window.location.href = waLink(bookingSummary(tx.reference)); },
+    new window.PaystackPop().resumeTransaction(d.access_code, {
+      onSuccess: () => { location.href = receiptUrl(d.ref, d.key); },
+      onCancel: () => { setBusy(false); showNote('Payment not completed. Your details are saved, so you can try again.'); },
+      onError: () => { location.href = d.authorization_url; },
     });
-  } catch {
-    window.open(waLink(bookingSummary()), '_blank', 'noopener');
+    payBtn.disabled = false; payBtn.setAttribute('aria-busy', 'false');
+  } catch (err) {
+    setBusy(false);
+    showNote((err && err.message ? err.message : 'Something went wrong') + '. Please try again or chat with us on WhatsApp.', true);
   }
 });
 

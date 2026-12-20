@@ -59,3 +59,7 @@ assets/icons/          your dot phone and WhatsApp icons (the other dot icons ar
 ## Images
 
 Photos are served as WebP in several widths (`name-640/960/1400/1600.webp`) through `srcset`, so each screen downloads only the size it needs. The original .jpg files are kept as masters. To add a photo, export it the same way (WebP, quality about 80) and copy an existing `<img>` tag.
+
+## Booking, payment and receipt
+
+Bookings are saved to a Google Sheet through a small Apps Script (`booking/Code.gs`). Payments go through Paystack, and `receipt.html` shows a receipt the customer can download, share, or send to Eco One on WhatsApp. Setup steps are in `booking/SETUP.md`. Site settings (WhatsApp number, bookings link, fallback prices) are in `assets/js/config.js`.
