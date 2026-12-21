@@ -30,6 +30,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=15">
+  <style>
+    /* Hero headline: space between the headline and the green "Get your price" card on laptops and desktops.
+       Bigger number = headline sits higher. Smaller number = headline sits lower (the gap never goes below 40px). */
+    @media (min-width: 1024px) { .hero-h1 { margin-bottom: 20px; } }
+  </style>
 </head>
 <body>
 
@@ -65,7 +70,7 @@
   <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/img/hero-poster.webp" aria-hidden="true" data-hero-video data-src-sm="assets/video/hero-sm.mp4" data-src-lg="assets/video/hero.mp4"></video>
   <div class="absolute inset-0 bg-black/50"></div>
   <div class="wrap relative flex-1 flex flex-col justify-end gap-10 pt-36 pb-6 md:pb-9 lg:pt-[260px]">
-    <h1 class="hd text-[clamp(52px,8.9vw,140px)] leading-[.98] tracking-[-.045em] md:whitespace-nowrap lg:mb-auto">Better care for <br class="hidden md:inline">what moves you.</h1>
+    <h1 class="hd text-[clamp(52px,8.9vw,140px)] leading-[.98] tracking-[-.045em] md:whitespace-nowrap hero-h1">Better care for <br class="hidden md:inline">what moves you.</h1>
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
       <div class="max-w-[520px] flex flex-col gap-6">
         <p class="text-lg md:text-xl leading-normal text-[#E2E2E2]">Detailed automobile and marine maintenance services and energy support coming to you in ease.</p>
