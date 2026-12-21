@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* Roda Sans is the brand heading font (paid licence).
-   Uses the installed font if the device has it; otherwise loads assets/fonts/RodaSans-Light.woff2
-   once the licensed web font file is added there. Until then, Archivo stands in. */
+   "Roda Sans Web" loads assets/fonts/RodaSans-Light.woff2 once the licensed web font file is added.
+   Until then, devices with Roda Sans installed use it, and everyone else sees Archivo. */
 @font-face {
   font-family: "Roda Sans";
   src: local("Roda Sans Light"), local("RodaSans-Light"), url("../fonts/RodaSans-Light.woff2") format("woff2");
