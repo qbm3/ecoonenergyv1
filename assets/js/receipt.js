@@ -58,7 +58,7 @@
   /* ---------- Draw the receipt ---------- */
   const W = 1080, H = 1350;
   const GREEN = '#37FC4D', INK = '#000', D2 = '#171717', D3 = '#262626', SILVER = '#BDBDBD', GREY = '#8E8E8E';
-  const HEAD = '"Roda Sans", Archivo, system-ui, sans-serif'; // Roda Sans Light once its web font is in assets/fonts
+  const HEAD = '"Roda Sans Web", "Roda Sans", Archivo, system-ui, sans-serif'; // Roda Sans Light once its web font is in assets/fonts
   const BODY = '"Google Sans", system-ui, sans-serif';
 
   function loadImg(src) {
