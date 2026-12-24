@@ -60,6 +60,8 @@ This copies the site, without the source files or the sheet script, into the fol
 
 ## Change a price
 
+The prices in the code are what customers pay during the launch offer. The full price is worked out from them (divided by 0.85, rounded up to the next ₦100). The page and the sheet both switch to it by themselves on 1 February 2027.
+
 Prices are in two places, and `npm test` fails if they differ: `PRICES` in `assets/js/config.js` (what the page shows) and `PRICES` in `booking/Code.gs` (what customers are charged). After changing `Code.gs`, publish a new version of the script.
 
 ## Before this goes live

@@ -69,7 +69,7 @@ Forms on `staging` run in test mode: they send nothing to the bookings sheet or 
 |---|---|---|
 | Subpage hero | `{{> hero}}` | Photo, heading, one line and one or two buttons, set at the top of the page file |
 | Fact list | `.facts` | Lines with a rule between them |
-| Price table | `{{pricetable}}` | Car prices from `config.js` |
+| Price tables | `{{carprices}}`, `{{boatprices}}`, `{{fleetrates}}`, `{{repeatrates}}` | Launch prices from `config.js`, with the full price crossed out until the offer ends |
 | Choices | `{{choose:…}}`, `{{tick:…}}` | One answer, or several |
 | Equipment list | `{{equipment:…}}` | Rows that open to ask how many and watts |
 | Coming-soon label | `{{soon}}` | Any service that is not open |

@@ -1,9 +1,9 @@
 [
   { "slug": "care", "name": "Care", "icon": "drop", "open": true, "line": "Cleaning and detailing for cars and boats, at your place." },
   { "slug": "power", "name": "Power", "icon": "bolt", "open": true, "line": "Quiet battery power for small events, homes and shops." },
-  { "slug": "sense", "name": "Sense", "icon": "pulse", "open": false, "line": "Health checks for cars and boats, with a written report." },
-  { "slug": "assist", "name": "Assist", "icon": "plus", "open": false, "line": "Roadside help inside our service area." },
+  { "slug": "sense", "name": "Sense", "icon": "pulse", "open": false, "line": "Regular health checks for cars and boats." },
+  { "slug": "assist", "name": "Assist", "icon": "plus", "open": false, "line": "Roadside help in our service area." },
   { "slug": "supply", "name": "Supply", "icon": "record", "open": false, "line": "Parts, products and vehicles, found for you." },
-  { "slug": "connect", "name": "Connect", "icon": "link", "open": false, "line": "Vetted specialists for cars and boats." },
-  { "slug": "membership", "name": "Membership", "icon": "ring", "open": false, "line": "One monthly plan across all six services." }
+  { "slug": "connect", "name": "Connect", "icon": "link", "open": false, "line": "Trusted specialists arranged for you." },
+  { "slug": "membership", "name": "Membership", "icon": "ring", "open": false, "line": "One plan across all our services." }
 ]

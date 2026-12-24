@@ -22,6 +22,10 @@
   --color-grey: #8E8E8E;
   --color-silver: #BDBDBD;
 
+  /* Motion: enter and leave with ease-out, move on screen with ease-in-out */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
   --font-head: "Roda Sans", "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Google Sans", ui-sans-serif, system-ui, sans-serif;
 }
@@ -148,14 +152,16 @@
   @media (min-width: 768px) { .row-b { gap: 24px; padding: 26px 0; } }
   .row-t { flex: 1; font: 300 26px/1.1 var(--font-head); letter-spacing: -.02em; }
   @media (min-width: 768px) { .row-t { font-size: 32px; } }
-  .row .arrow { transition: transform .3s ease; }
+  .row .arrow { transition: transform .24s var(--ease-out); }
   .row.open .arrow { transform: rotate(90deg); }
-  .row .body { display: none; }
-  .row.open .body { display: block; animation: fadein .5s ease both; }
-  .bar { height: 2px; background: var(--color-green); width: 0; }
+  /* Opens and closes from its current height, so a quick second tap never jumps */
+  .row .body { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .24s var(--ease-out), opacity .24s var(--ease-out), visibility .24s; }
+  .row.open .body { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+  .body-in { min-height: 0; overflow: hidden; }
+  .bar { height: 2px; background: var(--color-green); transform: scaleX(0); transform-origin: left; }
   .bar.run { animation: grow 7s linear forwards; }
 
-  .media img, .media .tag { opacity: 0; transition: opacity .5s ease; }
+  .media img, .media .tag { opacity: 0; transition: opacity .4s ease; }
   .media .on { opacity: 1; }
 
   /* Square icon buttons and review pips */
@@ -164,10 +170,10 @@
     display: inline-flex; align-items: center; justify-content: center; transition: transform .1s ease-out, background-color .2s ease;
   }
   .sq:hover { background: var(--color-green); color: #000; }
-  .pip { width: 8px; height: 8px; border-radius: 4px; background: #C4C4C4; transition: background-color .3s ease, width .3s ease; }
+  .pip { width: 8px; height: 8px; border-radius: 4px; background: #C4C4C4; transition: background-color .2s ease; }
   .pip.on { background: #000; width: 22px; }
   .rev { display: none; }
-  .rev.on { display: block; animation: revin .6s cubic-bezier(.2,.8,.2,1) both; }
+  .rev.on { display: block; animation: revin .4s var(--ease-out) both; }
   .rev.on.back { animation-name: revback; }
 
   /* Next-review button: fills with green, then moves on */
@@ -184,19 +190,27 @@
     background-size: 64px 64px;
   }
 
-  .zoom { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-  .ben:hover .zoom { transform: scale(1.04); }
+  .zoom { transition: transform .6s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .ben:hover .zoom { transform: scale(1.03); } }
 
   .flink {
     display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,.25);
-    padding: 10px 0; font: 300 28px/1.1 var(--font-head); letter-spacing: -.02em; color: #000; transition: padding .25s ease;
+    padding: 10px 0; font: 300 28px/1.1 var(--font-head); letter-spacing: -.02em; color: #000;
   }
   @media (min-width: 768px) { .flink { font-size: 38px; } }
-  .flink:hover { padding-left: 8px; }
+  .flink .ico { transition: transform .2s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .flink:hover .ico { transform: translateX(-8px); } }
 
   dialog.sheet { border: 0; padding: 0; margin: auto; inset: 0; position: fixed; background: transparent; max-width: 480px; width: calc(100% - 40px); max-height: calc(100dvh - 40px); }
   dialog.sheet::backdrop { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  dialog.sheet[open] > div { animation: pop .3s cubic-bezier(.2,.9,.25,1) both; }
+  dialog.sheet, dialog.sheet::backdrop { opacity: 0; transition: opacity .25s var(--ease-out), overlay .25s allow-discrete, display .25s allow-discrete; }
+  dialog.sheet > div { transform: scale(.96); transition: transform .25s var(--ease-out); }
+  dialog.sheet[open], dialog.sheet[open]::backdrop { opacity: 1; }
+  dialog.sheet[open] > div { transform: none; }
+  @starting-style {
+    dialog.sheet[open], dialog.sheet[open]::backdrop { opacity: 0; }
+    dialog.sheet[open] > div { transform: scale(.96); }
+  }
 
   /* Bubble pit under the footer: a fixed, lit floor behind the page */
   :root { --pit-h: clamp(220px, 36vh, 340px); }
@@ -212,27 +226,37 @@
   .pit canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   @media (prefers-reduced-motion: reduce) { .pit-space, .pit { display: none; } }
 
-  .menu { display: none; }
-  .menu.open { display: flex; animation: fadein .2s ease both; }
+  /* The menu grows out of the bar above it, and leaves the same way, faster */
+  .menu { display: none; opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top; transition: opacity .14s var(--ease-out), transform .14s var(--ease-out), display .14s allow-discrete; }
+  .menu.open { display: flex; opacity: 1; transform: none; transition-duration: .2s; }
+  @starting-style { .menu.open { opacity: 0; transform: translateY(-6px) scale(.98); } }
+
+  /* Steps, cards and benefits arrive once, in reading order. main.js adds the class only to groups below the screen. */
+  .reveal > * { opacity: 0; transform: translateY(12px); }
+  .reveal.in > * { opacity: 1; transform: none; transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); transition-delay: calc(var(--i, 0) * 50ms); }
 
   .snap { scroll-snap-type: x mandatory; scrollbar-width: none; }
   .snap::-webkit-scrollbar { display: none; }
   .snap > * { scroll-snap-align: start; }
 }
 
-@keyframes grow { from { width: 0 } to { width: 100% } }
+@keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 @keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
-@keyframes revin { from { opacity: 0; transform: translateX(48px) } to { opacity: 1; transform: none } }
-@keyframes revback { from { opacity: 0; transform: translateX(-48px) } to { opacity: 1; transform: none } }
+@keyframes revin { from { opacity: 0; transform: translateX(24px) } to { opacity: 1; transform: none } }
+@keyframes revback { from { opacity: 0; transform: translateX(-24px) } to { opacity: 1; transform: none } }
 @keyframes revfill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 @keyframes revink { 0%, 80% { color: #fff } 100% { color: #000 } }
-@keyframes pop { from { opacity: 0; transform: scale(.95) translateY(8px) } to { opacity: 1; transform: none } }
+
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bar.run { animation: none; width: 100%; }
-  .row.open .body, .rev.on, dialog.sheet[open] > div { animation: fadein .2s ease both; }
-  .zoom, .flink, .media img, .media .tag { transition: none; }
+  .bar.run { animation: none; transform: none; }
+  .row .body { transition: opacity .2s ease; }
+  .rev.on, .rev.on.back { animation: fadein .2s ease both; }
+  .menu, .menu.open, dialog.sheet > div, .reveal > * { transform: none; }
+  @starting-style { .menu.open, dialog.sheet[open] > div { transform: none; } }
+  .zoom, .flink .ico, .row .arrow { transition: none; }
+  .ben:hover .zoom, .flink:hover .ico { transform: none; }
   .btn:active, .tab:active, .seg:active, .dseg:active, .ptab:active, .row-b:active, .sq:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -304,7 +328,18 @@ label.dseg:has(:focus-visible), .eq-name:has(:focus-visible) { outline: 2px soli
 .eq-more .inp { background: #333; }
 .eq-more label { display: flex; flex-direction: column; justify-content: flex-end; }
 
-/* Price table, on light */
+/* Price table, on light. The crossed-out full price goes when the launch offer ends. */
+.price { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.price s { font: 400 13px/1 var(--font-body); letter-spacing: 0; color: #5A5A5A; }
+.price s[hidden] { display: none; }
+[data-item][hidden] { display: none; }
+@media (max-width: 767px) {
+  .ptable tr:has(td + td + td), .ptable tr:has(th + th + th + th) { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .ptable tr:has(td + td + td) th { grid-column: 1 / -1; border: 0; padding-bottom: 0; font-weight: 500; }
+  .ptable tr:has(th + th + th + th) th:first-child { display: none; }
+  .ptable tr:has(td + td + td) td, .ptable tr:has(th + th + th + th) th { text-align: left; }
+  .ptable tr:has(td + td + td) .price { align-items: flex-start; }
+}
 .ptable-wrap { overflow-x: auto; }
 .ptable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .ptable th, .ptable td { padding: 18px 14px 18px 0; border-bottom: 1px solid #C9C9C9; text-align: right; font-size: 15px; }

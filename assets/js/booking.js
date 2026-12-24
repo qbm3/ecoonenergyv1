@@ -60,18 +60,18 @@ if (car) {
   countButtons($('[data-counts]', car));
   watchForm(car);
   if (q.get('type') in CONFIG.PRICES) car.elements.vtype.value = q.get('type');
-  const pack = $$('[name="pkg"]', car).find(r => r.value === q.get('package'));
+  $$('[name="pkg"]', car).forEach(r => { r.disabled = CONFIG.SOON.includes(r.value); });
+  const pack = $$('[name="pkg"]', car).find(r => r.value === q.get('package') && !r.disabled);
   if (pack) pack.checked = true;
 
   const read = () => {
     const vtype = car.elements.vtype.value;
     const pkg = car.elements.pkg.value;
     const row = CONFIG.PRICES[vtype];
-    const price = row ? row[pkg] * count : 0;
-    const total = price - Math.round(price * CONFIG.DISCOUNT);
-    const addons = $$('[name="addons"]:checked', car).map(a => a.value);
+    const price = row ? CONFIG.full(row[pkg]) * count : 0;
+    const total = row ? CONFIG.price(row[pkg]) * count : 0;
     // Buses, trucks and other vehicles are priced by the team first.
-    return { vtype, pkg, price, total, addons, quote: !row };
+    return { vtype, pkg, price, total, quote: !row };
   };
 
   function draw() {
@@ -84,9 +84,8 @@ if (car) {
     out('was').textContent = naira(b.price);
     out('save').textContent = '\u2212' + naira(b.price - b.total);
     $('[data-save-row]', car).hidden = b.price === b.total;
-    out('save-label').textContent = `${Math.round(CONFIG.DISCOUNT * 100)}% launch discount`;
+    out('save-label').textContent = 'Launch offer, 15% off';
     out('total').textContent = naira(b.total);
-    out('addons').hidden = !b.addons.length || b.quote;
     out('pay').textContent = b.quote ? 'Ask for a quote' : `Pay ${naira(b.total)} securely`;
   }
   car.addEventListener('change', draw);
@@ -132,7 +131,6 @@ if (car) {
     if (b.quote) {
       busy(true, 'Sending\u2026');
       const details = [['Vehicle', `${b.vtype} \u00D7 ${count}`], ['Package', b.pkg]];
-      if (b.addons.length) details.push(['Add-ons', b.addons.join(', ')]);
       if (f('coupon')) details.push(['Coupon', f('coupon')]);
       try {
         const d = CONFIG.TEST_MODE ? {} : await bookingsApi(null, { action: 'quote', request: { service: 'Car care', details, ...who } });
@@ -149,7 +147,7 @@ if (car) {
 
     busy(true, 'Saving your booking\u2026');
     try {
-      const payload = { kind: 'vehicle', pkg: b.pkg, vtype: b.vtype, count, addons: b.addons, coupon: f('coupon'), ...who };
+      const payload = { kind: 'vehicle', pkg: b.pkg, vtype: b.vtype, count, coupon: f('coupon'), ...who };
       const id = JSON.stringify(payload);
       let d = last && last.id === id ? last.data : null;
       if (!d) {
@@ -176,6 +174,29 @@ if (car) {
     }
   });
   draw();
+}
+
+/* ---------- Booking page: price guide for boats ---------- */
+const guide = $('[data-boat-guide]');
+if (guide) {
+  const form = $('[data-service="Boat care"]');
+  $$('option', form.elements.work).forEach(o => { if (CONFIG.SOON.includes(o.value)) o.remove(); });
+  const drawGuide = () => {
+    const service = form.elements.work.value;
+    const row = CONFIG.BOAT_PRICES[service];
+    const length = form.elements.namedItem('length').value; // .length alone is the number of fields
+    const n = row && row[length];
+    $('[data-guide-what]', guide).textContent = `${service} \u00B7 ${length}`;
+    $('[data-guide-price]', guide).textContent = n ? naira(CONFIG.price(n)) : 'By quote';
+    $('[data-guide-was]', guide).textContent = n ? naira(CONFIG.full(n)) : '';
+    $('[data-guide-full]', guide).hidden = !n || !CONFIG.onOffer();
+    $('[data-guide-haul]', guide).hidden = service !== 'Anti-fouling';
+  };
+  form.addEventListener('change', drawGuide);
+  document.addEventListener('eco:prices', drawGuide);
+  const pick = new URLSearchParams(location.search).get('service');
+  if (pick in CONFIG.BOAT_PRICES && !CONFIG.SOON.includes(pick)) form.elements.work.value = pick;
+  setTimeout(drawGuide); // after the length from the link is filled in below
 }
 
 // Boat length carried over from the home page

@@ -24,14 +24,26 @@
 /* > edit > New version so the website picks them up.                  */
 /* ------------------------------------------------------------------ */
 
-// Price per vehicle, in naira. Keep it the same as PRICES in assets/js/config.js.
-// A vehicle that is not listed here (bus, commercial truck, other) can only ask for a quote.
+// What a customer pays during the launch offer, in naira. Keep both lists the same as in
+// assets/js/config.js. A vehicle that is not listed (pickup, van, bus, truck) can only ask for a quote.
 const PRICES = {
-  'Sedan, hatchback or coupe': { Refresh: 20000, Standard: 30000, Premium: 45000 },
-  'Small SUV': { Refresh: 25000, Standard: 35000, Premium: 50000 },
-  'Large SUV': { Refresh: 30000, Standard: 45000, Premium: 60000 },
-  'Pickup or van': { Refresh: 35000, Standard: 50000, Premium: 70000 },
+  'Saloon, hatchback or coupe': { Basic: 45000, Advanced: 73000, Pro: 98000, Elite: 165000 },
+  'SUV': { Basic: 55000, Advanced: 79000, Pro: 109000, Elite: 210000 },
 };
+// Boats are never charged online. These are the guide prices shown to the customer and the team.
+const BOAT_PRICES = {
+  'Routine care': { 'Up to 20 ft': 100000, '21 to 30 ft': 150000, '31 to 40 ft': 210000 },
+  'Deep clean': { 'Up to 20 ft': 220000, '21 to 30 ft': 320000, '31 to 40 ft': 450000 },
+  'Interior detailing': { 'Up to 20 ft': 85000, '21 to 30 ft': 125000, '31 to 40 ft': 180000 },
+  'Hull cleaning and barnacle removal': { 'Up to 20 ft': 150000, '21 to 30 ft': 230000, '31 to 40 ft': 330000 },
+  'Anti-fouling': { 'Up to 20 ft': 750000, '21 to 30 ft': 1100000, '31 to 40 ft': 1600000 },
+  'Interior vacuuming': { 'Up to 20 ft': 35000, '21 to 30 ft': 50000, '31 to 40 ft': 70000 },
+};
+// Packages or boat services that are not ready yet, as in assets/js/config.js.
+const SOON = [];
+// The launch offer. The full price is the launch price divided by 0.85, rounded up to the next
+// 100 naira, so the launch price is a true 15% off. It ends by itself after LAUNCH_DISCOUNT_ENDS.
+const full_ = n => Math.ceil(n / 85) * 100;
 // The packages on the first landing page. They keep that page working while this script is
 // already updated. Empty this list once the new website is live: const OLD_PRICES = {};
 const OLD_PRICES = {
@@ -40,9 +52,9 @@ const OLD_PRICES = {
   'Deep Refresh': 80000,
   'Signature Reset': 110000,
 };
-const ADDONS = ['Wax or sealant', 'Stain treatment']; // priced by the team, never charged online
-const LAUNCH_DISCOUNT = 15;            // percent off every booking...
-const LAUNCH_DISCOUNT_ENDS = '2027-01-31'; // ...until the end of this day
+const ADDONS = []; // none for now. Anything listed here is priced by the team, never charged online
+const LAUNCH_DISCOUNT = 15;            // 15 while the offer runs, 0 to end it early.
+const LAUNCH_DISCOUNT_ENDS = '2027-01-31'; // the last day of the offer, Lagos time
 const COUPONS = {            // CODE: percent off. The best single discount wins; they never stack.
   // 'WELCOME10': 10,
 };
@@ -239,10 +251,17 @@ function book_(b) {
     const old = own_(OLD_PRICES, d.pkg);
     const row = own_(PRICES, d.vtype);
     const unit = old || (row && own_(row, d.pkg));
+    if (SOON.indexOf(d.pkg) >= 0) throw new Error(d.pkg + ' is coming soon. Please pick another package');
     if (!unit) throw new Error(old || row ? 'Unknown package: ' + d.pkg : 'Please ask for a quote for this vehicle');
-    price = unit * d.count;
-    discount = Math.round(price * bestDiscount_(d.coupon));
-    amount = price - discount;
+    if (old) { // the first landing page: a listed price with 15% taken off
+      price = old * d.count;
+      amount = price - Math.round(price * bestDiscount_(d.coupon));
+    } else {
+      price = full_(unit) * d.count;
+      const withCoupon = price - Math.round(price * couponOff_(d.coupon));
+      amount = launchDiscount_() ? Math.min(unit * d.count, withCoupon) : withCoupon;
+    }
+    discount = price - amount;
   } else {
     d.count = 1;
   }
@@ -352,6 +371,7 @@ function quote_(q) {
 
   const details = lines_(q.details);
   let flag = '';
+  if (what === 'BOT' && boatGuide_(q.details)) details.push(boatGuide_(q.details));
   if (what === 'PWR') {
     const load = powerLoad_(q.equipment, clean(q.hours));
     details.push.apply(details, load.lines);
@@ -501,25 +521,31 @@ function publicPrices_() {
     ok: true,
     prices: OLD_PRICES, // read by the first landing page
     priceTable: PRICES,
+    boatTable: BOAT_PRICES,
+    offer: launchDiscount_() > 0,
     discount: launchDiscount_(),
     blocked: blockedDays_(),
   };
 }
 
 function launchDiscount_() {
-  if (LAUNCH_DISCOUNT_ENDS && new Date() > endOfDay_(LAUNCH_DISCOUNT_ENDS)) return 0;
+  if (LAUNCH_DISCOUNT_ENDS && new Date() > new Date(LAUNCH_DISCOUNT_ENDS + 'T23:59:59.999+01:00')) return 0;
   return (Number(LAUNCH_DISCOUNT) || 0) / 100;
 }
 
-/** Best single discount wins: launch discount or coupon, never both. */
-function bestDiscount_(code) {
-  const coupon = code && COUPONS[code] ? Number(COUPONS[code]) / 100 : 0;
-  return Math.min(Math.max(launchDiscount_(), coupon), 0.9);
-}
+function couponOff_(code) { return code && own_(COUPONS, code) ? Math.min(Number(COUPONS[code]) / 100, 0.9) : 0; }
 
-function endOfDay_(d) {
-  const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return m ? new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59) : new Date(d);
+/** Best single discount wins: launch discount or coupon, never both. */
+function bestDiscount_(code) { return Math.max(launchDiscount_(), couponOff_(code)); }
+
+/** The guide price for a boat request, as a line for the team, or ''. */
+function boatGuide_(details) {
+  const answers = (Array.isArray(details) ? details : []).filter(p => Array.isArray(p)).map(p => clean(p[1]));
+  const row = answers.map(a => own_(BOAT_PRICES, a)).filter(Boolean)[0];
+  const n = row && answers.map(a => own_(row, a)).filter(Boolean)[0];
+  if (!n) return '';
+  const say = v => '\u20A6' + String(v).replace(/\B(?=(\d{3})+$)/g, ',');
+  return 'Guide price shown: ' + (launchDiscount_() ? say(n) + ' (launch offer, full price ' + say(full_(n)) + ')' : say(full_(n)));
 }
 
 /* ------------------------------------------------------------------ */
@@ -559,7 +585,7 @@ function notifyTeam_(ref) {
  * A repeat of the same code gets -2, -3 and so on.
  */
 const VEHICLE_CODES = {
-  'Sedan, hatchback or coupe': 'SED', 'Small SUV': 'SUV', 'Large SUV': 'SUV', 'Pickup or van': 'VAN',
+  'Saloon, hatchback or coupe': 'SED', 'Pickup or van': 'VAN',
   'Bus': 'BUS', 'Commercial truck': 'TRC', 'Other': 'OTH',
   'SUV': 'SUV', 'Sedan': 'SED', 'Truck': 'TRC', // the first landing page
 };

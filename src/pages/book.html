@@ -18,11 +18,11 @@ extra: {{> fleet}}
     <div id="p-car" role="tabpanel" aria-labelledby="tab-car">
     <form class="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-3" data-car novalidate>
       <div class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]">
-        {{select:vtype|Vehicle type|Sedan, hatchback or coupe;Small SUV;Large SUV;Pickup or van;Bus;Commercial truck;Other}}
+        {{select:vtype|Vehicle type|Saloon, hatchback or coupe;SUV;Pickup or van;Bus;Commercial truck;Other}}
         <div><span class="lab" id="f-count">How many?</span><div class="flex gap-1.5" role="group" aria-labelledby="f-count" data-counts data-seg="dseg"></div></div>
-        {{choose:pkg|Package|Refresh;Standard;Premium}}
+        {{choose:pkg|Package|Basic;Advanced;Pro;Elite}}
         <p class="text-[13px] text-silver -mt-3"><a href="care.html" class="underline">See what each package includes</a></p>
-        {{tick:addons|Add-ons (we confirm the price on WhatsApp)|Wax or sealant;Stain treatment}}
+
         <div class="grid sm:grid-cols-2 gap-4">
           {{select:area|Area|Ikoyi;Victoria Island;Lekki Phase 1;Lekki Phase 2}}
           {{input:datetime|Date and time|datetime-local||Please pick a date and time that is still to come.}}
@@ -36,10 +36,10 @@ extra: {{> fleet}}
           <h2 class="lbl">Your visit</h2>
           <p class="text-base" data-out="unit"></p>
           <div data-route="pay" class="flex flex-col gap-3.5 flex-1">
-            <div class="flex justify-between text-[15px] text-green-ink mt-2.5"><span>Price</span><span data-out="was"></span></div>
+            <div class="flex justify-between text-[15px] text-green-ink mt-2.5"><span>Full price</span><span data-out="was"></span></div>
             <div class="flex justify-between text-[15px] text-green-ink" data-save-row><span data-out="save-label"></span><span data-out="save"></span></div>
-            <p class="text-[15px] leading-[1.6] text-green-ink" data-out="addons" hidden>Add-ons are not in this total. We confirm their price on WhatsApp.</p>
-            <div class="mt-auto pt-6" aria-live="polite"><div class="text-sm text-green-ink">Total</div><div class="hd text-[clamp(48px,5.4vw,80px)] leading-none tracking-[-.05em] mt-1.5" data-out="total"></div></div>
+
+            <div class="mt-auto pt-6" aria-live="polite"><div class="text-sm text-green-ink">You pay</div><div class="hd text-[clamp(48px,5.4vw,80px)] leading-none tracking-[-.05em] mt-1.5" data-out="total"></div></div>
           </div>
           <p data-route="quote" hidden class="text-base leading-[1.6] text-green-ink mt-2.5 flex-1" data-out="why"></p>
           <button type="submit" class="btn btn-blk w-full !h-14 !text-base mt-3" data-pix="#ffffff" data-pix-ink="#000"><span data-out="pay"></span> {{go}}</button>
@@ -54,10 +54,11 @@ extra: {{> fleet}}
     <!-- Boats: quote only -->
     <div id="p-boat" role="tabpanel" aria-labelledby="tab-boat" class="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-3 items-start" hidden>
       <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="quote" data-service="Boat care" novalidate>
-        {{choose:water|Where is the boat?|In the water;Out of the water}}
         {{select:vessel|Vessel type|Motorboat;Yacht;Sailing boat;Catamaran;Jet ski;Other}}
-        {{choose:length|Length|Up to 25 ft;26 to 40 ft;41 to 60 ft;Over 60 ft}}
-        {{choose:work|What should we clean?|Hull and exterior;Interior and upholstery;Complete}}
+        {{choose:length|Length|Up to 20 ft;21 to 30 ft;31 to 40 ft;Over 40 ft}}
+        {{select:work|What does the boat need?|Routine care;Deep clean;Interior detailing;Hull cleaning and barnacle removal;Anti-fouling;Interior vacuuming;Barnacle removal only;Something else, or a mix}}
+        {{choose:water|Where is the boat?|In the water;Out of the water}}
+        <p class="text-[13px] text-silver -mt-3">In the water, we reach the decks, the inside and the surfaces above the waterline. The marina must allow the work.</p>
         <div class="grid sm:grid-cols-2 gap-4">
           {{choose:freshwater|Fresh water nearby?|Yes;No;Not sure}}
           {{choose:drainage|Drainage nearby?|Yes;No;Not sure}}
@@ -71,11 +72,14 @@ extra: {{> fleet}}
         {{> contact}}
         {{> submit button="Request a quote" small="Nothing to pay now."}}
       </form>
-      <div class="bg-green text-black rounded-[18px] p-6 md:p-7 flex flex-col gap-3.5">
-        <h2 class="lbl">How a boat quote works</h2>
-        <p class="hd text-[28px] md:text-[34px] leading-[1.1]">We price it by length, condition and access.</p>
-        <p class="text-base leading-[1.6] text-green-ink">You get a price on WhatsApp that says which surfaces are included. If you accept, we send a payment link and confirm the day.</p>
-        <p class="text-base leading-[1.6] text-green-ink">We clean the hull above the waterline. Barnacle removal and anti-fouling are coming soon.</p>
+      <div class="bg-green text-black rounded-[18px] p-6 md:p-7 flex flex-col gap-3.5 lg:sticky lg:top-20" data-boat-guide>
+        <h2 class="lbl">Guide price</h2>
+        <p class="text-base" data-guide-what></p>
+        <div aria-live="polite"><p class="hd text-[clamp(44px,4.6vw,68px)] leading-none tracking-[-.04em]" data-guide-price></p>
+        <p class="text-[15px] text-green-ink mt-3" data-guide-full><s data-guide-was></s> before the 15% launch offer, until 31 January 2027</p></div>
+        <p class="text-base leading-[1.6] text-green-ink">We confirm the price after we inspect your boat. You pay only after you accept it.</p>
+        <p class="text-base leading-[1.6] text-green-ink" data-guide-haul hidden>Anti-fouling needs a boatyard and a haul-out. Haul-out, storage and relaunch are quoted separately.</p>
+        <p class="text-base leading-[1.6] text-green-ink">Heavy growth, diving, underwater work and haul-out can cost extra.</p>
       </div>
     </div>
   </div>

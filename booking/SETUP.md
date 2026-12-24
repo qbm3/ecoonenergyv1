@@ -44,7 +44,7 @@ Setup takes about 15 minutes. You only do it once.
 | 1 | Full name | Website |
 | 2 | Automobile or marine | Website |
 | 3 | Vehicle type | Website |
-| 4 | Package | Website. Add-ons follow it, e.g. "Standard + Wax or sealant (to quote)" |
+| 4 | Package | Website |
 | 5 | Quantity | Website |
 | 6 | Area | Website |
 | 7 | Address | Website |

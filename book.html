@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=17">
+  <link rel="stylesheet" href="assets/css/styles.css?v=18">
 </head>
 <body>
 <a href="#main" class="skip btn btn-go">Skip to content</a>
@@ -86,11 +86,11 @@
     <div id="p-car" role="tabpanel" aria-labelledby="tab-car">
     <form class="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-3" data-car novalidate>
       <div class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]">
-        <div><label class="lab" for="f-vtype">Vehicle type</label><select id="f-vtype" name="vtype" class="inp"><option>Sedan, hatchback or coupe</option><option>Small SUV</option><option>Large SUV</option><option>Pickup or van</option><option>Bus</option><option>Commercial truck</option><option>Other</option></select></div>
+        <div><label class="lab" for="f-vtype">Vehicle type</label><select id="f-vtype" name="vtype" class="inp"><option>Saloon, hatchback or coupe</option><option>SUV</option><option>Pickup or van</option><option>Bus</option><option>Commercial truck</option><option>Other</option></select></div>
         <div><span class="lab" id="f-count">How many?</span><div class="flex gap-1.5" role="group" aria-labelledby="f-count" data-counts data-seg="dseg"></div></div>
-        <fieldset data-label="Package"><legend class="lab">Package</legend><div class="pick"><label class="dseg"><input type="radio" name="pkg" value="Refresh" checked>Refresh</label><label class="dseg"><input type="radio" name="pkg" value="Standard">Standard</label><label class="dseg"><input type="radio" name="pkg" value="Premium">Premium</label></div></fieldset>
+        <fieldset data-label="Package"><legend class="lab">Package</legend><div class="pick"><label class="dseg"><input type="radio" name="pkg" value="Basic" checked>Basic</label><label class="dseg"><input type="radio" name="pkg" value="Advanced">Advanced</label><label class="dseg"><input type="radio" name="pkg" value="Pro">Pro</label><label class="dseg"><input type="radio" name="pkg" value="Elite">Elite</label></div></fieldset>
         <p class="text-[13px] text-silver -mt-3"><a href="care.html" class="underline">See what each package includes</a></p>
-        <fieldset data-label="Add-ons (we confirm the price on WhatsApp)"><legend class="lab">Add-ons (we confirm the price on WhatsApp)</legend><div class="pick"><label class="dseg"><input type="checkbox" name="addons" value="Wax or sealant">Wax or sealant</label><label class="dseg"><input type="checkbox" name="addons" value="Stain treatment">Stain treatment</label></div></fieldset>
+
         <div class="grid sm:grid-cols-2 gap-4">
           <div><label class="lab" for="f-area">Area</label><select id="f-area" name="area" class="inp"><option>Ikoyi</option><option>Victoria Island</option><option>Lekki Phase 1</option><option>Lekki Phase 2</option></select></div>
           <div><label class="lab" for="f-datetime">Date and time</label><input id="f-datetime" name="datetime" class="inp" type="datetime-local" required><p class="err">Please pick a date and time that is still to come.</p></div>
@@ -108,10 +108,10 @@
           <h2 class="lbl">Your visit</h2>
           <p class="text-base" data-out="unit"></p>
           <div data-route="pay" class="flex flex-col gap-3.5 flex-1">
-            <div class="flex justify-between text-[15px] text-green-ink mt-2.5"><span>Price</span><span data-out="was"></span></div>
+            <div class="flex justify-between text-[15px] text-green-ink mt-2.5"><span>Full price</span><span data-out="was"></span></div>
             <div class="flex justify-between text-[15px] text-green-ink" data-save-row><span data-out="save-label"></span><span data-out="save"></span></div>
-            <p class="text-[15px] leading-[1.6] text-green-ink" data-out="addons" hidden>Add-ons are not in this total. We confirm their price on WhatsApp.</p>
-            <div class="mt-auto pt-6" aria-live="polite"><div class="text-sm text-green-ink">Total</div><div class="hd text-[clamp(48px,5.4vw,80px)] leading-none tracking-[-.05em] mt-1.5" data-out="total"></div></div>
+
+            <div class="mt-auto pt-6" aria-live="polite"><div class="text-sm text-green-ink">You pay</div><div class="hd text-[clamp(48px,5.4vw,80px)] leading-none tracking-[-.05em] mt-1.5" data-out="total"></div></div>
           </div>
           <p data-route="quote" hidden class="text-base leading-[1.6] text-green-ink mt-2.5 flex-1" data-out="why"></p>
           <button type="submit" class="btn btn-blk w-full !h-14 !text-base mt-3" data-pix="#ffffff" data-pix-ink="#000"><span data-out="pay"></span> <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
@@ -126,10 +126,11 @@
     <!-- Boats: quote only -->
     <div id="p-boat" role="tabpanel" aria-labelledby="tab-boat" class="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-3 items-start" hidden>
       <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="quote" data-service="Boat care" novalidate>
-        <fieldset data-label="Where is the boat?"><legend class="lab">Where is the boat?</legend><div class="pick"><label class="dseg"><input type="radio" name="water" value="In the water" checked>In the water</label><label class="dseg"><input type="radio" name="water" value="Out of the water">Out of the water</label></div></fieldset>
         <div><label class="lab" for="f-vessel">Vessel type</label><select id="f-vessel" name="vessel" class="inp"><option>Motorboat</option><option>Yacht</option><option>Sailing boat</option><option>Catamaran</option><option>Jet ski</option><option>Other</option></select></div>
-        <fieldset data-label="Length"><legend class="lab">Length</legend><div class="pick"><label class="dseg"><input type="radio" name="length" value="Up to 25 ft" checked>Up to 25 ft</label><label class="dseg"><input type="radio" name="length" value="26 to 40 ft">26 to 40 ft</label><label class="dseg"><input type="radio" name="length" value="41 to 60 ft">41 to 60 ft</label><label class="dseg"><input type="radio" name="length" value="Over 60 ft">Over 60 ft</label></div></fieldset>
-        <fieldset data-label="What should we clean?"><legend class="lab">What should we clean?</legend><div class="pick"><label class="dseg"><input type="radio" name="work" value="Hull and exterior" checked>Hull and exterior</label><label class="dseg"><input type="radio" name="work" value="Interior and upholstery">Interior and upholstery</label><label class="dseg"><input type="radio" name="work" value="Complete">Complete</label></div></fieldset>
+        <fieldset data-label="Length"><legend class="lab">Length</legend><div class="pick"><label class="dseg"><input type="radio" name="length" value="Up to 20 ft" checked>Up to 20 ft</label><label class="dseg"><input type="radio" name="length" value="21 to 30 ft">21 to 30 ft</label><label class="dseg"><input type="radio" name="length" value="31 to 40 ft">31 to 40 ft</label><label class="dseg"><input type="radio" name="length" value="Over 40 ft">Over 40 ft</label></div></fieldset>
+        <div><label class="lab" for="f-work">What does the boat need?</label><select id="f-work" name="work" class="inp"><option>Routine care</option><option>Deep clean</option><option>Interior detailing</option><option>Hull cleaning and barnacle removal</option><option>Anti-fouling</option><option>Interior vacuuming</option><option>Barnacle removal only</option><option>Something else, or a mix</option></select></div>
+        <fieldset data-label="Where is the boat?"><legend class="lab">Where is the boat?</legend><div class="pick"><label class="dseg"><input type="radio" name="water" value="In the water" checked>In the water</label><label class="dseg"><input type="radio" name="water" value="Out of the water">Out of the water</label></div></fieldset>
+        <p class="text-[13px] text-silver -mt-3">In the water, we reach the decks, the inside and the surfaces above the waterline. The marina must allow the work.</p>
         <div class="grid sm:grid-cols-2 gap-4">
           <fieldset data-label="Fresh water nearby?"><legend class="lab">Fresh water nearby?</legend><div class="pick"><label class="dseg"><input type="radio" name="freshwater" value="Yes" checked>Yes</label><label class="dseg"><input type="radio" name="freshwater" value="No">No</label><label class="dseg"><input type="radio" name="freshwater" value="Not sure">Not sure</label></div></fieldset>
           <fieldset data-label="Drainage nearby?"><legend class="lab">Drainage nearby?</legend><div class="pick"><label class="dseg"><input type="radio" name="drainage" value="Yes" checked>Yes</label><label class="dseg"><input type="radio" name="drainage" value="No">No</label><label class="dseg"><input type="radio" name="drainage" value="Not sure">Not sure</label></div></fieldset>
@@ -151,11 +152,14 @@
             <p class="text-[13px] leading-[1.6] text-silver">Nothing to pay now. We use your details only to answer this request. See our <a href="privacy.html" class="underline">privacy notice</a>.</p>
           </div>
       </form>
-      <div class="bg-green text-black rounded-[18px] p-6 md:p-7 flex flex-col gap-3.5">
-        <h2 class="lbl">How a boat quote works</h2>
-        <p class="hd text-[28px] md:text-[34px] leading-[1.1]">We price it by length, condition and access.</p>
-        <p class="text-base leading-[1.6] text-green-ink">You get a price on WhatsApp that says which surfaces are included. If you accept, we send a payment link and confirm the day.</p>
-        <p class="text-base leading-[1.6] text-green-ink">We clean the hull above the waterline. Barnacle removal and anti-fouling are coming soon.</p>
+      <div class="bg-green text-black rounded-[18px] p-6 md:p-7 flex flex-col gap-3.5 lg:sticky lg:top-20" data-boat-guide>
+        <h2 class="lbl">Guide price</h2>
+        <p class="text-base" data-guide-what></p>
+        <div aria-live="polite"><p class="hd text-[clamp(44px,4.6vw,68px)] leading-none tracking-[-.04em]" data-guide-price></p>
+        <p class="text-[15px] text-green-ink mt-3" data-guide-full><s data-guide-was></s> before the 15% launch offer, until 31 January 2027</p></div>
+        <p class="text-base leading-[1.6] text-green-ink">We confirm the price after we inspect your boat. You pay only after you accept it.</p>
+        <p class="text-base leading-[1.6] text-green-ink" data-guide-haul hidden>Anti-fouling needs a boatyard and a haul-out. Haul-out, storage and relaunch are quoted separately.</p>
+        <p class="text-base leading-[1.6] text-green-ink">Heavy growth, diving, underwater work and haul-out can cost extra.</p>
       </div>
     </div>
   </div>
@@ -211,7 +215,7 @@
 <dialog class="sheet" aria-labelledby="fleet-h" data-fleet>
   <div class="bg-green text-black rounded-[20px] p-7 md:p-8 flex flex-col gap-[18px]">
     <div class="lbl">Fleet booking</div>
-    <h3 id="fleet-h" class="hd text-[32px] md:text-[38px] leading-[1.05]">Booking 5 or more? That's a fleet.</h3>
+    <h3 id="fleet-h" class="hd text-[32px] md:text-[38px] leading-[1.05]">Five or more vehicles get one quote.</h3>
     <p class="text-base leading-[1.6] text-green-ink">Tell us what you have and where it is parked. We reply on WhatsApp with one price for the visit.</p>
     <a class="btn btn-blk !justify-between" href="business.html#quote">Ask for a fleet quote <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
     <button type="button" class="btn btn-soft" data-fleet-close>Go back</button>
@@ -242,11 +246,11 @@
   <symbol id="i-link" viewBox="0 0 20 20"><circle cx="2" cy="6" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="18" cy="14" r="1.3"/></symbol>
 </svg>
 
-<script src="assets/js/config.js?v=17" defer></script>
-<script src="assets/js/main.js?v=17" defer></script>
-<script src="assets/js/forms.js?v=17" defer></script>
-<script src="assets/js/booking.js?v=17" defer></script>
-<script src="assets/js/bubbles.js?v=17" defer></script>
-<script src="assets/js/pixels.js?v=17" defer></script>
+<script src="assets/js/config.js?v=18" defer></script>
+<script src="assets/js/main.js?v=18" defer></script>
+<script src="assets/js/forms.js?v=18" defer></script>
+<script src="assets/js/booking.js?v=18" defer></script>
+<script src="assets/js/bubbles.js?v=18" defer></script>
+<script src="assets/js/pixels.js?v=18" defer></script>
 </body>
 </html>

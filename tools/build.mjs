@@ -7,7 +7,7 @@
      {{photo:name|alt|sizes|classes}}        a photo with its WebP sizes
      {{input:name|Label|type|placeholder|error}}   a form field (an error text makes it required)
      {{select:name|Label|One;Two}}  {{choose:name|Label|One;Two}}  {{tick:name|Label|One;Two}}
-     {{pricetable}}  {{from:Refresh}}   prices, read from assets/js/config.js
+     {{carprices}}  {{boatprices}}  {{from:car|Basic}}   prices, read from assets/js/config.js
      {{menu}}  {{cards}}  {{footlinks}}      lists made from src/services.json */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +17,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const services = JSON.parse(read('src/services.json'));
 const CONFIG = new Function('location', read('assets/js/config.js') + '\nreturn CONFIG;')({ hostname: '' });
-const VERSION = '17'; // raise this when styles.css or a script changes
+const VERSION = '18'; // raise this when styles.css or a script changes
 
 const VIEW = { chev: '0 0 20 12', check: '0 0 20 16', drag: '0 0 28 12', wa: '0 0 24 24', ig: '0 0 24 24', phone: '0 0 24 24' };
 const icon = (name, cls = 'text-[14px]') => `<svg class="ico ${cls}" viewBox="${VIEW[name] || '0 0 20 20'}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -48,12 +48,17 @@ const choice = type => (name, label, opts) => `<fieldset data-label="${label}"><
 
 const equipment = list => `<div class="flex flex-col gap-1.5">${list.split(';').map(o => `<div class="eq"><label class="eq-name"><input type="checkbox" data-eq="${o}"><span>${o}</span></label><div class="eq-more"><label><span class="lab">How many</span><input class="inp" type="number" min="1" max="99" value="1" data-eq-qty></label><label><span class="lab">Watts each, if you know</span><input class="inp" type="number" min="1" placeholder="Optional" data-eq-watts></label></div></div>`).join('')}</div>`;
 
-function pricetable() {
-  const packs = CONFIG.PACKAGES;
-  const rows = Object.entries(CONFIG.PRICES).map(([v, p]) => `<tr><th scope="row">${v}</th>${packs.map(k => `<td data-price="${v}|${k}">${p ? naira(p[k]) : 'Quote'}</td>`).join('')}</tr>`).join('\n          ');
-  return `<div class="ptable-wrap"><table class="ptable"><thead><tr><th scope="col">Vehicle</th>${packs.map(k => `<th scope="col">${k}</th>`).join('')}</tr></thead><tbody>\n          ${rows}\n        </tbody></table></div>`;
-}
-const from = pack => `<span data-from="${pack}">From ${naira(Math.min(...Object.values(CONFIG.PRICES).filter(Boolean).map(p => p[pack])))}</span>`;
+// Launch price with the full price crossed out. main.js redraws these, so they change when the offer ends.
+const money = (key, n) => `<span class="price" data-price="${key}"><s><span class="sr-only">Full price </span><span data-was>${naira(CONFIG.full(n))}</span></s> <span class="sr-only">Now </span><span data-now>${naira(n)}</span></span>`;
+const table = (first, heads, rows) => `<table class="ptable" role="table"><thead><tr role="row"><th role="columnheader" scope="col">${first}</th>${heads.map(t => `<th role="columnheader" scope="col">${t}</th>`).join('')}</tr></thead><tbody>
+          ${rows.map(([name, cells]) => `<tr role="row"><th role="rowheader" scope="row">${name}</th>${cells.map(c => `<td role="cell">${c}</td>`).join('')}</tr>`).join('\n          ')}
+        </tbody></table>`;
+const priced = Object.entries(CONFIG.PRICES).filter(p => p[1]);
+const carprices = () => table('Package', priced.map(p => p[0]), CONFIG.PACKAGES.map(k => [k, priced.map(([type, p]) => money(`car|${k}|${type}`, p[k]))]));
+const boatprices = () => table('Service', CONFIG.LENGTHS, Object.entries(CONFIG.BOAT_PRICES).map(([name, p]) => [name, CONFIG.LENGTHS.map(l => money(`boat|${name}|${l}`, p[l]))]));
+const fleetrates = () => table('Cars in one visit', ['Off each car'], Object.entries(CONFIG.FLEET_OFF).map(([k, n]) => [k, [naira(n)]]));
+const repeatrates = () => table('Commitment', ['Off each visit'], Object.entries(CONFIG.REPEAT_OFF).map(([k, n]) => [k, [n + '%']]));
+const from = (kind, item) => `<span data-from="${kind}|${item}">From ${naira(Math.min(...(kind === 'boat' ? Object.values(CONFIG.BOAT_PRICES[item]) : priced.map(p => p[1][item]))))}</span>`;
 const soon = (cls = 'text-grey') => `<span class="lbl live !text-[11px] ${cls}">Coming soon</span>`;
 
 const menu = () => services.map(s => `<a class="svc" href="${s.slug}.html"><span class="text-green flex">${icon(s.icon, 'text-lg')}</span><span class="svc-name">${s.name}</span>${s.open ? '' : soon('text-silver')}</a>`).join('\n        ');
@@ -63,7 +68,7 @@ const cards = () => services.filter(s => !s.open).map(s => `<li class="w-[78%] s
         </a></li>`).join('\n        ');
 const footlinks = () => services.filter(s => !s.open).map(s => `<a href="${s.slug}.html" class="hover:underline">${s.name}</a>`).join(' · ');
 
-const MACROS = { icon, photo, input, select, choose: choice('radio'), tick: choice('checkbox'), equipment, pricetable, from, soon, menu, cards, footlinks, go: () => arrow, v: () => VERSION };
+const MACROS = { icon, photo, input, select, choose: choice('radio'), tick: choice('checkbox'), equipment, carprices, boatprices, fleetrates, repeatrates, from, soon, menu, cards, footlinks, go: () => arrow, v: () => VERSION };
 
 function render(text, vars = {}) {
   const fill = t => t.replace(/\{\{([\w-]+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));

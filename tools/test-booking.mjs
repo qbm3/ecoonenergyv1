@@ -41,7 +41,7 @@ class Sheet {
   setFrozenRows() {} setRowHeight() {} setColumnWidths() {} setColumnWidth() {} hideColumns() {} setConditionalFormatRules() {}
 }
 
-function world(edit = s => s) {
+function world(edit = s => s, now = null) {
   const sheets = [new Sheet('Sheet1')];
   const paystack = { charges: {}, results: {} };
   const ss = {
@@ -49,7 +49,10 @@ function world(edit = s => s) {
     getSheetByName: n => sheets.find(s => s.name === n) || null,
     insertSheet: (n, at) => { const s = new Sheet(n); sheets.splice(at, 0, s); return s; },
   };
+  // The script's own clock can be set, to test the day the offer ends.
+  class Clock extends Date { constructor(...a) { if (a.length) super(...a); else super(now); } static now() { return new Date(now).getTime(); } }
   const env = {
+    ...(now ? { Date: Clock } : {}),
     SpreadsheetApp: { getActive: () => ss, flush() {}, getUi() { throw new Error('no screen'); }, newDataValidation: () => chain(), newConditionalFormatRule: () => chain() },
     ScriptApp: { getProjectTriggers: () => [], newTrigger: () => chain() },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
@@ -77,7 +80,7 @@ function world(edit = s => s) {
   const tab = n => ss.getSheetByName(n);
   return {
     paystack, tab, post, C: api.C, get: p => api.doGet({ parameter: p }),
-    book: b => post({ action: 'book', booking: { ...who, kind: 'vehicle', pkg: 'Refresh', vtype: 'Small SUV', count: 1, ...b } }),
+    book: b => post({ action: 'book', booking: { ...who, kind: 'vehicle', pkg: 'Basic', vtype: 'SUV', count: 1, ...b } }),
     quote: r => post({ action: 'quote', request: { ...who, service: 'Boat care', details: [], ...r } }),
     pay(d, result = { status: 'success' }) { paystack.results[`${d.ref}-${d.key}`] = result; return this.get({ action: 'verify', ref: d.ref, k: d.key }); },
     row(ref) { return tab('Bookings').rows.find(r => r[api.C['Booking code'] - 1] === ref); },
@@ -104,43 +107,69 @@ const refused = (name, d, words) => ok(name, d.ok === false && d.error.includes(
     if (!row) { refused(`${vtype} is quote only`, w.book({ vtype, datetime: at(day += 1) }), 'quote'); continue; }
     for (const [pkg, price] of Object.entries(row)) {
       const d = w.book({ vtype, pkg, datetime: at(day += 1) });
-      ok(`${vtype}, ${pkg}: sheet price is the page price`, d.ok && d.price === price, d);
-      ok(`${vtype}, ${pkg}: Paystack is asked for the discounted price`, w.paystack.charges[`${d.ref}-${d.key}`] === Math.round(price * 0.85) * 100);
-      ok(`${vtype}, ${pkg}: price is on the Care page`, care.includes('₦' + price.toLocaleString('en-NG')));
+      ok(`${vtype}, ${pkg}: full price is the page price`, d.ok && d.price === CONFIG.full(price) && d.discount / d.price >= 0.15, d);
+      ok(`${vtype}, ${pkg}: the customer pays exactly the launch price`, d.amount === price && w.paystack.charges[`${d.ref}-${d.key}`] === price * 100, d);
+      ok(`${vtype}, ${pkg}: both prices are on the Care page`, [price, CONFIG.full(price)].every(n => care.includes('₦' + n.toLocaleString('en-NG'))));
     }
   }
   ok('website reads the same price table', JSON.stringify(w.get({ action: 'prices' }).priceTable) === JSON.stringify(Object.fromEntries(Object.entries(CONFIG.PRICES).filter(p => p[1]))));
   const t = w.book({ datetime: at(40), price: 1, amount: 1, discount: 24999 });
-  ok('a price sent by the browser is ignored', t.amount === 21250, t);
+  ok('a price sent by the browser is ignored', t.amount === 55000, t);
   const three = w.book({ datetime: at(41), count: 3 });
-  ok('three vehicles cost three times one', three.price === 75000 && three.amount === 63750, three);
+  ok('three vehicles cost three times one', three.price === 194400 && three.amount === 165000, three);
   refused('five vehicles are refused', w.book({ count: 5, datetime: at(42) }), 'fleet');
-  ok('four Premium cleans can be booked online', w.book({ count: 4, pkg: 'Premium', datetime: at(42) }).price === 200000);
+  ok('four Elite details can be booked online', w.book({ count: 4, pkg: 'Elite', datetime: at(42) }).amount === 840000);
   refused('unknown package', w.book({ pkg: 'constructor', datetime: at(42) }), 'Unknown package');
   refused('unknown vehicle', w.book({ vtype: 'constructor', datetime: at(42) }), 'quote');
 }
 {
   const w = world(s => s.replace(/LAUNCH_DISCOUNT_ENDS = '[^']*'/, "LAUNCH_DISCOUNT_ENDS = '2020-01-01'").replace("// 'WELCOME10': 10,", "'SAVE20': 20, 'SAVE5': 5,"));
-  ok('no discount after the end date', w.book({}).amount === 25000);
-  ok('a coupon works on its own', w.book({ coupon: 'save20', datetime: at(4) }).amount === 20000);
+  ok('no discount after the end date', w.book({}).amount === 64800);
+  ok('a coupon works on its own', w.book({ coupon: 'save20', datetime: at(4) }).amount === 51840);
   const x = world(s => s.replace(/LAUNCH_DISCOUNT_ENDS = '[^']*'/, "LAUNCH_DISCOUNT_ENDS = '2999-01-01'").replace("// 'WELCOME10': 10,", "'SAVE20': 20, 'SAVE5': 5,"));
-  ok('a bigger coupon replaces the launch discount', x.book({ coupon: 'SAVE20' }).amount === 20000);
-  ok('a smaller coupon does not add to it', x.book({ coupon: 'SAVE5', datetime: at(4) }).amount === 21250);
+  ok('a bigger coupon replaces the launch discount', x.book({ coupon: 'SAVE20' }).amount === 51840);
+  ok('a smaller coupon does not add to it', x.book({ coupon: 'SAVE5', datetime: at(4) }).amount === 55000);
+}
+{
+  // The offer ends at midnight in Lagos (23:00 UTC) after 31 January 2027, on the page and in the sheet.
+  const n = 45000, b = { vtype: 'Saloon, hatchback or coupe', datetime: '2027-02-20T10:00' };
+  for (const [when, pays] of [['2027-01-31T22:59:59Z', 45000], ['2027-01-31T23:00:00Z', 53000]]) {
+    const w = world(s => s, when);
+    ok(`page price at ${when}`, CONFIG.price(n, new Date(when)) === pays);
+    ok(`charged price at ${when}`, w.book(b).amount === pays, w.book(b));
+    ok(`offer flag at ${when}`, w.get({ action: 'prices' }).offer === (pays === n));
+  }
+  const s = world(t => t.replace('const SOON = [];', "const SOON = ['Elite'];"));
+  refused('a coming-soon package is refused', s.book({ pkg: 'Elite' }), 'coming soon');
+}
+{
+  const w = world(), care = read('care.html'), book = read('book.html');
+  ok('same boat prices on the page and in the sheet', JSON.stringify(w.get({ action: 'prices' }).boatTable) === JSON.stringify(CONFIG.BOAT_PRICES));
+  for (const [service, row] of Object.entries(CONFIG.BOAT_PRICES)) {
+    ok(`${service} can be picked`, book.includes(`<option>${service}</option>`));
+    for (const [length, n] of Object.entries(row)) {
+      w.quote({ details: [['Length', length], ['What does the boat need?', service]] });
+      ok(`${service}, ${length}: guide price is saved and on the page`, w.tab('Quotes').rows.at(-1).some(c => String(c).includes('Guide price shown: ₦' + n.toLocaleString('en-US')))
+        && care.includes('₦' + n.toLocaleString('en-US')) && care.includes('₦' + CONFIG.full(n).toLocaleString('en-US')));
+    }
+  }
+  w.quote({ details: [['Length', 'Over 40 ft'], ['What does the boat need?', 'Deep clean']] });
+  ok('no guide price over 40 ft', !w.tab('Quotes').rows.at(-1).some(c => String(c).includes('Guide price')));
 }
 
 /* ---------- Bookings, payment and receipt ---------- */
 {
   const w = world();
-  const d = w.book({ addons: ['Wax or sealant', 'Free money'] });
+  const d = w.book({ addons: ['Free money'] });
   ok('booking code', d.ref === 'TP-SUVIKY499', d);
-  ok('van code', w.book({ vtype: 'Pickup or van', datetime: at(9) }).ref === 'TP-VANIKY499');
-  ok('add-on is on the row, only a known one', w.cell(d.ref, 'Package') === 'Refresh + Wax or sealant (to quote)', w.cell(d.ref, 'Package'));
+  ok('van code', w.quote({ service: 'Car care', details: [['Vehicle', 'Pickup or van × 1']] }).ref === 'TP-VANIKY499');
+  ok('an unknown add-on is dropped', w.cell(d.ref, 'Package') === 'Basic', w.cell(d.ref, 'Package'));
   ok('15 columns the team sees are unchanged', w.tab('Bookings').rows[0].slice(0, 15).join() === 'Full name,Automobile or marine,Vehicle type,Package,Quantity,Area,Address,Date & time,WhatsApp number,Email,Coupon,Booking code,Amount paid,Payment status,Fulfilment status');
   ok('a failed payment is not Paid', w.pay(d, { status: 'failed' }).ok === false && w.cell(d.ref, 'Payment status') === 'Failed');
   ok('too little money is not Paid', w.pay(d, { status: 'success', amount: 100 }).ok === false && w.cell(d.ref, 'Payment status') !== 'Paid');
   const r = w.pay(d);
   ok('a real payment is Paid', r.ok && r.paid && w.cell(d.ref, 'Payment status') === 'Paid', r);
-  ok('receipt leaves the add-on out', r.service === 'Refresh', r.service);
+  ok('receipt leaves the add-on out', r.service === 'Basic', r.service);
   ok('receipt has no phone or email', !JSON.stringify(r).includes(who.email) && !JSON.stringify(r).includes(who.whatsapp));
   ok('receipt needs its key', w.get({ action: 'receipt', ref: d.ref, k: 'nope' }).ok === false);
   for (const area of ['Ajah', 'Surulere', '']) refused(`area "${area}" refused`, w.book({ area, datetime: at(5) }), 'We only cover');
@@ -190,7 +219,7 @@ const refused = (name, d, words) => ok(name, d.ok === false && d.error.includes(
   refused('quote outside the area', w.quote({ area: 'Ajah' }), 'We only cover');
   refused('unknown service', w.quote({ service: 'toString' }), 'Unknown service');
   w.quote({ name: '=1+1', address: '=IMPORTXML("x")' });
-  ok('a booking code never repeats a quote code', w.quote({ service: 'Car care', details: [['Vehicle', 'Large SUV × 1']] }).ref === 'TP-SUVIKY499' && w.book({}).ref === 'TP-SUVIKY499-2');
+  ok('a booking code never repeats a quote code', w.quote({ service: 'Car care', details: [['Vehicle', 'SUV × 1']] }).ref === 'TP-SUVIKY499' && w.book({}).ref === 'TP-SUVIKY499-2');
 
   const pages = ['sense', 'assist', 'supply', 'connect', 'membership'];
   for (const p of pages) {

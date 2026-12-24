@@ -59,22 +59,33 @@ async function bookingsApi(params, body) {
 }
 
 // Prices come from the sheet, so the team can change them without touching the site.
+// data-price="car|Basic|SUV" or "boat|Deep clean|21 to 30 ft"; data-from="car|Basic" is the lowest one.
+const priceRow = (kind, item) => (kind === 'boat'
+  ? CONFIG.BOAT_PRICES[item]
+  : Object.fromEntries(Object.entries(CONFIG.PRICES).filter(p => p[1]).map(([type, p]) => [type, p[item]])));
 function showPrices() {
+  const offer = CONFIG.onOffer();
   $$('[data-price]').forEach(el => {
-    const [type, pack] = el.dataset.price.split('|');
-    el.textContent = CONFIG.PRICES[type] ? naira(CONFIG.PRICES[type][pack]) : 'Quote';
+    const [kind, item, size] = el.dataset.price.split('|');
+    if (CONFIG.SOON.includes(item)) { el.textContent = 'Coming soon'; return; }
+    const n = priceRow(kind, item)[size];
+    $('[data-now]', el).textContent = naira(CONFIG.price(n));
+    $('[data-was]', el).textContent = naira(CONFIG.full(n));
+    $('s', el).hidden = !offer;
   });
   $$('[data-from]').forEach(el => {
-    el.textContent = 'From ' + naira(Math.min(...Object.values(CONFIG.PRICES).filter(Boolean).map(p => p[el.dataset.from])));
+    const [kind, item] = el.dataset.from.split('|');
+    el.textContent = CONFIG.SOON.includes(item) ? 'Coming soon' : 'From ' + naira(CONFIG.price(Math.min(...Object.values(priceRow(kind, item)))));
   });
-  $$('[data-offer]').forEach(el => { el.hidden = !CONFIG.DISCOUNT; }); // the launch offer line goes when the offer ends
+  $$('[data-item]').forEach(el => { el.hidden = CONFIG.SOON.includes(el.dataset.item); }); // buttons that book it
+  $$('[data-offer]').forEach(el => { el.hidden = !offer; }); // the launch offer lines go when the offer ends
 }
-if (new Date() > new Date(CONFIG.DISCOUNT_ENDS + 'T23:59:59+01:00')) CONFIG.DISCOUNT = 0;
 showPrices();
 if (CONFIG.BOOKINGS_URL) {
   bookingsApi({ action: 'prices' }).then(d => {
-    if (d.priceTable) CONFIG.PRICES = d.priceTable; // older versions of the script don't send this
-    if (typeof d.discount === 'number') CONFIG.DISCOUNT = d.discount;
+    if (d.priceTable) CONFIG.PRICES = d.priceTable; // older versions of the script don't send these
+    if (d.boatTable) CONFIG.BOAT_PRICES = d.boatTable;
+    if (typeof d.offer === 'boolean') CONFIG.OFFER = d.offer;
     if (d.blocked) CONFIG.BLOCKED = d.blocked;
     showPrices();
     document.dispatchEvent(new Event('eco:prices'));
@@ -245,6 +256,19 @@ if (revWrap) {
   reduceMotion.addEventListener('change', () => (reduceMotion.matches ? revStop() : revStart()));
   showRev(0);
 }
+
+/* ---------- Groups that arrive as you scroll to them, once ---------- */
+const revealIO = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add('in');
+  revealIO.unobserve(en.target);
+}), { rootMargin: '0px 0px -10% 0px' });
+$$('[data-reveal]').forEach(el => {
+  if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave it alone
+  [...el.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 5)));
+  el.classList.add('reveal');
+  revealIO.observe(el);
+});
 
 /* ---------- Sticky mobile button: hide over forms and the footer ---------- */
 const sticky = $('[data-sticky-cta]');
