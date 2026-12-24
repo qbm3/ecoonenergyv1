@@ -61,7 +61,7 @@ Pages are built from `src/pages` and `src/partials` (see the main README), so st
 
 `main` is the live site and deploys by itself. New work goes on `staging` first and reaches `main` only once it is approved.
 
-Forms on `staging` run in test mode: they send nothing to the bookings sheet or Paystack.
+Forms on `staging` finish in WhatsApp: they send nothing to the bookings sheet or Paystack.
 
 ## Parts added with the full website
 

@@ -86,7 +86,8 @@ if (car) {
     $('[data-save-row]', car).hidden = b.price === b.total;
     out('save-label').textContent = 'Launch offer, 15% off';
     out('total').textContent = naira(b.total);
-    out('pay').textContent = b.quote ? 'Ask for a quote' : `Pay ${naira(b.total)} securely`;
+    if (CONFIG.BY_WHATSAPP) out('how').textContent = b.quote ? 'Nothing to pay now.' : 'Nothing to pay now. We confirm your visit and how to pay on WhatsApp.';
+    out('pay').textContent = CONFIG.BY_WHATSAPP ? 'Continue in WhatsApp' : b.quote ? 'Ask for a quote' : `Pay ${naira(b.total)} securely`;
   }
   car.addEventListener('change', draw);
   car.addEventListener('click', e => {
@@ -128,12 +129,20 @@ if (car) {
       return;
     }
 
+    if (CONFIG.BY_WHATSAPP) {
+      sendByWhatsApp(car, b.quote ? "Hi Eco One, I'd like a quote for car care." : "Hi Eco One, I'd like to book car care.", [
+        ['Vehicle', `${b.vtype} \u00D7 ${count}`], ['Package', b.pkg],
+        ['Price shown', b.quote ? '' : naira(b.total)], ['Coupon', f('coupon')],
+      ], who);
+      return;
+    }
+
     if (b.quote) {
       busy(true, 'Sending\u2026');
       const details = [['Vehicle', `${b.vtype} \u00D7 ${count}`], ['Package', b.pkg]];
       if (f('coupon')) details.push(['Coupon', f('coupon')]);
       try {
-        const d = CONFIG.TEST_MODE ? {} : await bookingsApi(null, { action: 'quote', request: { service: 'Car care', details, ...who } });
+        const d = await bookingsApi(null, { action: 'quote', request: { service: 'Car care', details, ...who } });
         showDone(car, {
           title: 'We have your request.', code: d.ref,
           text: 'We\u2019ll reply on WhatsApp with a price. You pay only after you accept it.',
@@ -142,8 +151,6 @@ if (car) {
       } catch (err) { busy(false); say(`${err.message}. Please try again or chat with us on WhatsApp.`, true); }
       return;
     }
-
-    if (CONFIG.TEST_MODE) { say(`This is a preview, so nothing was sent. On the live site, payment of ${naira(b.total)} opens here.`); return; }
 
     busy(true, 'Saving your booking\u2026');
     try {

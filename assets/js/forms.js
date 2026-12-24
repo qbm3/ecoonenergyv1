@@ -1,6 +1,7 @@
 /* Eco One: quote and interest forms.
    A form with data-form="quote" or "interest" is checked, sent to the bookings sheet, and replaced
-   by a thank-you panel. No price is shown and no payment opens. In test mode nothing is sent. */
+   by a thank-you panel. No price is shown and no payment opens.
+   Where there is no sheet (CONFIG.BY_WHATSAPP), the answers open in WhatsApp for the customer to send. */
 
 const CORE = ['name', 'whatsapp', 'email', 'area', 'address', 'datetime'];
 
@@ -30,14 +31,14 @@ $$('input[type="datetime-local"]').forEach(el => {
 });
 
 /** The thank-you panel that takes the form's place. */
-function showDone(form, { title, code, text, waText, waLabel }) {
+function showDone(form, { label, title, code, text, waText, waLabel }) {
   const box = document.createElement('div');
   box.className = 'bg-green text-black rounded-[18px] p-6 md:p-8 flex flex-col gap-[18px] self-start';
   box.tabIndex = -1;
   box.innerHTML = `<p class="lbl" data-d="lbl"></p><h2 class="hd text-[32px] md:text-[38px] leading-[1.05]" data-d="title"></h2>
     <p class="text-base leading-[1.6] text-green-ink" data-d="text"></p>
     <a class="btn btn-blk self-start" target="_blank" rel="noopener" data-d="wa"></a>`;
-  $('[data-d="lbl"]', box).textContent = CONFIG.TEST_MODE ? 'Preview, nothing was sent' : code ? 'Your code: ' + code : 'Saved';
+  $('[data-d="lbl"]', box).textContent = label || (code ? 'Your code: ' + code : 'Saved');
   $('[data-d="title"]', box).textContent = title;
   $('[data-d="text"]', box).textContent = text;
   const wa = $('[data-d="wa"]', box);
@@ -48,6 +49,19 @@ function showDone(form, { title, code, text, waText, waLabel }) {
   box.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
 }
 
+/** Opens WhatsApp with the answers filled in. The customer still has to press send there, so say so. */
+function sendByWhatsApp(form, intro, details, who) {
+  const when = who.datetime && new Date(who.datetime).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const lines = [...details, ['Date', when], ['Area', who.area], ['Address', who.address], ['Name', who.name], ['WhatsApp', who.whatsapp], ['Email', who.email]];
+  const waText = [intro, '', ...lines.filter(l => l[1]).map(l => `${l[0].replace(' (optional)', '')}${l[0].endsWith('?') ? '' : ':'} ${l[1]}`)].join('\n');
+  window.open(waLink(waText), '_blank', 'noopener');
+  showDone(form, {
+    label: 'One more step', title: 'Press send in WhatsApp.',
+    text: 'We filled in your details for you. We get your request only when you send that message, and we reply there. If WhatsApp did not open, use the button below.',
+    waText, waLabel: 'Open WhatsApp',
+  });
+}
+
 /** Everything typed or ticked, as [label, answer] pairs for the sheet. */
 function answers(form) {
   const out = [];
@@ -55,7 +69,7 @@ function answers(form) {
   $$('[name]', form).forEach(el => {
     if (CORE.includes(el.name) || seen.has(el.name) || el.closest('[hidden]')) return;
     seen.add(el.name);
-    const set = el.closest('fieldset');
+    const set = el.closest('fieldset[data-label]'); // choices; number boxes keep their own label
     const label = set ? set.dataset.label : $(`label[for="${el.id}"]`, form).textContent;
     const value = new FormData(form).getAll(el.name).map(v => String(v).trim()).filter(Boolean).join(', ');
     if (value) out.push([label, value]);
@@ -67,21 +81,12 @@ const equipmentOf = form => $$('[data-eq]', form).filter(b => b.checked).map(b =
   return { item: b.dataset.eq, qty: Number($('[data-eq-qty]', row).value) || 1, watts: Number($('[data-eq-watts]', row).value) || 0 };
 });
 
-// Away from the live site, every form says that it is a preview.
-if (CONFIG.TEST_MODE) {
-  $$('[data-form], [data-car]').forEach(form => {
-    const p = document.createElement('p');
-    p.className = 'bg-white text-black rounded-md px-3 py-2 text-[13px] text-center';
-    p.textContent = 'Preview: this form sends nothing and takes no payment.';
-    $('button[type="submit"]', form).before(p);
-  });
-}
-
 $$('[data-form]').forEach(form => {
   const interest = form.dataset.form === 'interest';
   const note = $('[data-form-note]', form);
   const button = $('button[type="submit"]', form);
   const label = $('[data-submit-label]', form);
+  if (CONFIG.BY_WHATSAPP) label.textContent = 'Continue in WhatsApp';
   watchForm(form);
 
   // "Say what" boxes appear only when "Other" is picked.
@@ -109,12 +114,19 @@ $$('[data-form]').forEach(form => {
     const request = { service, details: answers(form), equipment, hours: value('hours') };
     CORE.forEach(n => { request[n] = value(n); });
 
+    if (CONFIG.BY_WHATSAPP) {
+      const items = equipment.map(q => `${q.qty} \u00D7 ${q.item}${q.watts ? ` (${q.watts} W)` : ''}`).join(', ');
+      const intro = interest ? `Hi Eco One, please tell me when ${service} opens.` : `Hi Eco One, I'd like a quote: ${service}.`;
+      sendByWhatsApp(form, intro, [...request.details, ['To power', items]], request);
+      return;
+    }
+
     const old = label.textContent;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
     label.textContent = 'Sending\u2026';
     try {
-      const d = CONFIG.TEST_MODE ? {} : await bookingsApi(null, { action: form.dataset.form, request });
+      const d = await bookingsApi(null, { action: form.dataset.form, request });
       if (interest) {
         showDone(form, {
           title: service === 'Membership' ? 'You\u2019re on the waitlist.' : 'We\u2019ve noted your interest.',

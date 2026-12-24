@@ -3,9 +3,10 @@
    WHATSAPP_NUMBER: international format, digits only, e.g. "2348031234567".
    LIVE_URL: the web app link of the live bookings sheet (see booking/SETUP.md). It is used
      only on ecoonenergy.com, so nothing sent from staging or a computer reaches the real sheet.
-   TEST_URL: the web app link of a separate test sheet with a Paystack test key. While it is
-     empty, forms everywhere except ecoonenergy.com run in test mode: they check the answers and
-     show the last screen, but send nothing.
+   TEST_URL: the web app link of a separate test sheet with a Paystack test key.
+   BY_WHATSAPP: true where there is no sheet to save to (every address except ecoonenergy.com, while
+     TEST_URL is empty). Forms then open WhatsApp with the answers filled in, for the customer to send.
+     Nothing is saved or charged, and the page says so.
    PRICES and BOAT_PRICES: what a customer pays during the launch offer, in naira. null means
      "ask for a quote". Keep them the same as in booking/Code.gs, which does the charging.
    SOON: packages or boat services that are not ready yet, for example ['Elite', 'Anti-fouling'].
@@ -20,7 +21,7 @@ const CONFIG = (() => {
   return {
     WHATSAPP_NUMBER: '2348165309432',
     BOOKINGS_URL: live ? LIVE_URL : TEST_URL,
-    TEST_MODE: !live && !TEST_URL,
+    BY_WHATSAPP: !live && !TEST_URL,
     OFFER: true,
     OFFER_ENDS: '2027-01-31',
     full: n => Math.ceil(n / 85) * 100,

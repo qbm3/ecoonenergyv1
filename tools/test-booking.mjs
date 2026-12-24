@@ -231,7 +231,7 @@ const refused = (name, d, words) => ok(name, d.ok === false && d.error.includes(
 }
 
 /* ---------- The test sites can't reach the live sheet ---------- */
-ok('staging sends nothing', CONFIG.TEST_MODE && CONFIG.BOOKINGS_URL === '');
+ok('staging never reaches the sheet', CONFIG.BY_WHATSAPP && CONFIG.BOOKINGS_URL === '');
 ok('the live site uses the live sheet', config({ hostname: 'ecoonenergy.com' }).BOOKINGS_URL.endsWith('/exec'));
 
 ok('nothing typed becomes a sheet formula', !formulas.length, formulas);

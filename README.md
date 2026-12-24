@@ -48,7 +48,7 @@ When a script or the CSS changes, raise `VERSION` in `tools/build.mjs`, and the 
 
 ## Test mode
 
-Only `ecoonenergy.com` talks to the live bookings sheet. Everywhere else, including staging, the forms check the answers and show the last screen, but send nothing and open no payment. To try real saving and test payments, make a second sheet with a Paystack test key (`booking/SETUP.md`) and put its link in `TEST_URL` in `assets/js/config.js`.
+Only `ecoonenergy.com` talks to the live bookings sheet. Everywhere else, including staging, the forms check the answers and open WhatsApp with them filled in, for the customer to send. Nothing is saved and no payment opens. To try real saving and test payments, make a second sheet with a Paystack test key (`booking/SETUP.md`) and put its link in `TEST_URL` in `assets/js/config.js`.
 
 ## Share a preview
 
@@ -56,7 +56,7 @@ Only `ecoonenergy.com` talks to the live bookings sheet. Everywhere else, includ
 deno run -A --no-lock tools/preview.mjs ../ecoonenergy-test
 ```
 
-This copies the site, without the source files or the sheet script, into the folder of the `ecoonenergy-test` repo. Commit and push there to update the public preview at https://qbm3.github.io/ecoonenergy-test/. Forms on it run in test mode, and search engines are asked to skip it.
+This copies the site, without the source files or the sheet script, into the folder of the `ecoonenergy-test` repo. Commit and push there to update the public preview at https://qbm3.github.io/ecoonenergy-test/. Forms on it finish in WhatsApp, and search engines are asked to skip it.
 
 ## Change a price
 
@@ -67,7 +67,7 @@ Prices are in two places, and `npm test` fails if they differ: `PRICES` in `asse
 ## Before this goes live
 
 1. Set the notice period and refund amount in `src/pages/cancellations.html`, and have the three legal pages approved. They say "Draft for approval" at the top.
-2. Replace the sample reviews on the home page with real ones. Until then, keep their "Sample review" labels.
+2. The six reviews on the home page (names, photos and quotes) and the before and after wheel photo are placeholders. Swap them for real ones before launch.
 3. Update the live Apps Script first (steps in `booking/SETUP.md`). The new script also works with the old landing page. The new pages don't work with the old script.
 4. Merge `staging` into `main`.
 5. Make one real booking and one quote request, and check both rows.

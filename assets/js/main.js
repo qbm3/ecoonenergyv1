@@ -233,7 +233,7 @@ if (revWrap) {
   revPrev.addEventListener('click', () => { showRev(rev - 1, -1); revStart(); });
   revNext.addEventListener('click', () => { showRev(rev + 1, 1); revStart(); });
 
-  const reviewsSection = $('#reviews');
+  const reviewsSection = revWrap.closest('section');
   reviewsSection.addEventListener('mouseenter', () => revPause(true));
   reviewsSection.addEventListener('mouseleave', () => revPause(false));
   reviewsSection.addEventListener('focusin', () => revPause(true));
