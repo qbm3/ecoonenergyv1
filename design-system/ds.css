@@ -1,0 +1,45 @@
+/* Layout for the design system page only. Never load this on a customer page:
+   everything customers see comes from assets/css/styles.css. */
+.ds-item { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.ds-item > h3 { font: 400 24px/1.15 var(--font-head); letter-spacing: -.015em; }
+.ds-note { font-size: 15px; line-height: 1.6; max-width: 620px; }
+.ds-dark .ds-note { color: var(--color-silver); }
+.ds-light .ds-note { color: #3A3A3A; }
+.ds-stack { display: flex; flex-direction: column; gap: 72px; }
+.ds-two { display: grid; gap: 56px 40px; }
+@media (min-width: 1024px) { .ds-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ds-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.ds-sw { border-radius: 14px; overflow: hidden; background: var(--color-d2); }
+.ds-sw i { display: block; height: 96px; }
+.ds-sw div { padding: 14px 16px 18px; }
+.ds-sw b { display: block; font-weight: 500; font-size: 15px; }
+.ds-sw code, .ds-sw span { display: block; font-size: 13px; line-height: 1.5; color: var(--color-silver); }
+.ds-sw span { margin-top: 6px; }
+
+.ds-spec { border-top: 1px solid var(--color-d3); padding: 26px 0; display: grid; gap: 14px; }
+.ds-spec > :last-child { min-width: 0; overflow-wrap: anywhere; }
+.ds-spec small { font-size: 13px; line-height: 1.6; color: var(--color-silver); }
+.ds-spec small b { display: block; font-weight: 500; font-size: 15px; color: #fff; }
+@media (min-width: 1024px) { .ds-spec { grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: center; } }
+
+.ds-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; text-align: left; }
+.ds-table th { font-weight: 500; font-size: 13px; padding: 0 16px 10px 0; }
+.ds-table td { padding: 12px 16px 12px 0; vertical-align: top; border-top: 1px solid #C9C9C9; }
+.ds-dark .ds-table td { border-color: var(--color-d3); }
+.ds-scroll { overflow-x: auto; }
+
+.ds-radii { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.ds-radii div { height: 110px; background: #fff; display: flex; align-items: flex-end; padding: 14px; font-size: 13px; line-height: 1.4; }
+
+.ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.ds-icons div { background: var(--color-d2); border-radius: 14px; padding: 22px 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-size: 13px; color: var(--color-silver); }
+.ds-icons svg { font-size: 26px; color: var(--color-green); }
+
+.ds-code { font-size: 13px; }
+.ds-code summary { cursor: pointer; width: max-content; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+.ds-code pre { margin-top: 8px; padding: 16px; max-height: 340px; overflow: auto; border-radius: 14px; background: #000; color: #E2E2E2; line-height: 1.55; white-space: pre; tab-size: 2; }
+.ds-dark .ds-code pre { background: var(--color-d3); }
+.ds-sw i { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); border-radius: 14px 14px 0 0; }
+.ds-item > .ptabs { align-self: flex-start; }

@@ -63,3 +63,8 @@ Photos are served as WebP in several widths (`name-640/960/1400/1600.webp`) thro
 ## Booking, payment and receipt
 
 Bookings are saved to a Google Sheet through a small Apps Script (`booking/Code.gs`). Payments go through Paystack, and `receipt.html` shows a receipt the customer can download, share, or send to Eco One on WhatsApp. Setup steps are in `booking/SETUP.md`. Site settings (WhatsApp number, bookings link, fallback prices) are in `assets/js/config.js`.
+
+
+## Design system
+
+`design-system/index.html` shows the site's colours, type and components with their code, and `design-system/README.md` has the rules for building new pages. New work goes on the `staging` branch first; `main` is the live site.
