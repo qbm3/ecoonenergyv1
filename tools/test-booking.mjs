@@ -115,7 +115,7 @@ const refused = (name, d, words) => ok(name, d.ok === false && d.error.includes(
   const three = w.book({ datetime: at(41), count: 3 });
   ok('three vehicles cost three times one', three.price === 75000 && three.amount === 63750, three);
   refused('five vehicles are refused', w.book({ count: 5, datetime: at(42) }), 'fleet');
-  refused('more than a day of work is refused', w.book({ count: 3, pkg: 'Premium', datetime: at(42) }), 'quote');
+  ok('four Premium cleans can be booked online', w.book({ count: 4, pkg: 'Premium', datetime: at(42) }).price === 200000);
   refused('unknown package', w.book({ pkg: 'constructor', datetime: at(42) }), 'Unknown package');
   refused('unknown vehicle', w.book({ vtype: 'constructor', datetime: at(42) }), 'quote');
 }
@@ -152,34 +152,15 @@ const refused = (name, d, words) => ok(name, d.ok === false && d.error.includes(
   ok('the old landing page still gets its prices', w.get({ action: 'prices' }).prices['Executive Exterior'] === 30000);
 }
 
-/* ---------- Days and times ---------- */
+/* ---------- Blocked days ---------- */
 {
   const w = world();
-  const a = w.book({ pkg: 'Standard' });
-  refused('someone else cannot take a held time', w.book({ ...other, datetime: at(3, 11) }), 'already taken');
-  ok('the same customer can try again', w.book({ pkg: 'Standard' }).ok);
-  ok('the time after it is free', w.book({ ...other, datetime: at(3, 12, 30) }).ok);
-  const row = w.tab('Bookings').rows.filter(r => r[8] === who.whatsapp);
-  row.forEach(r => { r[w.C['Created'] - 1] = new Date(Date.now() - 31 * 6e4); });
-  const b = w.book({ ...other, datetime: at(3, 11) });
-  ok('an unpaid time is free after 30 minutes', b.ok, b);
-  w.pay(b);
-  refused('a paid time is taken', w.book({ name: 'Third Tester', whatsapp: '08030000777', email: 'c@example.com', datetime: at(3, 10, 30) }), 'already taken');
-  refused('also for a customer with a hold', w.book({}), 'already taken');
-  w.pay(a);
-  ok('a late payment that clashes gets a note', Object.values(w.tab('Bookings').notes).some(n => n.includes(b.ref)), w.tab('Bookings').notes);
-  w.row(a.ref)[w.C['Fulfilment status'] - 1] = 'Cancelled';
-  w.row(b.ref)[w.C['Date & time'] - 1] = 'Fri 1 Jan 2100, 9:00 AM';
-  ok('cancelled and moved bookings free the time', w.book({ name: 'Third Tester', whatsapp: '08030000777', email: 'c@example.com' }).ok);
+  ok('two customers can book the same time', w.book({}).ok && w.book(other).ok);
   const block = at(6).slice(0, 10), [y, m, d] = block.split('-');
   w.tab('Blocked days').appendRow([new Date(+y, m - 1, +d), 'Service day']);
   refused('a blocked day is refused', w.book({ datetime: at(6) }), 'fully booked');
   refused('also for quotes', w.quote({ datetime: at(6) }), 'fully booked');
   ok('the website is told about it', w.get({ action: 'prices' }).blocked.join() === block);
-  const h = world(s => s.replace('const WORKING_HOURS = null;', 'const WORKING_HOURS = { days: [0,1,2,3,4,5,6], from: 8, to: 18 };'));
-  refused('before opening', h.book({ datetime: at(3, 7) }), 'working hours');
-  refused('would end after closing', h.book({ pkg: 'Premium', datetime: at(3, 14) }), 'working hours');
-  ok('inside working hours', h.book({ pkg: 'Premium', datetime: at(3, 13) }).ok);
 }
 
 /* ---------- Quotes and interest ---------- */

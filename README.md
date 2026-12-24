@@ -33,7 +33,7 @@ Then build and check:
 ```bash
 npm install        # once
 npm run build      # pages, then CSS
-npm test           # prices, bookings, payments, quotes and blocked times
+npm test           # prices, bookings, payments, quotes and blocked days
 ```
 
 Without Node, Deno does the same:
@@ -50,6 +50,14 @@ When a script or the CSS changes, raise `VERSION` in `tools/build.mjs`, and the 
 
 Only `ecoonenergy.com` talks to the live bookings sheet. Everywhere else, including staging, the forms check the answers and show the last screen, but send nothing and open no payment. To try real saving and test payments, make a second sheet with a Paystack test key (`booking/SETUP.md`) and put its link in `TEST_URL` in `assets/js/config.js`.
 
+## Share a preview
+
+```bash
+deno run -A --no-lock tools/preview.mjs ../eco-one-preview
+```
+
+This copies the site, without the source files or the sheet script, into the folder of the `eco-one-preview` repo. Commit and push there to update the public preview. Forms on it run in test mode, and search engines are asked to skip it.
+
 ## Change a price
 
 Prices are in two places, and `npm test` fails if they differ: `PRICES` in `assets/js/config.js` (what the page shows) and `PRICES` in `booking/Code.gs` (what customers are charged). After changing `Code.gs`, publish a new version of the script.
@@ -57,7 +65,7 @@ Prices are in two places, and `npm test` fails if they differ: `PRICES` in `asse
 ## Before this goes live
 
 1. Set the notice period and refund amount in `src/pages/cancellations.html`, and have the three legal pages approved. They say "Draft for approval" at the top.
-2. Set `WORKING_HOURS` in `booking/Code.gs`.
+2. Replace the sample reviews on the home page with real ones. Until then, keep their "Sample review" labels.
 3. Update the live Apps Script first (steps in `booking/SETUP.md`). The new script also works with the old landing page. The new pages don't work with the old script.
 4. Merge `staging` into `main`.
 5. Make one real booking and one quote request, and check both rows.

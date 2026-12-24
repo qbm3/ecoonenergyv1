@@ -37,7 +37,7 @@ function showDone(form, { title, code, text, waText, waLabel }) {
   box.innerHTML = `<p class="lbl" data-d="lbl"></p><h2 class="hd text-[32px] md:text-[38px] leading-[1.05]" data-d="title"></h2>
     <p class="text-base leading-[1.6] text-green-ink" data-d="text"></p>
     <a class="btn btn-blk self-start" target="_blank" rel="noopener" data-d="wa"></a>`;
-  $('[data-d="lbl"]', box).textContent = CONFIG.TEST_MODE ? 'Test mode, nothing was sent' : code ? 'Your code: ' + code : 'Saved';
+  $('[data-d="lbl"]', box).textContent = CONFIG.TEST_MODE ? 'Preview, nothing was sent' : code ? 'Your code: ' + code : 'Saved';
   $('[data-d="title"]', box).textContent = title;
   $('[data-d="text"]', box).textContent = text;
   const wa = $('[data-d="wa"]', box);
@@ -66,6 +66,16 @@ const equipmentOf = form => $$('[data-eq]', form).filter(b => b.checked).map(b =
   const row = b.closest('.eq');
   return { item: b.dataset.eq, qty: Number($('[data-eq-qty]', row).value) || 1, watts: Number($('[data-eq-watts]', row).value) || 0 };
 });
+
+// Away from the live site, every form says that it is a preview.
+if (CONFIG.TEST_MODE) {
+  $$('[data-form], [data-car]').forEach(form => {
+    const p = document.createElement('p');
+    p.className = 'bg-white text-black rounded-md px-3 py-2 text-[13px] text-center';
+    p.textContent = 'Preview: this form sends nothing and takes no payment.';
+    $('button[type="submit"]', form).before(p);
+  });
+}
 
 $$('[data-form]').forEach(form => {
   const interest = form.dataset.form === 'interest';

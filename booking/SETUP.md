@@ -67,11 +67,9 @@ Setup also makes three more tabs:
 | **Interest** | People who want to know when a service opens | Message them when it does |
 | **Blocked days** | Days you can't work | Type a date, and a reason if you like. The website refuses that day at once. |
 
-The script also refuses a time that overlaps a paid booking. An unpaid booking keeps its time for 30 minutes. Changing **Date & time** in the sheet (same format, e.g. `Thu 24 Dec 2026, 10:00 AM`) or setting **Fulfilment status** to Cancelled frees the old time.
-
 After you refresh the sheet, there's also an **Eco One** menu with **Set up the bookings sheet**. It does the same thing as running setup.
 
-**Prices, the launch discount, coupons and times** are at the top of the script, in `PRICES`, `LAUNCH_DISCOUNT`, `COUPONS`, `MINUTES` and `WORKING_HOURS`. After changing them, publish a new version (see "Changing the script" below).
+**Prices, the launch discount, and coupons** are at the top of the script, in `PRICES`, `LAUNCH_DISCOUNT` and `COUPONS`. After changing them, publish a new version (see "Changing the script" below).
 
 ## 4. Publish it as a web app
 

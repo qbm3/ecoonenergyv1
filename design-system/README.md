@@ -47,7 +47,7 @@ Pages are built from `src/pages` and `src/partials` (see the main README), so st
 **Icons and photos**
 - Icons are dots on a 20-unit grid. Draw new ones the same way: radius 1.3, positions 2, 6, 10, 14, 18.
 - Photos are black and white with strong contrast. Customer portraits and pictures of the van stay in colour.
-- The van pictures (`power-*`) are design previews. Replace them with photos once the real van is branded.
+- The van pictures (`power-*`) match the van in use now. Change them when the van changes.
 - Export photos as WebP at 640, 960, 1400 and 1600 wide and use `srcset`, as on the landing page.
 
 **Motion**

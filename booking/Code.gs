@@ -9,7 +9,7 @@
  *  - Saves every car booking from the website as a row in the Bookings tab.
  *  - Saves quote requests (boats, power, fleets, big vehicles) in the Quotes tab, and
  *    "tell me when it opens" requests in the Interest tab.
- *  - Refuses days listed in the Blocked days tab, and times that clash with another booking.
+ *  - Refuses days listed in the Blocked days tab.
  *  - Works out the price itself (PRICES below), so nobody can change it in their browser.
  *  - Starts the Paystack payment, then checks with Paystack that the money really
  *    arrived before marking the booking Paid.
@@ -47,21 +47,6 @@ const COUPONS = {            // CODE: percent off. The best single discount wins
   // 'WELCOME10': 10,
 };
 const TEAM_EMAIL = '';       // optional: an email address told about every paid booking and quote request
-
-/* ------------------------------------------------------------------ */
-/* Time                                                                */
-/* ------------------------------------------------------------------ */
-
-// Minutes one vehicle can take. Used to stop two bookings from overlapping (one crew).
-const MINUTES = {
-  Refresh: 90, Standard: 150, Premium: 300,
-  'Executive Exterior': 90, 'Premium In & Out': 150, 'Deep Refresh': 300, 'Signature Reset': 300,
-};
-const LONGEST_DAY = 600;     // minutes. A longer job is planned by the team first, as a quote.
-const HOLD_MINUTES = 30;     // how long an unpaid booking keeps its time
-// Not decided yet. When it is, for example Monday to Saturday, 8 AM to 6 PM:
-// const WORKING_HOURS = { days: [1, 2, 3, 4, 5, 6], from: 8, to: 18 };  (0 is Sunday)
-const WORKING_HOURS = null;
 
 /* ------------------------------------------------------------------ */
 /* Power: when to flag a request for the team                          */
@@ -249,14 +234,12 @@ function book_(b) {
   if (kind === 'vehicle' && (d.count < 1 || d.count > 4)) throw new Error('For 5 or more vehicles, please ask for a fleet quote');
 
   const addons = (Array.isArray(b.addons) ? b.addons : []).filter(a => ADDONS.indexOf(a) >= 0);
-  let price = 0, discount = 0, amount = 0, minutes = 0;
+  let price = 0, discount = 0, amount = 0;
   if (kind === 'vehicle') {
     const old = own_(OLD_PRICES, d.pkg);
     const row = own_(PRICES, d.vtype);
     const unit = old || (row && own_(row, d.pkg));
     if (!unit) throw new Error(old || row ? 'Unknown package: ' + d.pkg : 'Please ask for a quote for this vehicle');
-    minutes = MINUTES[d.pkg] * d.count;
-    if (!old && minutes > LONGEST_DAY) throw new Error('This is more than one day of work. Please ask for a quote');
     price = unit * d.count;
     discount = Math.round(price * bestDiscount_(d.coupon));
     amount = price - discount;
@@ -265,7 +248,6 @@ function book_(b) {
   }
 
   const when = futureTime_(d.datetime);
-  if (kind === 'vehicle') checkHours_(when, minutes);
   d.datetime = showTime_(when); // "Thu 24 Dec 2026, 10:00 AM"
 
   const key = token_(6);
@@ -273,9 +255,6 @@ function book_(b) {
   lock.waitLock(20000);
   let ref;
   try {
-    if (kind === 'vehicle' && clash_(when, minutes, { holds: true, whatsapp: d.whatsapp, email: d.email })) {
-      throw new Error('That time is already taken. Please pick another time');
-    }
     ref = uniqueCode_(bookingCode_(d, kind === 'marine' ? 'BOT' : ''));
     const row = new Array(COLS.length).fill('');
     const set = (col, val) => { row[C[col] - 1] = val; };
@@ -334,7 +313,7 @@ function book_(b) {
 function own_(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined; }
 
 /* ------------------------------------------------------------------ */
-/* Days and times                                                      */
+/* Blocked days                                                        */
 /* ------------------------------------------------------------------ */
 
 /** Dates in the Blocked days tab, as "2026-12-24". */
@@ -347,48 +326,8 @@ function blockedDays_() {
   }).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d));
 }
 
-function checkHours_(when, minutes) {
-  if (!WORKING_HOURS) return;
-  const start = when.getHours() * 60 + when.getMinutes();
-  if (WORKING_HOURS.days.indexOf(when.getDay()) < 0) throw new Error('We do not work that day. Please pick another date');
-  if (start < WORKING_HOURS.from * 60 || start + minutes > WORKING_HOURS.to * 60) {
-    throw new Error('That does not fit our working hours. Please pick another time');
-  }
-}
-
-/** Reads the Date & time cell, so a time the team changes in the sheet counts too. */
-function readTime_(cell) {
-  if (cell instanceof Date) return cell;
-  const m = String(cell).match(/(\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{4}),? (\d{1,2}):(\d{2})\s*([AP]M)/i);
-  if (!m) return null;
-  const month = 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[2].toLowerCase()) / 3;
-  return new Date(+m[3], month, +m[1], (+m[4] % 12) + (/pm/i.test(m[6]) ? 12 : 0), +m[5]);
-}
+/** The package without its add-ons. */
 const packageOf_ = cell => String(cell).split(' + ')[0];
-
-/**
- * The code of another booking at the same time, or ''. Paid bookings always count.
- * With holds, unpaid ones count for HOLD_MINUTES too, except the same customer's own.
- */
-function clash_(when, minutes, opts) {
-  const sh = sheet_();
-  if (sh.getLastRow() < 2) return '';
-  const start = when.getTime(), end = start + minutes * 6e4;
-  const digits = s => String(s).replace(/\D/g, '').slice(-10);
-  const hit = sh.getRange(2, 1, sh.getLastRow() - 1, COLS.length).getValues().find(v => {
-    const get = col => v[C[col] - 1];
-    if (get('Booking code') === opts.except || ['Done', 'Cancelled'].indexOf(get('Fulfilment status')) >= 0) return false;
-    const held = opts.holds && get('Payment status') === 'Awaiting payment'
-      && Date.now() - new Date(get('Created')).getTime() < HOLD_MINUTES * 6e4
-      && digits(get('WhatsApp number')) !== digits(opts.whatsapp) && get('Email') !== opts.email;
-    if (get('Payment status') !== 'Paid' && !held) return false;
-    const from = readTime_(get('Date & time'));
-    const length = own_(MINUTES, packageOf_(get('Package')));
-    if (!from || !length) return false;
-    return from.getTime() < end && start < from.getTime() + length * (Number(get('Quantity')) || 1) * 6e4;
-  });
-  return hit ? hit[C['Booking code'] - 1] : '';
-}
 
 /* ------------------------------------------------------------------ */
 /* Quotes and interest                                                 */
@@ -500,11 +439,6 @@ function verify_(ref) {
     return { ok: false, error: 'Amount does not match. Our team will contact you.' };
   }
   sh.getRange(r, C['Payment status']).setValue('Paid');
-  // A payment that lands after the hold ran out can clash with a booking made in between.
-  const when = readTime_(v[C['Date & time'] - 1]);
-  const minutes = (own_(MINUTES, packageOf_(v[C['Package'] - 1])) || 0) * (Number(v[C['Quantity'] - 1]) || 1);
-  const other = when && minutes ? clash_(when, minutes, { except: ref }) : '';
-  if (other) sh.getRange(r, C['Payment status']).setNote('Same time as ' + other + '. Please agree a new time with one of the customers.');
   sh.getRange(r, C['Amount paid']).setValue(t.amount / 100);
   sh.getRange(r, C['Paid at']).setValue(t.paid_at ? new Date(t.paid_at) : new Date());
   SpreadsheetApp.flush();

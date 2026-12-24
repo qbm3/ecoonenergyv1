@@ -4,8 +4,6 @@
 
 /* ---------- Shared: price of a car booking ---------- */
 const COUNTS = ['1', '2', '3', '4', '5+'];
-const MINUTES = { Refresh: 90, Standard: 150, Premium: 300 }; // how long one vehicle can take, as in Code.gs
-const LONGEST_DAY = 600; // minutes; a longer job is scheduled by the team first, as in Code.gs
 
 function countButtons(wrap) {
   COUNTS.forEach(label => {
@@ -72,26 +70,24 @@ if (car) {
     const price = row ? row[pkg] * count : 0;
     const total = price - Math.round(price * CONFIG.DISCOUNT);
     const addons = $$('[name="addons"]:checked', car).map(a => a.value);
-    // Buses, trucks and jobs longer than a working day are priced or scheduled by the team first.
-    return { vtype, pkg, price, total, addons, quote: !row, long: !!row && MINUTES[pkg] * count > LONGEST_DAY };
+    // Buses, trucks and other vehicles are priced by the team first.
+    return { vtype, pkg, price, total, addons, quote: !row };
   };
 
   function draw() {
     const b = read();
     press($$('[data-count]', car), x => x.dataset.count === String(count));
     out('unit').textContent = `${b.pkg} \u00B7 ${b.vtype} \u00D7 ${count}`;
-    $('[data-route="pay"]', car).hidden = b.quote || b.long;
-    $('[data-route="quote"]', car).hidden = !(b.quote || b.long);
-    out('why').textContent = b.long
-      ? 'This is more than one day\u2019s work, so we plan it with you first. We reply on WhatsApp with the dates and the price.'
-      : 'We price this vehicle by size and condition. We reply on WhatsApp, and you pay only after you accept.';
+    $('[data-route="pay"]', car).hidden = b.quote;
+    $('[data-route="quote"]', car).hidden = !b.quote;
+    out('why').textContent = 'We price this vehicle by size and condition. We reply on WhatsApp, and you pay only after you accept.';
     out('was').textContent = naira(b.price);
     out('save').textContent = '\u2212' + naira(b.price - b.total);
     $('[data-save-row]', car).hidden = b.price === b.total;
     out('save-label').textContent = `${Math.round(CONFIG.DISCOUNT * 100)}% launch discount`;
     out('total').textContent = naira(b.total);
-    out('addons').hidden = !b.addons.length || b.quote || b.long;
-    out('pay').textContent = b.quote || b.long ? 'Ask for a quote' : `Pay ${naira(b.total)} securely`;
+    out('addons').hidden = !b.addons.length || b.quote;
+    out('pay').textContent = b.quote ? 'Ask for a quote' : `Pay ${naira(b.total)} securely`;
   }
   car.addEventListener('change', draw);
   car.addEventListener('click', e => {
@@ -133,7 +129,7 @@ if (car) {
       return;
     }
 
-    if (b.quote || b.long) {
+    if (b.quote) {
       busy(true, 'Sending\u2026');
       const details = [['Vehicle', `${b.vtype} \u00D7 ${count}`], ['Package', b.pkg]];
       if (b.addons.length) details.push(['Add-ons', b.addons.join(', ')]);
@@ -149,7 +145,7 @@ if (car) {
       return;
     }
 
-    if (CONFIG.TEST_MODE) { say(`Test mode: nothing was sent. On the live site, payment of ${naira(b.total)} opens here.`); return; }
+    if (CONFIG.TEST_MODE) { say(`This is a preview, so nothing was sent. On the live site, payment of ${naira(b.total)} opens here.`); return; }
 
     busy(true, 'Saving your booking\u2026');
     try {
@@ -169,7 +165,7 @@ if (car) {
       await loadPaystack();
       new window.PaystackPop().resumeTransaction(d.access_code, {
         onSuccess: () => { location.href = receiptUrl(d.ref, d.key); },
-        onCancel: () => { busy(false); say('Payment not completed. We hold your time for 30 minutes, so you can try again.'); },
+        onCancel: () => { busy(false); say('Payment not completed. You can try again when you are ready.'); },
         onError: () => { location.href = d.authorization_url; },
       });
       payBtn.disabled = false;
