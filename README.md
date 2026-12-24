@@ -53,10 +53,10 @@ Only `ecoonenergy.com` talks to the live bookings sheet. Everywhere else, includ
 ## Share a preview
 
 ```bash
-deno run -A --no-lock tools/preview.mjs ../eco-one-preview
+deno run -A --no-lock tools/preview.mjs ../ecoonenergy-test
 ```
 
-This copies the site, without the source files or the sheet script, into the folder of the `eco-one-preview` repo. Commit and push there to update the public preview. Forms on it run in test mode, and search engines are asked to skip it.
+This copies the site, without the source files or the sheet script, into the folder of the `ecoonenergy-test` repo. Commit and push there to update the public preview at https://qbm3.github.io/ecoonenergy-test/. Forms on it run in test mode, and search engines are asked to skip it.
 
 ## Change a price
 

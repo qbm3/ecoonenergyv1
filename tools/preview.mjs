@@ -1,10 +1,10 @@
 /* Copies the finished site into another folder, ready to publish as a public preview.
-   Run: node tools/preview.mjs ../eco-one-preview */
+   Run: node tools/preview.mjs ../ecoonenergy-test */
 import process from 'node:process';
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const out = process.argv[2];
-if (!out) throw new Error('Say where to put it, for example: node tools/preview.mjs ../eco-one-preview');
+if (!out) throw new Error('Say where to put it, for example: node tools/preview.mjs ../ecoonenergy-test');
 mkdirSync(out, { recursive: true });
 for (const f of readdirSync('.').filter(name => name.endsWith('.html'))) {
   const html = readFileSync(f, 'utf8');
