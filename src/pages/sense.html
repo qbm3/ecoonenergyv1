@@ -1,0 +1,42 @@
+<!--
+title: Eco Sense | Health checks for cars and boats | ECO ONE
+description: Coming soon: a health check for your car or boat after a Care visit, with a written report. Register your interest.
+scripts: forms
+photo: approach-tyre
+alt: Gloved hand working on a tyre
+label: {{soon:text-silver}}
+heading: Know what your car needs, early.
+lead: A check on your car or boat after a Care visit, with findings in writing and reminders for what comes next.
+actions: <a class="btn btn-go" href="#register">Register interest</a>
+-->
+{{> hero}}
+
+<!-- Example report -->
+<section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+    <div class="flex flex-col gap-6">
+      <h2 class="hd h2">A report you can act on.</h2>
+      <p class="lead text-[#3A3A3A] max-w-[520px]">Each item gets a plain result and the next step. We report what we find. We don’t carry out repairs or certify that a car or boat is fit to use.</p>
+    </div>
+    <div class="bg-d2 text-white rounded-[18px] p-5 md:p-8">
+      <div class="flex justify-between items-center gap-4 mb-6"><h3 class="lbl">Health report</h3><span class="bg-white text-black rounded-md px-3 py-1.5 text-[13px]">Example</span></div>
+      <dl class="facts text-[15px] leading-[1.6]">
+        {{> finding color="#FCBD16" item="12V battery" result="Needs attention" next="Have it tested by a specialist"}}
+        {{> finding color="#FF8A7D" item="Tyre tread" result="Urgent" next="Inspect or replace the tyre"}}
+        {{> finding color="#37FC4D" item="Fault codes" result="None found" next="Keep checking at each visit"}}
+        {{> finding color="#8E8E8E" item="Hidden parts" result="Not checked" next="We say what we could not reach"}}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="bg-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
+    <h2 class="hd h2">What we will look at.</h2>
+    <div class="grid sm:grid-cols-2 gap-10">
+      <div><h3 class="hd !font-normal text-2xl mb-3">Cars</h3><ul class="text-[17px] leading-[1.9] text-silver"><li>Fault codes</li><li>12V battery and charging</li><li>Tyre pressure and tread</li><li>Lights and wipers</li><li>Fluids and visible leaks</li></ul></div>
+      <div><h3 class="hd !font-normal text-2xl mb-3">Boats</h3><ul class="text-[17px] leading-[1.9] text-silver"><li>Battery condition</li><li>Navigation lights</li><li>Visible hull and growth</li><li>Corrosion and leaks</li><li>Upholstery and coating</li></ul></div>
+    </div>
+  </div>
+</section>
+{{> interest slug="sense" service="Sense" heading="Be told when Sense opens" lead="Leave your details and what you own. We’ll message you on WhatsApp." button="Register interest"}}

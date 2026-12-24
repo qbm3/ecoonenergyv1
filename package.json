@@ -1,10 +1,11 @@
 {
   "name": "ecooneneryv1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Eco One website (v3, dotted tech)",
   "scripts": {
     "dev": "tailwindcss -i src/input.css -o assets/css/styles.css --watch",
-    "build": "tailwindcss -i src/input.css -o assets/css/styles.css --minify"
+    "build": "node tools/build.mjs && tailwindcss -i src/input.css -o assets/css/styles.css --minify",
+    "test": "node tools/test-booking.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

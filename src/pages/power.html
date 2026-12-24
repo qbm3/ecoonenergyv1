@@ -1,0 +1,57 @@
+<!--
+title: Eco Power | Quiet battery power for events and homes | ECO ONE
+description: Quiet battery electricity for small events, homes and small businesses, with some service water included, in Ikoyi, Victoria Island and Lekki.
+scripts: forms
+photo: power-parked
+alt: The Eco One van with its side door open
+label: 
+heading: Quiet electricity, delivered to you.
+lead: Battery power for small events, and backup for homes and small businesses. There is no generator noise and no exhaust fumes where you are.
+actions: <a class="btn btn-go" href="#quote">Request a quote</a><a class="btn btn-gry" href="#runs">What it can run</a>
+-->
+{{> hero}}
+
+<!-- What it runs -->
+<section id="runs" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
+    <div class="flex flex-col gap-6">
+      <h2 class="hd h2">Enough for the things that matter.</h2>
+      <p class="lead text-[#3A3A3A] max-w-[520px]">One battery charge is shared across your hours, so the more you run, the shorter it lasts. Tell us your list and we check that it fits.</p>
+    </div>
+    <div class="facts">
+      <div><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Fits well</h3><p class="text-[17px] leading-[1.6] text-[#3A3A3A] mt-2 max-w-[520px]">Lights, standing fans, phones and laptops, a TV, a router, a POS terminal and a compatible fridge.</p></div>
+      <div><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Ask us first</h3><p class="text-[17px] leading-[1.6] text-[#3A3A3A] mt-2 max-w-[520px]">Sound systems, subwoofers, misting fans, freezers and water pumps. These draw a lot, so we check them against your hours.</p></div>
+      <div><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Not for</h3><p class="text-[17px] leading-[1.6] text-[#3A3A3A] mt-2 max-w-[520px]">Air conditioners and large stage sound.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Water -->
+<section class="bg-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10 lg:items-end">
+    <h2 class="hd h2">Water comes with it.</h2>
+    <div class="flex flex-col gap-5">
+      <p class="lead text-silver max-w-[560px]">Some service water is included free with every rental, for cleaning and washing. Refills are quoted.</p>
+      <p class="text-[15px] leading-[1.6] text-grey max-w-[560px]">It is not for drinking or cooking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section id="quote" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap flex flex-col gap-10 lg:gap-14">
+    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
+      <h2 class="hd text-[clamp(44px,5vw,72px)] leading-none">Tell us what to power</h2>
+      <div role="tablist" aria-label="Event or backup" class="ptabs">
+        <button type="button" role="tab" id="tab-event" class="ptab" aria-selected="true" aria-controls="p-event" data-tab="event">Event power</button>
+        <button type="button" role="tab" id="tab-backup" class="ptab" aria-selected="false" aria-controls="p-backup" data-tab="backup" tabindex="-1">Backup power</button>
+      </div>
+    </div>
+    <div id="p-event" role="tabpanel" aria-labelledby="tab-event">
+      {{> power-form service="Event power" purposes="Birthday;Traditional wedding;White wedding;Picnic;Beach party;Chieftaincy ceremony;Rave;Corporate event;Religious gathering;Political event;NGO outreach;Exhibition;Other" items="DJ and sound system;Subwoofers;Decorative lighting;Floodlights;Standing fans;Industrial misting fans;Refrigerator or freezer;Laptop or computer;Phone charging station;Water pump;Other"}}
+    </div>
+    <div id="p-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
+      {{> power-form service="Backup power" purposes="House;Apartment;Office;Retail shop;Restaurant;Small business;Other" items="Floodlights;Standing fans;Refrigerator or freezer;Television;Laptop or computer;Wi-Fi router;Phone charging station;POS terminal;Indoor lighting;Water pump;Other"}}
+    </div>
+  </div>
+</section>

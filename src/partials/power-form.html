@@ -1,0 +1,21 @@
+<form class="grid lg:grid-cols-2 gap-3 items-start" data-form="quote" data-service="{{service}}" novalidate>
+        <div class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]">
+          {{select:purpose|What is it for?|{{purposes}}}}
+          <div data-other-for="purpose" hidden>{{input:purpose_other|Tell us what it is for|text||}}</div>
+          <fieldset><legend class="lab">What do you want to run?</legend>{{equipment:{{items}}}}</fieldset>
+          {{input:equipment_note|Anything else about the equipment (optional)|text|For example: 2 speakers and a mixer|}}
+        </div>
+        <div class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]">
+          {{choose:hours|For how many hours?|6;8;10;12;Over 12}}
+          <p class="text-[13px] text-silver -mt-3">Over 12 hours needs a recharge plan, which we include in the quote.</p>
+          {{choose:water|Do you need water?|No;Yes}}
+          {{input:water_use|What is the water for? (optional)|text|For example: washing dishes after the event|}}
+          <div class="grid sm:grid-cols-2 gap-4">
+            {{select:area|Area|Ikoyi;Victoria Island;Lekki Phase 1;Lekki Phase 2}}
+            {{input:datetime|Date and start time|datetime-local||Please pick a date and time that is still to come.}}
+          </div>
+          {{input:address|Address and access notes|text|Venue or street, gate code, where a van can park|Please tell us where to come.}}
+          {{> contact}}
+          {{> submit button="Request my quotation" small="Nothing to pay now. We check your list, then reply on WhatsApp."}}
+        </div>
+      </form>

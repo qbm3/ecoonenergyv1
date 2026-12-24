@@ -13,7 +13,7 @@ The examples load the site's own `assets/css/styles.css`, so they are the real c
 5. When `styles.css` or a script changes, raise its `?v=` number on every page.
 6. New shared styles go in `src/input.css`. Add an example here in the same commit.
 
-`assets/js/main.js` expects the landing page's own sections and stops with an error on a page without them. Don't load it on new pages as it is; take the part you need. `config.js` and `pixels.js` work anywhere.
+Pages are built from `src/pages` and `src/partials` (see the main README), so start a new page there. `main.js` skips anything a page does not have.
 
 ## Rules
 
@@ -46,7 +46,8 @@ The examples load the site's own `assets/css/styles.css`, so they are the real c
 
 **Icons and photos**
 - Icons are dots on a 20-unit grid. Draw new ones the same way: radius 1.3, positions 2, 6, 10, 14, 18.
-- Photos are black and white with strong contrast. Customer portraits stay in colour.
+- Photos are black and white with strong contrast. Customer portraits and pictures of the van stay in colour.
+- The van pictures (`power-*`) are design previews. Replace them with photos once the real van is branded.
 - Export photos as WebP at 640, 960, 1400 and 1600 wide and use `srcset`, as on the landing page.
 
 **Motion**
@@ -60,4 +61,18 @@ The examples load the site's own `assets/css/styles.css`, so they are the real c
 
 `main` is the live site and deploys by itself. New work goes on `staging` first and reaches `main` only once it is approved.
 
-The booking form on `staging` uses the same bookings sheet and Paystack setup as the live site, so a test booking there is saved as a real one.
+Forms on `staging` run in test mode: they send nothing to the bookings sheet or Paystack.
+
+## Parts added with the full website
+
+| Part | Where | Use |
+|---|---|---|
+| Subpage hero | `{{> hero}}` | Photo, heading, one line and one or two buttons, set at the top of the page file |
+| Fact list | `.facts` | Lines with a rule between them |
+| Price table | `{{pricetable}}` | Car prices from `config.js` |
+| Choices | `{{choose:…}}`, `{{tick:…}}` | One answer, or several |
+| Equipment list | `{{equipment:…}}` | Rows that open to ask how many and watts |
+| Coming-soon label | `{{soon}}` | Any service that is not open |
+| Interest form | `{{> interest …}}` | The last section of each coming-soon page |
+
+New icons: `drop`, `plus` and `link`, in `src/partials/foot.html`.

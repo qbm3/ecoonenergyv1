@@ -1,0 +1,65 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="{{url}}">
+  <!-- Link previews (WhatsApp, iMessage, Facebook, LinkedIn, X). Image URLs must be absolute. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ECO ONE">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="https://ecoonenergy.com/assets/img/og-image.jpg?v=4">
+  <meta property="og:image:secure_url" content="https://ecoonenergy.com/assets/img/og-image.jpg?v=4">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ECO ONE: Better care for what moves you">
+  <meta property="og:locale" content="en_NG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="https://ecoonenergy.com/assets/img/og-image.jpg?v=4">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v={{v}}">
+</head>
+<body>
+<a href="#main" class="skip btn btn-go">Skip to content</a>
+
+<!-- Nav: a row of translucent tabs, with the services in a panel below -->
+<header class="sticky top-0 z-40 h-0">
+  <div class="relative flex items-center gap-2 px-3 pt-3 md:px-5 md:pt-5">
+    <a href="index.html" aria-label="Eco One home" class="h-[38px] px-3.5 rounded-md bg-green flex items-center flex-none"><img src="assets/img/logo-black.png" alt="Eco One" class="h-4 md:h-[18px] w-auto"></a>
+    <nav aria-label="Main" class="hidden lg:flex gap-2 flex-1">
+      <button type="button" class="tab flex-1 cursor-pointer" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Services {{icon:chev text-[10px] opacity-80}}</button>
+      <a class="tab flex-1" href="index.html#approach">Our approach</a>
+      <a class="tab flex-1" href="business.html">For businesses</a>
+      <a class="tab flex-1" href="about.html">About us</a>
+      <a class="tab flex-1" href="#" data-wa data-wa-text="Hi Eco One, I have a question." aria-label="WhatsApp +234 816 530 9432"><span data-wa-label>+234 816 530 9432</span> {{icon:wa text-[15px] opacity-80}}</a>
+    </nav>
+    <span class="flex-1 lg:hidden"></span>
+    <a class="btn btn-go !h-[38px] flex-none" href="book.html" data-pix="#ffffff">Book a service</a>
+    <button type="button" class="tab lg:!hidden !px-3 flex-none" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <span class="sr-only">Menu</span>
+      <span data-menu-open class="flex">{{icon:grid text-base}}</span><span data-menu-close class="hidden">{{icon:close text-base}}</span>
+    </button>
+    <div id="site-menu" class="menu absolute left-3 right-3 md:left-5 md:right-5 top-[calc(100%+8px)] flex-col gap-1.5 p-2 rounded-xl bg-black/80 backdrop-blur-xl">
+      <nav aria-label="Services" class="svcs">
+        {{menu}}
+      </nav>
+      <nav aria-label="More pages" class="lg:hidden grid sm:grid-cols-2 gap-1.5">
+        <a class="tab !h-11" href="index.html#approach">Our approach</a>
+        <a class="tab !h-11" href="business.html">For businesses</a>
+        <a class="tab !h-11" href="about.html">About us</a>
+        <a class="tab !h-11" href="#" data-wa data-wa-text="Hi Eco One, I have a question.">WhatsApp us {{icon:wa text-base}}</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">

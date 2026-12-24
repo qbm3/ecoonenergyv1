@@ -1,0 +1,161 @@
+<!--
+title: ECO ONE | Better care for what moves you
+description: Mobile care for cars and boats, and quiet battery power for small events and homes, in Ikoyi, Victoria Island and Lekki.
+scripts: booking
+extra: {{> fleet}}
+-->
+<!-- Hero -->
+<section class="relative overflow-hidden min-h-[100svh] lg:min-h-[940px] flex flex-col">
+  <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/img/hero-poster.webp" aria-hidden="true" data-hero-video data-src-sm="assets/video/hero-sm.mp4" data-src-lg="assets/video/hero.mp4"></video>
+  <div class="absolute inset-0 bg-black/50"></div>
+  <div class="wrap relative flex-1 flex flex-col justify-end gap-10 pt-36 pb-6 md:pb-9 lg:pt-[260px]">
+    <h1 class="hd text-[clamp(52px,8.9vw,140px)] leading-[.98] tracking-[-.045em] md:whitespace-nowrap hero-h1">Better care for <br class="hidden md:inline">what moves you.</h1>
+    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
+      <div class="max-w-[520px] flex flex-col gap-6">
+        <p class="text-lg md:text-xl leading-normal text-[#E2E2E2]">Detailed automobile and marine maintenance services and energy support coming to you in ease.</p>
+        <div class="flex flex-wrap gap-2">
+          <a class="btn btn-go" href="book.html">Book a service</a>
+          <a class="btn btn-gry" href="#offer">Explore our services {{icon:arrow}}</a>
+        </div>
+      </div>
+
+      <!-- Get your price -->
+      <form class="w-full lg:w-[520px] bg-green text-black rounded-[18px] p-5 md:p-[22px] grid sm:grid-cols-2 gap-x-4 gap-y-3.5" data-quick-price aria-labelledby="qp-h">
+        <div class="sm:col-span-2 flex justify-between items-start">
+          <div><h2 id="qp-h" class="lbl">Get your price</h2><p class="text-[15px] mt-2 text-green-ink" data-offer>15% off car bookings until 31 January.</p></div>
+          {{icon:arrow text-base}}
+        </div>
+        <div class="sm:col-span-2 flex gap-1.5" role="group" aria-label="Car or boat?">
+          <button type="button" class="seg" data-kind="car" aria-pressed="true">Car</button>
+          <button type="button" class="seg" data-kind="boat" aria-pressed="false">Boat</button>
+        </div>
+        <div data-show="car"><label class="lab !text-green-ink" for="qp-type">Vehicle type</label>
+          <select id="qp-type" class="linp" data-quick-type><option>Sedan, hatchback or coupe</option><option>Small SUV</option><option>Large SUV</option><option>Pickup or van</option><option>Bus</option><option>Commercial truck</option><option>Other</option></select></div>
+        <div data-show="car"><span class="lab !text-green-ink" id="qp-count">How many?</span><div class="flex gap-1.5" role="group" aria-labelledby="qp-count" data-counts data-seg="seg"></div></div>
+        <div data-show="boat" class="sm:col-span-2" hidden><label class="lab !text-green-ink" for="qp-boat">Boat length</label>
+          <select id="qp-boat" class="linp" data-quick-length><option>Up to 25 ft</option><option>26 to 40 ft</option><option>41 to 60 ft</option><option>Over 60 ft</option></select></div>
+        <button type="submit" class="btn btn-blk sm:col-span-2 w-full"><span data-quick-go>Get my price</span> {{go}}</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Our approach -->
+<section id="approach" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap flex flex-col gap-16 lg:gap-24">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-10">
+      <h2 class="hd h2">Professional care,<br class="hidden sm:block"> delivered with convenience.</h2>
+      <div class="flex flex-col gap-7">
+        <p class="lead text-[#D0D0D0] max-w-[620px]">A car wash cleans the surface. Eco One details it: a trained crew, a set process and the right product for every surface, wherever you are parked or berthed.</p>
+        <div class="flex flex-wrap gap-2"><a class="btn btn-go" href="book.html">Book a service</a><a class="btn btn-gry" href="about.html">How we work</a></div>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+      {{> benefit photo="approach-crew" alt="Detailer protecting a car headlight" icon="grid" title="Trained, uniformed crews" text="Every detailer follows the same process, every time."}}
+      {{> benefit photo="approach-tyre" alt="Gloved hand brushing a tyre" icon="shield" title="Your assets, handled with care" text="Nothing is moved without asking you first."}}
+      {{> benefit photo="approach-interior" alt="Clean car interior" icon="record" title="Prices you can see" text="Car prices are listed by size and package. Everything else gets a written quote."}}
+      {{> benefit photo="approach-wash" alt="Detailer washing a black car outdoors" icon="bolt" title="A fully equipped van" text="We bring our own water and battery power to you."}}
+    </div>
+  </div>
+</section>
+
+<!-- What we offer: the seven services -->
+<section id="offer" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap flex flex-col gap-12 lg:gap-16">
+    <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
+      <h2 class="hd h2">Seven services.<br> One team.</h2>
+      <p class="lead text-[#3A3A3A] max-w-[520px]">Care and Power are open now. The other five are on the way, and you can register your interest today.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-3">
+      <a href="care.html" class="ben media relative rounded-[18px] overflow-hidden h-[340px] md:h-[480px] bg-[#1a1a1a] block">
+        {{photo:car-exterior|Car covered in foam during an exterior detail|(min-width: 1024px) 50vw, 100vw|zoom on absolute inset-0 size-full object-cover}}
+        <span class="on absolute left-3 right-3 bottom-3 md:left-4 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 flex justify-between items-end gap-4"><span><span class="hd text-[24px] md:text-[28px] tracking-[-.02em] block">Care</span><span class="block text-[15px] mt-1 text-green-ink">Cars and boats, cleaned at your place. {{from:Refresh}}.</span></span>{{icon:arrow text-base}}</span>
+      </a>
+      <a href="power.html" class="ben media relative rounded-[18px] overflow-hidden h-[340px] md:h-[480px] bg-[#1a1a1a] block">
+        {{photo:power-three-quarter|The Eco One van parked at an outdoor venue|(min-width: 1024px) 50vw, 100vw|zoom on absolute inset-0 size-full object-cover}}
+        <span class="on absolute left-3 right-3 bottom-3 md:left-4 md:right-4 md:bottom-4 bg-green text-black rounded-[14px] px-[18px] py-4 flex justify-between items-end gap-4"><span><span class="hd text-[24px] md:text-[28px] tracking-[-.02em] block">Power</span><span class="block text-[15px] mt-1 text-green-ink">Quiet battery power for small events, homes and shops.</span></span>{{icon:arrow text-base}}</span>
+      </a>
+    </div>
+    <ul class="snap scroll-px-5 sm:scroll-px-0 flex sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-3 overflow-x-auto sm:overflow-visible -mx-5 px-5 sm:mx-0 sm:px-0">
+        {{cards}}
+    </ul>
+  </div>
+</section>
+
+<!-- Before / after -->
+<section class="bg-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap flex flex-col gap-10 lg:gap-14">
+    <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
+      <div class="flex flex-col gap-[22px]"><h2 class="hd h2">The detail is in the difference.</h2></div>
+      <p class="lead text-silver max-w-[520px]">Drag across to see what a professional detail does that a wash cannot.</p>
+    </div>
+    <div class="relative overflow-hidden h-[460px] md:h-[560px] lg:h-[680px] bg-[#111]" data-compare style="--pos:50%">
+      <img src="assets/img/before-after-wheel-960.webp" srcset="assets/img/before-after-wheel-640.webp 640w, assets/img/before-after-wheel-960.webp 960w, assets/img/before-after-wheel-1400.webp 1350w" sizes="(min-width: 1024px) 1360px, (min-width: 768px) 688px, 280px" decoding="async" alt="After: a clean, detailed alloy wheel" class="absolute inset-0 size-full object-cover" loading="lazy">
+      <div class="absolute inset-y-0 left-0 w-[var(--pos)] overflow-hidden pointer-events-none">
+        <img src="assets/img/before-after-wheel-960.webp" srcset="assets/img/before-after-wheel-640.webp 640w, assets/img/before-after-wheel-960.webp 960w, assets/img/before-after-wheel-1400.webp 1350w" sizes="(min-width: 1024px) 1360px, (min-width: 768px) 688px, 280px" decoding="async" alt="" class="absolute top-0 left-0 h-full max-w-none object-cover [filter:brightness(.42)_contrast(.7)_blur(1px)]" data-compare-before loading="lazy">
+        <div class="absolute inset-0 mix-blend-multiply bg-[radial-gradient(rgba(120,110,90,.35),rgba(40,36,30,.5))]"></div>
+      </div>
+      <div class="absolute inset-y-0 left-[var(--pos)] w-0.5 -ml-px bg-green pointer-events-none"></div>
+      <div class="absolute top-1/2 left-[var(--pos)] w-[60px] h-11 -mt-[22px] -ml-[30px] rounded-lg bg-green text-black flex items-center justify-center pointer-events-none"><svg class="ico !w-[30px] !h-[13px]" viewBox="0 0 28 12" aria-hidden="true"><use href="#i-drag"/></svg></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" class="absolute inset-0 size-full opacity-0 cursor-ew-resize m-0" data-compare-range>
+      <span class="btn !bg-white !text-black !h-[34px] !rounded-none absolute top-4 left-4 pointer-events-none">Before</span>
+      <span class="btn btn-go !h-[34px] !rounded-none absolute top-4 right-4 pointer-events-none">After</span>
+      <span class="absolute bottom-4 left-4 right-4 text-[13px] text-white/70 pointer-events-none">Sample photo. Real Eco One before and after to come.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]" aria-roledescription="carousel" aria-label="Customer reviews">
+  <div class="wrap grid lg:grid-cols-2 gap-10">
+    <div class="flex flex-col gap-[22px]"><h2 class="hd h2">Trusted by many<br>like you</h2></div>
+    <div class="flex flex-col gap-10 min-h-[300px] md:min-h-[330px]" data-reviews>
+      <div class="flex-1" aria-live="polite">
+        <figure class="rev on" aria-roledescription="slide" aria-label="Review 1 of 6">
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“Having them come to my office while I got on with my day was exactly what I needed. The car was ready before I was done with work. Very convenient.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/daniel-adebayo.webp" decoding="async" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Daniel Adebayo</div><div class="text-sm text-[#666]">Victoria Island</div></div></figcaption>
+          </figure>
+<figure class="rev" aria-roledescription="slide" aria-label="Review 2 of 6">
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“I pay attention to how my car is handled, especially the interior and finishing. I appreciated the care they put into the details. Nothing felt rushed.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/rhodes-da-silva.webp" decoding="async" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Rhodes Da Silva</div><div class="text-sm text-[#666]">VI</div></div></figcaption>
+          </figure>
+<figure class="rev" aria-roledescription="slide" aria-label="Review 3 of 6">
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“I’m particular about who I allow to work on my car. The team was courteous, careful and communicated clearly throughout the service. That matters to me.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/femi-balogun.webp" decoding="async" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Femi Balogun</div><div class="text-sm text-[#666]">Lekki</div></div></figcaption>
+          </figure>
+<figure class="rev" aria-roledescription="slide" aria-label="Review 4 of 6">
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“The difference was in the details. The interior felt properly refreshed, the exterior finish was excellent and the overall experience was seamless.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/nneka-ibe.webp" decoding="async" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Nneka Ibe</div><div class="text-sm text-[#666]">Falomo</div></div></figcaption>
+          </figure>
+<figure class="rev" aria-roledescription="slide" aria-label="Review 5 of 6">
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“Being able to book a service around my own schedule is a big advantage. I didn’t have to rearrange anything just to get my car properly detailed.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/oluwaseun-martins.webp" decoding="async" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Oluwaseun Martins</div><div class="text-sm text-[#666]">Lekki</div></div></figcaption>
+          </figure>
+<figure class="rev" aria-roledescription="slide" aria-label="Review 6 of 6">
+            <blockquote class="hd text-[22px] md:text-[30px] leading-[1.3] tracking-[-.02em] text-[#111]">“Getting reliable care for a boat isn’t always straightforward. Having a team that understands the different surfaces and comes prepared makes a real difference.”</blockquote>
+            <figcaption class="mt-8 md:mt-9 flex items-center gap-3.5"><img src="assets/img/client%20images/ifeoma-ekwueme.webp" decoding="async" alt="" width="48" height="48" class="size-12 rounded-lg object-cover bg-[#CFCFCF]" loading="lazy"><div><div class="text-base text-[#111]">Ifeoma Ekwueme</div><div class="text-sm text-[#666]">Ikoyi</div></div></figcaption>
+          </figure>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex gap-2" data-pips></div>
+        <div class="flex gap-1.5">
+          <button type="button" class="sq" data-rev-prev aria-label="Previous review"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+          <button type="button" class="sq" data-rev-next aria-label="Next review"><svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Start here -->
+<section id="book" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10">
+    <h2 class="hd text-[clamp(44px,5vw,72px)] leading-none">What do you need?</h2>
+    <nav aria-label="Start here" class="facts">
+      {{> route href="book.html" title="A car cleaned" text="Pick a package and a time, then pay online."}}
+      {{> route href="book.html?for=boat" title="A boat cleaned" text="Tell us its length and berth. We send a quote."}}
+      {{> route href="power.html#quote" title="Power for an event or a home" text="Tick what you want to run. We send a quote."}}
+      {{> route href="business.html" title="Care for a fleet or an estate" text="Five vehicles or more, on one quote."}}
+    </nav>
+  </div>
+</section>

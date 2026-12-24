@@ -1,0 +1,34 @@
+<!--
+title: Eco Supply | Parts, products and vehicles, found for you | ECO ONE
+description: Coming soon: ask for any car or boat part, product or accessory and we find it. Register your interest.
+scripts: forms
+photo: car-interior
+alt: Gloved hand brushing a car dashboard
+label: {{soon:text-silver}}
+heading: Need something? We’ll find it.
+lead: From an air freshener to a yacht. Tell us what you need, or pick it from our catalogue once it opens.
+actions: <a class="btn btn-go" href="#register">Register interest</a>
+-->
+{{> hero}}
+
+<section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap flex flex-col gap-10 lg:gap-14">
+    <h2 class="hd h2">Two ways to get it.</h2>
+    <div class="grid lg:grid-cols-2 gap-3">
+      <div class="bg-green rounded-[18px] p-6 md:p-8 min-h-[280px] flex flex-col justify-between gap-10">{{icon:arrow text-2xl}}<div><h3 class="hd text-[32px] md:text-[40px] leading-[1.05]">Request anything</h3><p class="text-base leading-[1.6] text-green-ink mt-3 max-w-[460px]">Describe it in your own words. We search, check that it fits and send you a price to approve.</p></div></div>
+      <div class="bg-d2 text-white rounded-[18px] p-6 md:p-8 min-h-[280px] flex flex-col justify-between gap-10"><span class="text-green flex">{{icon:record text-2xl}}</span><div><h3 class="hd text-[32px] md:text-[40px] leading-[1.05]">Browse the catalogue</h3><p class="text-base leading-[1.6] text-silver mt-3 max-w-[460px]">Pick a listed item. We confirm that it is available and genuine before you pay.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
+    <h2 class="hd h2">What we will look for.</h2>
+    <div class="facts">
+      <div><h3 class="hd !font-normal text-2xl">Automobile</h3><p class="text-[17px] leading-[1.6] text-silver mt-2 max-w-[520px]">Cars, trade-ins, replacement parts, tyres, batteries and filters.</p></div>
+      <div><h3 class="hd !font-normal text-2xl">Marine</h3><p class="text-[17px] leading-[1.6] text-silver mt-2 max-w-[520px]">Boats, yachts, parts, fluids, life jackets and other essentials.</p></div>
+      <div><h3 class="hd !font-normal text-2xl">Accessories and others</h3><p class="text-[17px] leading-[1.6] text-silver mt-2 max-w-[520px]">Air fresheners, oils, cleaning products, and interior and exterior accessories.</p></div>
+    </div>
+  </div>
+</section>
+{{> interest slug="supply" service="Supply" heading="Tell us what you’d ask for" lead="It is not an order yet. It shows us what to source first." button="Register interest"}}

@@ -1,0 +1,47 @@
+<!--
+title: For businesses | Fleet and estate care | ECO ONE
+description: On-site vehicle care for fleets of five or more, companies and estates in Ikoyi, Victoria Island and Lekki, on one quote.
+scripts: forms
+photo: approach-crew
+alt: Detailer working on the front of a car
+label: 
+heading: Your whole fleet, cleaned where it parks.
+lead: For five vehicles or more, company fleets and estates. We visit once, work through the list and send one price.
+actions: <a class="btn btn-go" href="#quote">Ask for a quote</a><a class="btn btn-gry" href="care.html#prices">See single-car prices</a>
+-->
+{{> hero}}
+
+<section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10">
+    <h2 class="hd h2">What sets your price.</h2>
+    <div class="facts">
+      <p class="text-[17px] leading-[1.6] text-[#3A3A3A]"><span class="hd !font-normal block text-2xl text-black mb-2">The mix</span>How many sedans, SUVs, pickups, vans, buses and trucks.</p>
+      <p class="text-[17px] leading-[1.6] text-[#3A3A3A]"><span class="hd !font-normal block text-2xl text-black mb-2">Their condition</span>A dusty office car takes less time than a site pickup.</p>
+      <p class="text-[17px] leading-[1.6] text-[#3A3A3A]"><span class="hd !font-normal block text-2xl text-black mb-2">How often</span>Once, or on a schedule that suits your drivers.</p>
+      <p class="text-[17px] leading-[1.6] text-[#3A3A3A]"><span class="hd !font-normal block text-2xl text-black mb-2">One place or many</span>Vehicles parked together are quicker to clean.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quote" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10">
+    <div class="flex flex-col gap-[22px]"><h2 class="hd h2">Tell us about the vehicles</h2><p class="lead text-silver max-w-[520px]">Rough numbers are fine. We reply on WhatsApp, and you pay only after you accept.</p></div>
+    <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="quote" data-service="Business" novalidate>
+      {{choose:kind|Who is it for?|Company;Estate;Family fleet}}
+      {{input:company|Company or estate name|text||Please add a name.}}
+      <fieldset><legend class="lab">How many of each?</legend><div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {{input:n_sedan|Sedans|number|0|}}{{input:n_ssuv|Small SUVs|number|0|}}{{input:n_lsuv|Large SUVs|number|0|}}{{input:n_van|Pickups and vans|number|0|}}{{input:n_bus|Buses|number|0|}}{{input:n_truck|Trucks|number|0|}}
+      </div></fieldset>
+      {{choose:often|How often?|Once;Weekly;Every 2 weeks;Monthly}}
+      <div class="grid sm:grid-cols-2 gap-4">
+        {{select:area|Area|Ikoyi;Victoria Island;Lekki Phase 1;Lekki Phase 2}}
+        {{input:datetime|Preferred first visit|datetime-local||Please pick a date and time that is still to come.}}
+      </div>
+      {{input:address|Where are they parked?|text|Street, building or estate gate|Please tell us where to come.}}
+      {{input:rules|Site rules (optional)|text|For example: ID at the gate, no work before 9 AM|}}
+      {{input:invoice|Invoice needs (optional)|text|For example: purchase order number|}}
+      {{> contact}}
+      {{> submit button="Ask for a quote" small="Nothing to pay now."}}
+    </form>
+  </div>
+</section>

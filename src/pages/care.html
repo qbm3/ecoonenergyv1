@@ -1,0 +1,85 @@
+<!--
+title: Eco Care | Car and boat cleaning at your place | ECO ONE
+description: Refresh, Standard and Premium car care from ₦20,000, and boat care by quote, at your home, office or berth in Ikoyi, Victoria Island and Lekki.
+photo: approach-wash
+alt: Detailer washing a black car outdoors
+label: 
+heading: Clean cars and boats, without the trip.
+lead: We come to your home, office or berth with our own water and power. You carry on with your day.
+actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-gry" href="book.html?for=boat">Get a boat quote</a>
+-->
+{{> hero}}
+
+<!-- Packages -->
+<section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap flex flex-col gap-12 lg:gap-16">
+    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
+      <h2 class="hd h2">Choose how deep we go.</h2>
+      <div role="tablist" aria-label="Car or boat" class="ptabs">
+        <button type="button" role="tab" id="tab-car" class="ptab" aria-selected="true" aria-controls="svc-car" data-tab="car">Cars</button>
+        <button type="button" role="tab" id="tab-boat" class="ptab" aria-selected="false" aria-controls="svc-boat" data-tab="boat" tabindex="-1">Boats</button>
+      </div>
+    </div>
+    <div id="svc-car" role="tabpanel" aria-labelledby="tab-car" class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-8 lg:gap-14 items-start" data-group>
+      <div class="media relative rounded-[18px] overflow-hidden h-[340px] md:h-[480px] lg:h-[600px] bg-[#1a1a1a] lg:order-2">
+          {{> shot photo="car-exterior" alt="Car covered in foam during an exterior wash" title="Refresh" side="{{from:Refresh}}"}}
+          {{> shot photo="car-interior" alt="Dashboard being cleaned with a brush" title="Standard" side="{{from:Standard}}"}}
+          {{> shot photo="approach-interior" alt="Clean leather seats and centre console" title="Premium" side="{{from:Premium}}"}}
+      </div>
+      <div class="lg:order-1">
+        {{> row id="car-1" title="Refresh" side="{{from:Refresh}}" text="Exterior hand wash, wheels, tyres and glass, a light vacuum and a dashboard wipe." href="book.html?package=Refresh" button="Book Refresh"}}
+        {{> row id="car-2" title="Standard" side="{{from:Standard}}" text="Everything in Refresh, plus door jambs, boot, trim and a more thorough interior clean." href="book.html?package=Standard" button="Book Standard"}}
+        {{> row id="car-3" title="Premium" side="{{from:Premium}}" text="Everything in Standard, plus deeper upholstery and interior treatment." href="book.html?package=Premium" button="Book Premium"}}
+        <div class="row"></div>
+      </div>
+    </div>
+    <div id="svc-boat" role="tabpanel" aria-labelledby="tab-boat" class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-8 lg:gap-14 items-start" data-group hidden>
+      <div class="media relative rounded-[18px] overflow-hidden h-[340px] md:h-[480px] lg:h-[600px] bg-[#1a1a1a] lg:order-2">
+          {{> shot photo="boat-hull" alt="Yacht hull on the water" title="Hull and exterior" side="By quote"}}
+          {{> shot photo="boat-interior" alt="Boats berthed in a marina" title="Interior and upholstery" side="By quote"}}
+          {{> shot photo="boat-deck" alt="Side deck of a yacht at sea" title="Complete" side="By quote"}}
+      </div>
+      <div class="lg:order-1">
+        {{> row id="boat-1" title="Hull and exterior" side="By quote" text="Hull, deck, glass and fittings. We clean the hull above the waterline only." href="book.html?for=boat" button="Get a boat quote"}}
+        {{> row id="boat-2" title="Interior and upholstery" side="By quote" text="Cabin, cockpit seating and suitable upholstery, cleaned at your berth or yard." href="book.html?for=boat" button="Get a boat quote"}}
+        {{> row id="boat-3" title="Complete" side="By quote" text="Exterior and interior together, planned as one visit." href="book.html?for=boat" button="Get a boat quote"}}
+        <div class="row"></div>
+      </div>
+    </div>
+
+    <!-- Prices -->
+    <div id="prices" class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 lg:gap-14 mt-4 lg:mt-10">
+      <div class="flex flex-col gap-4">
+        <h3 class="hd text-[30px] md:text-[40px] leading-[1.1]">Car prices</h3>
+        <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">Per vehicle, for one to four vehicles. <span data-offer>Until 31 January, 15% comes off when you book online.</span></p>
+        <p class="text-[15px] leading-[1.6] text-[#555] max-w-[420px]">Five or more? <a href="business.html" class="underline">Ask for a fleet quote</a>.</p>
+      </div>
+      {{pricetable}}
+    </div>
+  </div>
+</section>
+
+<!-- Add-ons -->
+<section class="bg-d1 py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap grid lg:grid-cols-2 gap-10">
+    <h2 class="hd h2">Two extras, if your car needs them.</h2>
+    <div class="facts">
+      <div><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Wax or sealant</h3><p class="text-[15px] leading-[1.6] text-silver mt-2 max-w-[520px]">A protective layer on the paint after the wash.</p></div>
+      <div><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Stain treatment</h3><p class="text-[15px] leading-[1.6] text-silver mt-2 max-w-[520px]">Focused work on marked seats, carpets or lining.</p></div>
+      <p class="text-[15px] leading-[1.6] text-silver">Tick either one when you book. We’ll confirm the price on WhatsApp before we start, and it is not charged online.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Later -->
+<section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
+  <div class="wrap flex flex-col gap-10 lg:gap-14">
+    <h2 class="hd h2">Care for more, later.</h2>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {{> soon-card icon="glass" title="Property" text="Glass, solar panels, furniture and outdoor areas."}}
+        {{> soon-card icon="grid" title="Equipment" text="Commercial, farm and workshop machinery."}}
+        {{> soon-card icon="shield" title="Barnacle removal" text="Specialist work below the waterline."}}
+        {{> soon-card icon="drop" title="Anti-fouling coating" text="A coating that slows marine growth on the hull."}}
+    </ul>
+  </div>
+</section>

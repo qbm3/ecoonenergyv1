@@ -1,0 +1,8 @@
+<section class="relative overflow-hidden min-h-[560px] lg:min-h-[640px] flex flex-col bg-black">
+  {{photo:{{photo}}|{{alt}}|100vw|absolute inset-0 size-full object-cover|eager}}
+  <div class="absolute inset-0 bg-black/60"></div>
+  <div class="wrap relative flex-1 grid lg:grid-cols-2 gap-6 lg:gap-10 content-end lg:items-end pt-36 pb-10 md:pb-14">
+    <div class="flex flex-col gap-[22px]">{{label}}<h1 class="hd text-[clamp(44px,5vw,72px)] leading-none">{{heading}}</h1></div>
+    <div class="flex flex-col gap-7"><p class="lead text-[#E2E2E2] max-w-[560px]">{{lead}}</p><div class="flex flex-wrap gap-2">{{actions}}</div></div>
+  </div>
+</section>

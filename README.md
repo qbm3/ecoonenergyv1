@@ -1,52 +1,71 @@
-# Eco One website · v1 (dotted tech, metallic)
+# Eco One website
 
-Landing page for Eco One, premium mobile car and boat detailing in Ikoyi, Victoria Island and Lekki Phase 1 and 2.
-Built from the "Hi-fi v3 · Dotted tech, metallic" design: black and light-grey bands, sharp green, translucent grey nav tabs, dot-matrix icons and silver monochrome photos. Responsive for desktop, tablet and mobile, styled with Tailwind CSS v4.
+The website for Eco One: mobile car and boat care, and quiet battery power, in Ikoyi, Victoria Island and Lekki Phase 1 and 2.
+Black and light-grey bands, sharp green, translucent grey nav tabs, dot-matrix icons and silver monochrome photos. Plain HTML, Tailwind CSS v4 and a little JavaScript.
 
-## Open it
+`main` is the live site and deploys by itself. New work goes on `staging` first.
 
-Double-click `index.html`. The compiled CSS (`assets/css/styles.css`) is committed, so no build is needed just to view the page.
+## Pages
 
-## Change the styles
+| Page | What it does |
+|---|---|
+| `index.html` | Home |
+| `care.html` | Car and boat care, with prices |
+| `book.html` | Book and pay for a car, or ask for a boat quote |
+| `power.html` | Event and backup power, by quote |
+| `business.html` | Fleets and estates, by quote |
+| `sense`, `assist`, `supply`, `connect`, `membership` | Coming soon, with a form to register interest |
+| `about`, `terms`, `privacy`, `cancellations` | About and legal |
+| `receipt.html` | Receipt after payment |
 
-Styles live in `src/input.css` (brand colours, fonts and the shared button, field and panel styles). Layout uses Tailwind classes in `index.html`.
+## Change a page
+
+The pages in the main folder are generated, except `receipt.html`. Edit these instead:
+
+- `src/pages/`: the text and sections of each page
+- `src/partials/`: shared parts such as the menu (`head.html`), the footer (`foot.html`) and the forms
+- `src/services.json`: the seven services. Change `open` to `true` when one opens, then replace its page.
+- `src/input.css`: colours, fonts and component styles
+- `assets/js/config.js`: WhatsApp number, prices and the bookings link
+
+Then build and check:
 
 ```bash
 npm install        # once
-npm run dev        # rebuilds assets/css/styles.css on every save
-npm run build      # minified build before you commit
+npm run build      # pages, then CSS
+npm test           # prices, bookings, payments, quotes and blocked times
 ```
 
-Run `npm run build` before committing so `assets/css/styles.css` matches your changes.
+Without Node, Deno does the same:
 
-## Settings to fill in before launch
-
-At the top of `assets/js/main.js`:
-
-- `WHATSAPP_NUMBER`: digits only (set to `2348165309432`). Every WhatsApp and phone link and the number shown in the nav and footer update from this.
-- `PAYSTACK_PUBLIC_KEY`: your Paystack public key. Until it is set, the "Pay" button sends the booking details to WhatsApp instead.
-- `PRICES` and `DISCOUNT`: draft prices from the planning notes. Confirm before launch.
-
-## Still placeholders
-
-Anything in `[square brackets]` on the page: phone number, email, Instagram handle, boat sizes, reviews and customer photos. Photos are monochrome Unsplash stand-ins.
-
-Roda Sans (headings) is a paid font, so Archivo stands in. Add the licensed `.woff2` files to `assets/fonts/` and uncomment the `@font-face` block at the top of `src/input.css`.
-
-## Files
-
+```bash
+deno run -A --no-lock tools/build.mjs
+deno run -A --no-lock npm:@tailwindcss/cli@4.3.5 -i src/input.css -o assets/css/styles.css --minify
+deno run -A --no-lock tools/test-booking.mjs
 ```
-index.html             the page
-src/input.css          Tailwind source
-assets/css/styles.css  compiled CSS (generated, committed)
-assets/js/main.js      price card, booking form, service list, slider, reviews, menu
-assets/img/            photos, logo, favicon
-assets/icons/          your dot phone and WhatsApp icons (the other dot icons are inline in index.html)
-```
+
+When a script or the CSS changes, raise `VERSION` in `tools/build.mjs`, and the `?v=` numbers in `receipt.html` and `design-system/index.html`, so browsers load the new files.
+
+## Test mode
+
+Only `ecoonenergy.com` talks to the live bookings sheet. Everywhere else, including staging, the forms check the answers and show the last screen, but send nothing and open no payment. To try real saving and test payments, make a second sheet with a Paystack test key (`booking/SETUP.md`) and put its link in `TEST_URL` in `assets/js/config.js`.
+
+## Change a price
+
+Prices are in two places, and `npm test` fails if they differ: `PRICES` in `assets/js/config.js` (what the page shows) and `PRICES` in `booking/Code.gs` (what customers are charged). After changing `Code.gs`, publish a new version of the script.
+
+## Before this goes live
+
+1. Set the notice period and refund amount in `src/pages/cancellations.html`, and have the three legal pages approved. They say "Draft for approval" at the top.
+2. Set `WORKING_HOURS` in `booking/Code.gs`.
+3. Update the live Apps Script first (steps in `booking/SETUP.md`). The new script also works with the old landing page. The new pages don't work with the old script.
+4. Merge `staging` into `main`.
+5. Make one real booking and one quote request, and check both rows.
+6. Later, empty `OLD_PRICES` in `booking/Code.gs`.
 
 ## Hero video
 
-`assets/video/hero.mp4` loops muted behind the hero, under a 40% black overlay. It is cropped from the source clip to remove the watermark at the bottom. `assets/img/hero-poster.jpg` shows while it loads. Phones load the lighter `assets/video/hero-sm.mp4`.
+`assets/video/hero.mp4` loops muted behind the hero, under a 50% black overlay. It is cropped from the source clip to remove the watermark at the bottom. `assets/img/hero-poster.webp` shows while it loads. Phones load the lighter `assets/video/hero-sm.mp4`.
 
 ## Bubble pit under the footer
 
@@ -62,8 +81,7 @@ Photos are served as WebP in several widths (`name-640/960/1400/1600.webp`) thro
 
 ## Booking, payment and receipt
 
-Bookings are saved to a Google Sheet through a small Apps Script (`booking/Code.gs`). Payments go through Paystack, and `receipt.html` shows a receipt the customer can download, share, or send to Eco One on WhatsApp. Setup steps are in `booking/SETUP.md`. Site settings (WhatsApp number, bookings link, fallback prices) are in `assets/js/config.js`.
-
+Car bookings, quote requests and interest are saved to a Google Sheet through a small Apps Script (`booking/Code.gs`). Car payments go through Paystack, and `receipt.html` shows a receipt the customer can download, share, or send to Eco One on WhatsApp. Setup steps are in `booking/SETUP.md`.
 
 ## Design system
 

@@ -1,6 +1,6 @@
 # Bookings sheet and Paystack: setup
 
-Once this is set up, every booking made on the website lands in a Google Sheet. Payments go through Paystack, and the customer gets a receipt page that they can download or share.
+Once this is set up, every booking and quote request made on the website lands in a Google Sheet. Payments go through Paystack, and the customer gets a receipt page that they can download or share.
 
 ```
 Website form ──> Google Sheet (via Apps Script) ──> Paystack checkout
@@ -37,14 +37,14 @@ Setup takes about 15 minutes. You only do it once.
    - Click **Review permissions** and choose your account.
    - If you see "Google hasn't verified this app", click **Advanced**, then **Go to … (unsafe)**. This is your own script, so it's safe.
    - Click **Allow**.
-3. Switch back to the sheet tab. It's now called **Bookings** and has these 15 columns:
+3. Switch back to the sheet tab. The **Bookings** tab has these 15 columns:
 
 | # | Column | Filled by |
 |---|---|---|
 | 1 | Full name | Website |
 | 2 | Automobile or marine | Website |
-| 3 | Vehicle type | Website (boat size for marine) |
-| 4 | Package | Website |
+| 3 | Vehicle type | Website |
+| 4 | Package | Website. Add-ons follow it, e.g. "Standard + Wax or sealant (to quote)" |
 | 5 | Quantity | Website |
 | 6 | Area | Website |
 | 7 | Address | Website |
@@ -54,14 +54,24 @@ Setup takes about 15 minutes. You only do it once.
 | 11 | Coupon | Website (if used) |
 | 12 | Booking code | Script, e.g. **EC-SUVIKY499** (a repeat gets -2) |
 | 13 | Amount paid | Script, once Paystack confirms |
-| 14 | Payment status | Script: Awaiting payment → Paid (or Failed). Boats: Quote requested |
+| 14 | Payment status | Script: Awaiting payment → Paid (or Failed) |
 | 15 | Fulfilment status | Team: Pending, Scheduled, In progress, Done, Cancelled |
 
 A few hidden helper columns sit to the right of column 15 (price, discount, Paystack reference and so on). The script needs them, so leave them alone.
 
+Setup also makes three more tabs:
+
+| Tab | What it holds | What the team does |
+|---|---|---|
+| **Quotes** | Boats, power, fleets, buses and trucks | Reply on WhatsApp, fill in **Quoted price** and move **Status** along: New, Quoted, Accepted, Paid, Done or Declined. **Flag** says what to check first, such as a power load that is too high. |
+| **Interest** | People who want to know when a service opens | Message them when it does |
+| **Blocked days** | Days you can't work | Type a date, and a reason if you like. The website refuses that day at once. |
+
+The script also refuses a time that overlaps a paid booking. An unpaid booking keeps its time for 30 minutes. Changing **Date & time** in the sheet (same format, e.g. `Thu 24 Dec 2026, 10:00 AM`) or setting **Fulfilment status** to Cancelled frees the old time.
+
 After you refresh the sheet, there's also an **Eco One** menu with **Set up the bookings sheet**. It does the same thing as running setup.
 
-**Prices, the launch discount and coupons** are at the top of the script, in `PRICES`, `LAUNCH_DISCOUNT` and `COUPONS`. After changing them, publish a new version (see "Changing the script" below).
+**Prices, the launch discount, coupons and times** are at the top of the script, in `PRICES`, `LAUNCH_DISCOUNT`, `COUPONS`, `MINUTES` and `WORKING_HOURS`. After changing them, publish a new version (see "Changing the script" below).
 
 ## 4. Publish it as a web app
 
@@ -71,7 +81,7 @@ After you refresh the sheet, there's also an **Eco One** menu with **Set up the 
    - Execute as: **Me**
    - Who has access: **Anyone**
 4. Click **Deploy** and copy the **Web app URL**. It ends in `/exec`.
-5. Paste it into `assets/js/config.js` as `BOOKINGS_URL: 'https://script.google.com/macros/s/…/exec'`. You can also send the URL to Claude to do it.
+5. Paste it into `assets/js/config.js` as `LIVE_URL`, or as `TEST_URL` if this is a separate sheet for testing. You can also send the URL to Claude to do it.
 
 ## 5. Tell Paystack where to send payment updates
 
@@ -93,6 +103,13 @@ This means a booking still turns **Paid** if the customer closes the page before
 ## Changing the script
 
 After you edit the code (or paste in a new version), click **Deploy → Manage deployments → edit (pencil) → Version: New version → Deploy**. The web app link stays the same. Don't create a brand-new deployment, because that gives you a new link.
+
+### Moving to the version with quotes and blocked days
+
+1. Keep a copy of the script that is there now.
+2. Paste in the new `Code.gs`, save, and run **setup** once. It adds the three new tabs and leaves your bookings as they are.
+3. Publish it as a new version of the same deployment, as above.
+4. Do this before the new website goes live. The old landing page keeps working with the new script.
 
 ## Going live
 
