@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=23">
+  <link rel="stylesheet" href="assets/css/styles.css?v=24">
 </head>
 <body>
 <a href="#main" class="skip btn btn-go">Skip to content</a>
@@ -86,7 +86,7 @@
     <div id="p-car" role="tabpanel" aria-labelledby="tab-car">
     <form class="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-3" data-car novalidate>
       <div class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]">
-        <div><label class="lab" for="f-vtype">Vehicle type</label><select id="f-vtype" name="vtype" class="inp"><option>Saloon, hatchback or coupe</option><option>SUV</option><option>Pickup or van</option><option>Bus</option><option>Commercial truck</option><option>Other</option></select></div>
+        <div><label class="lab" for="f-vtype">Vehicle type</label><select id="f-vtype" name="vtype" class="inp"><option value="Saloon, hatchback or coupe">Sedan, hatchback or coupe</option><option>SUV</option><option>Pickup or van</option><option>Bus</option><option>Commercial truck</option><option>Other</option></select></div>
         <div><span class="lab" id="f-count">How many?</span><div class="flex gap-1.5" role="group" aria-labelledby="f-count" data-counts data-seg="dseg"></div></div>
         <fieldset data-label="Package"><legend class="lab">Package</legend><div class="pick "><label class="dseg"><input type="radio" name="pkg" value="Basic" checked>Basic</label><label class="dseg"><input type="radio" name="pkg" value="Advanced">Advanced</label><label class="dseg"><input type="radio" name="pkg" value="Pro">Pro</label><label class="dseg"><input type="radio" name="pkg" value="Elite">Elite</label></div></fieldset>
         <p class="text-[13px] text-silver -mt-3"><a href="care.html" class="underline">See what each package includes</a></p>
@@ -113,7 +113,7 @@
 
             <div class="mt-auto pt-6" aria-live="polite"><div class="text-sm text-green-ink">You pay</div><div class="hd text-[clamp(48px,5.4vw,80px)] leading-none tracking-[-.05em] mt-1.5" data-out="total"></div></div>
           </div>
-          <p data-route="quote" hidden class="text-base leading-[1.6] text-green-ink mt-2.5 flex-1" data-out="why"></p>
+          <p data-route="quote" hidden class="text-[15px] leading-[1.6] text-green-ink mt-2.5 flex-1" data-out="why"></p>
           <button type="submit" class="btn btn-blk w-full !h-14 !text-base mt-3" data-pix="#ffffff" data-pix-ink="#000"><span data-out="pay"></span> <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
           <p class="text-[15px] text-green-ink text-center pay-note" data-pay-note role="status"></p>
           <p class="text-[13px] leading-[1.6] text-green-ink text-center"><span data-out="how">Payments are secured by Paystack.</span> We use your details only for this booking. See our <a href="privacy.html" class="underline">privacy notice</a> and <a href="cancellations.html" class="underline">cancellations</a>.</p>
@@ -157,9 +157,9 @@
         <p class="text-base" data-guide-what></p>
         <div aria-live="polite"><p class="hd text-[clamp(44px,4.6vw,68px)] leading-none tracking-[-.04em]" data-guide-price></p>
         <p class="text-[15px] text-green-ink mt-3" data-guide-full><s data-guide-was></s> before the 15% launch offer, until 31 January 2027</p></div>
-        <p class="text-base leading-[1.6] text-green-ink">We confirm the price after we inspect your boat. You pay only after you accept it.</p>
-        <p class="text-base leading-[1.6] text-green-ink" data-guide-haul hidden>Anti-fouling needs a boatyard and a haul-out. Haul-out, storage and relaunch are quoted separately.</p>
-        <p class="text-base leading-[1.6] text-green-ink">Heavy growth, diving, underwater work and haul-out can cost extra.</p>
+        <p class="text-[15px] leading-[1.6] text-green-ink">We confirm the price after we inspect your boat. You pay only after you accept it.</p>
+        <p class="text-[15px] leading-[1.6] text-green-ink" data-guide-haul hidden>Anti-fouling needs a boatyard and a haul-out. Haul-out, storage and relaunch are quoted separately.</p>
+        <p class="text-[15px] leading-[1.6] text-green-ink">Heavy growth, diving, underwater work and haul-out can cost extra.</p>
       </div>
     </div>
   </div>
@@ -172,7 +172,7 @@
   <div class="bg-green text-black rounded-[20px] p-6 md:p-10 grid lg:grid-cols-2 gap-10" data-pit-lid>
     <div class="flex flex-col justify-between gap-12 lg:gap-[60px]">
       <div class="flex flex-col gap-[22px] max-w-[420px]">
-        <p class="text-lg md:text-[22px] leading-[1.45]">Premium automobile and boat care for you in Ikoyi, Victoria Island and Lekki.</p>
+        <p class="text-base md:text-xl leading-[1.45]">Premium automobile and boat care for you in Ikoyi, Victoria Island and Lekki.</p>
         <a class="btn btn-blk self-start" data-pix="#ffffff" data-pix-ink="#000" href="book.html">Book a service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <div class="text-[15px] leading-[1.9] mt-2.5">
           <a href="#" data-wa class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 24 24" aria-label="WhatsApp" role="img"><use href="#i-wa"/></svg><span data-wa-label>+234 816 530 9432</span></a>
@@ -215,7 +215,7 @@
   <div class="bg-green text-black rounded-[20px] p-7 md:p-8 flex flex-col gap-[18px]">
     <div class="lbl">Fleet booking</div>
     <h3 id="fleet-h" class="hd text-[32px] md:text-[38px] leading-[1.05]">Five or more vehicles get one quote.</h3>
-    <p class="text-base leading-[1.6] text-green-ink">Tell us what you have and where it is parked. We reply on WhatsApp with one price for the visit.</p>
+    <p class="text-[15px] leading-[1.6] text-green-ink">Tell us what you have and where it is parked. We reply on WhatsApp with one price for the visit.</p>
     <a class="btn btn-blk !justify-between" href="business.html#quote">Request a fleet quote <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
     <button type="button" class="btn btn-soft" data-fleet-close>Go back</button>
   </div>
@@ -250,11 +250,11 @@
   <symbol id="i-link" viewBox="0 0 20 20"><circle cx="2" cy="6" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="18" cy="14" r="1.3"/></symbol>
 </svg>
 
-<script src="assets/js/config.js?v=23" defer></script>
-<script src="assets/js/main.js?v=23" defer></script>
-<script src="assets/js/forms.js?v=23" defer></script>
-<script src="assets/js/booking.js?v=23" defer></script>
-<script src="assets/js/bubbles.js?v=23" defer></script>
-<script src="assets/js/pixels.js?v=23" defer></script>
+<script src="assets/js/config.js?v=24" defer></script>
+<script src="assets/js/main.js?v=24" defer></script>
+<script src="assets/js/forms.js?v=24" defer></script>
+<script src="assets/js/booking.js?v=24" defer></script>
+<script src="assets/js/bubbles.js?v=24" defer></script>
+<script src="assets/js/pixels.js?v=24" defer></script>
 </body>
 </html>

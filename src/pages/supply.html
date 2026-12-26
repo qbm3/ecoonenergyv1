@@ -1,36 +1,36 @@
 <!--
 title: Eco Supply | Parts, products and vehicles, found for you | ECO ONE
-description: Coming soon: ask for any car or boat part, product or accessory and we find it. Register your interest.
+description: Coming soon: ask for any car or boat part, product or accessory and we find it. Join the waitlist.
 scripts: forms
-photo: car-interior
-alt: Gloved hand brushing a car dashboard
+photo: car-wheel
+alt: Close view of an alloy wheel
 label: {{soon:text-silver}}
-heading: Whatever your asset needs, we source it.
+heading: Whatever assets you need, sourced for you.
 lead: Tell us the part, product or accessory. We find it, check that it fits, and deliver it.
-actions: <a class="btn btn-go" href="#register">Register interest</a>
+actions: <a class="btn btn-go" href="#register">Join waitlist {{icon:arrow}}</a>
 -->
 {{> hero}}
 
 <section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
-    <h2 class="hd h2">How it will work</h2>
-    <ol class="facts text-[17px] leading-[1.6] text-[#3A3A3A]">
-      <li><span class="hd !font-normal block text-2xl text-black mb-1">Tell us what you need</span>A part number, a photo or a description.</li>
-      <li><span class="hd !font-normal block text-2xl text-black mb-1">We check that it fits</span>Against your car or boat.</li>
-      <li><span class="hd !font-normal block text-2xl text-black mb-1">We compare suppliers</span>You approve the price and the delivery time.</li>
-      <li><span class="hd !font-normal block text-2xl text-black mb-1">We deliver it</span>If it needs fitting, Connect can arrange that.</li>
+    <h2 class="hd h2">How Eco Supply works</h2>
+    <ol class="panel facts text-[15px] leading-[1.6] text-[#3A3A3A]">
+      {{> how n="1" title="Tell us what you need" text="A part number, a photo or a description."}}
+      {{> how n="2" title="We check that it fits" text="Against your car or boat."}}
+      {{> how n="3" title="We compare suppliers" text="You approve the price and the delivery time."}}
+      {{> how n="4" title="We deliver it" text="If it needs fitting, Connect can arrange that."}}
     </ol>
   </div>
 </section>
 
 <section class="bg-black py-24 md:py-32 lg:py-[140px]">
-  <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
-    <h2 class="hd h2">What we will look for</h2>
-    <div class="facts">
-      <div><h3 class="hd !font-normal text-2xl">Cars</h3><p class="text-[17px] leading-[1.6] text-silver mt-2 max-w-[520px]">Vehicles, trade-ins, replacement parts, tyres, batteries and filters.</p></div>
-      <div><h3 class="hd !font-normal text-2xl">Boats</h3><p class="text-[17px] leading-[1.6] text-silver mt-2 max-w-[520px]">Vessels, parts, fluids, life jackets and other essentials.</p></div>
-      <div><h3 class="hd !font-normal text-2xl">Accessories</h3><p class="text-[17px] leading-[1.6] text-silver mt-2 max-w-[520px]">Air fresheners, oils, cleaning products, and interior and exterior accessories.</p></div>
+  <div class="wrap flex flex-col gap-10 lg:gap-14">
+    <h2 class="hd h2">What we source for you</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3" data-reveal>
+      {{> list icon="car" title="Cars" items="Vehicles and trade-ins;Replacement parts;Tyres;Batteries;Filters"}}
+      {{> list icon="boat" title="Boats" items="Vessels;Parts;Fluids;Life jackets;Other essentials"}}
+      {{> list icon="grid" title="Accessories" items="Air fresheners;Oils;Cleaning products;Interior accessories;Exterior accessories"}}
     </div>
   </div>
 </section>
-{{> interest slug="supply" service="Supply" heading="Tell us what you’d ask for" lead="It is not an order yet. It shows us what to source first." button="Register interest"}}
+{{> interest slug="supply" service="Supply" heading="Get notified when Supply is here" lead="Join the waitlist and get more information on what to source first."}}

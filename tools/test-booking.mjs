@@ -103,13 +103,13 @@ const refused = (name, d, words) => ok(name, d.ok === false && d.error.includes(
   const book = read('book.html'), care = read('care.html');
   let day = 3;
   for (const [vtype, row] of Object.entries(CONFIG.PRICES)) {
-    ok(`${vtype} can be picked on the booking page`, book.includes(`<option>${vtype}</option>`));
+    ok(`${vtype} can be picked on the booking page`, [`<option>${vtype}</option>`, `<option value="${vtype}">`].some(o => book.includes(o)));
     if (!row) { refused(`${vtype} is quote only`, w.book({ vtype, datetime: at(day += 1) }), 'quote'); continue; }
     for (const [pkg, price] of Object.entries(row)) {
       const d = w.book({ vtype, pkg, datetime: at(day += 1) });
       ok(`${vtype}, ${pkg}: full price is the page price`, d.ok && d.price === CONFIG.full(price) && d.discount / d.price >= 0.15, d);
       ok(`${vtype}, ${pkg}: the customer pays exactly the launch price`, d.amount === price && w.paystack.charges[`${d.ref}-${d.key}`] === price * 100, d);
-      ok(`${vtype}, ${pkg}: both prices are on the Care page`, [price, CONFIG.full(price)].every(n => care.includes('₦' + n.toLocaleString('en-NG'))));
+      ok(`${vtype}, ${pkg}: the launch price is on the Care page`, [price].every(n => care.includes('₦' + n.toLocaleString('en-NG'))));
     }
   }
   ok('website reads the same price table', JSON.stringify(w.get({ action: 'prices' }).priceTable) === JSON.stringify(Object.fromEntries(Object.entries(CONFIG.PRICES).filter(p => p[1]))));
@@ -150,7 +150,7 @@ const refused = (name, d, words) => ok(name, d.ok === false && d.error.includes(
     for (const [length, n] of Object.entries(row)) {
       w.quote({ details: [['Length', length], ['What does the boat need?', service]] });
       ok(`${service}, ${length}: guide price is saved and on the page`, w.tab('Quotes').rows.at(-1).some(c => String(c).includes('Guide price shown: ₦' + n.toLocaleString('en-US')))
-        && care.includes('₦' + n.toLocaleString('en-US')) && care.includes('₦' + CONFIG.full(n).toLocaleString('en-US')));
+        && care.includes('₦' + n.toLocaleString('en-US')));
     }
   }
   w.quote({ details: [['Length', 'Over 40 ft'], ['What does the boat need?', 'Deep clean']] });

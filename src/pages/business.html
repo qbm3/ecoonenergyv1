@@ -2,8 +2,8 @@
 title: For businesses | Fleet and estate care | ECO ONE
 description: On-site cleaning for company fleets, estates, dealerships, rental firms, hotels and marinas in Ikoyi, Victoria Island and Lekki.
 scripts: forms
-photo: approach-crew
-alt: Detailer working on the front of a car
+photo: car-row
+alt: Cars parked side by side in a garage
 label: 
 heading: Keep your entire fleet looking its best.
 lead: No need for separate appointments. Book a one-off visit or set up regular care, all under one quote.
@@ -14,7 +14,7 @@ actions: <a class="btn btn-go" href="#quote">Request a quote</a><a class="btn bt
 <section class="bg-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10">
     <h2 class="hd h2">Serving businesses and corporations at a go</h2>
-    <ul class="facts text-[17px] leading-[1.6] text-silver">
+    <ul class="panel facts text-[15px] leading-[1.6] text-silver">
       <li><span class="hd !font-normal block text-2xl text-white mb-1">Estates and company fleets</span>Convenient detailing for residents’ or staff cars, shared vehicles and company fleets.</li>
       <li><span class="hd !font-normal block text-2xl text-white mb-1">Dealerships and rental firms</span>We help keep your vehicles looking ready for the showroom, sale or next booking.</li>
       <li><span class="hd !font-normal block text-2xl text-white mb-1">Hotels and clubs</span>A convenient way to keep guest vehicles, club cars and boats clean and presentable.</li>
@@ -27,14 +27,14 @@ actions: <a class="btn btn-go" href="#quote">Request a quote</a><a class="btn bt
 <section id="rates" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-24 md:gap-32 lg:gap-[140px]">
     <div class="flex flex-col gap-10 lg:gap-14">
-      <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
+      <div class="grid lg:grid-cols-2 gap-6 lg:gap-10">
         <h2 class="hd h2">Better rates when you detail more cars</h2>
         <p class="lead text-[#3A3A3A] max-w-[560px]">Our fleet discounts apply when we detail at least 10 cars in one location on the same day. Have 5–9 cars? We’ll be happy to work out a quote for you.</p>
       </div>
       {{fleetcards}}
     </div>
     <div class="flex flex-col gap-10 lg:gap-14">
-      <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
+      <div class="grid lg:grid-cols-2 gap-6 lg:gap-10">
         <h2 class="hd h2">Repeat care for cars</h2>
         <p class="lead text-[#3A3A3A] max-w-[560px]">Choose regular visits for one car or many and save on every visit. The longer you commit, the more you save.</p>
       </div>
@@ -50,7 +50,7 @@ actions: <a class="btn btn-go" href="#quote">Request a quote</a><a class="btn bt
       {{choose:kind|Who is it for?|Company;Estate;Club;Hotel;Marina;Car dealer;Rental;Family|pick-line}}
       {{input:company|Business or family name|text||Please add a name.}}
       <fieldset><legend class="lab">How many of each?</legend><div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        {{input:n_sedan|Saloons|number|0|}}{{input:n_suv|SUVs|number|0|}}{{input:n_van|Pickups and vans|number|0|}}{{input:n_bus|Buses|number|0|}}{{input:n_truck|Trucks|number|0|}}{{input:n_boat|Boats|number|0|}}
+        {{input:n_sedan|Sedans|number|0|}}{{input:n_suv|SUVs|number|0|}}{{input:n_van|Pickups and vans|number|0|}}{{input:n_bus|Buses|number|0|}}{{input:n_truck|Trucks|number|0|}}{{input:n_boat|Boats|number|0|}}
       </div></fieldset>
       {{choose:often|How often?|Once;Weekly;Every 2 weeks;Monthly|pick-line}}
       {{select:commit|Repeat care|Not now;Monthly;3 months;6 months;12 months}}

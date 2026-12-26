@@ -18,7 +18,7 @@ extra: {{> fleet}}
     <div id="p-car" role="tabpanel" aria-labelledby="tab-car">
     <form class="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-3" data-car novalidate>
       <div class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]">
-        {{select:vtype|Vehicle type|Saloon, hatchback or coupe;SUV;Pickup or van;Bus;Commercial truck;Other}}
+        {{select:vtype|Vehicle type|Saloon, hatchback or coupe=Sedan, hatchback or coupe;SUV;Pickup or van;Bus;Commercial truck;Other}}
         <div><span class="lab" id="f-count">How many?</span><div class="flex gap-1.5" role="group" aria-labelledby="f-count" data-counts data-seg="dseg"></div></div>
         {{choose:pkg|Package|Basic;Advanced;Pro;Elite}}
         <p class="text-[13px] text-silver -mt-3"><a href="care.html" class="underline">See what each package includes</a></p>
@@ -41,7 +41,7 @@ extra: {{> fleet}}
 
             <div class="mt-auto pt-6" aria-live="polite"><div class="text-sm text-green-ink">You pay</div><div class="hd text-[clamp(48px,5.4vw,80px)] leading-none tracking-[-.05em] mt-1.5" data-out="total"></div></div>
           </div>
-          <p data-route="quote" hidden class="text-base leading-[1.6] text-green-ink mt-2.5 flex-1" data-out="why"></p>
+          <p data-route="quote" hidden class="text-[15px] leading-[1.6] text-green-ink mt-2.5 flex-1" data-out="why"></p>
           <button type="submit" class="btn btn-blk w-full !h-14 !text-base mt-3" data-pix="#ffffff" data-pix-ink="#000"><span data-out="pay"></span> {{go}}</button>
           <p class="text-[15px] text-green-ink text-center pay-note" data-pay-note role="status"></p>
           <p class="text-[13px] leading-[1.6] text-green-ink text-center"><span data-out="how">Payments are secured by Paystack.</span> We use your details only for this booking. See our <a href="privacy.html" class="underline">privacy notice</a> and <a href="cancellations.html" class="underline">cancellations</a>.</p>
@@ -77,9 +77,9 @@ extra: {{> fleet}}
         <p class="text-base" data-guide-what></p>
         <div aria-live="polite"><p class="hd text-[clamp(44px,4.6vw,68px)] leading-none tracking-[-.04em]" data-guide-price></p>
         <p class="text-[15px] text-green-ink mt-3" data-guide-full><s data-guide-was></s> before the 15% launch offer, until 31 January 2027</p></div>
-        <p class="text-base leading-[1.6] text-green-ink">We confirm the price after we inspect your boat. You pay only after you accept it.</p>
-        <p class="text-base leading-[1.6] text-green-ink" data-guide-haul hidden>Anti-fouling needs a boatyard and a haul-out. Haul-out, storage and relaunch are quoted separately.</p>
-        <p class="text-base leading-[1.6] text-green-ink">Heavy growth, diving, underwater work and haul-out can cost extra.</p>
+        <p class="text-[15px] leading-[1.6] text-green-ink">We confirm the price after we inspect your boat. You pay only after you accept it.</p>
+        <p class="text-[15px] leading-[1.6] text-green-ink" data-guide-haul hidden>Anti-fouling needs a boatyard and a haul-out. Haul-out, storage and relaunch are quoted separately.</p>
+        <p class="text-[15px] leading-[1.6] text-green-ink">Heavy growth, diving, underwater work and haul-out can cost extra.</p>
       </div>
     </div>
   </div>

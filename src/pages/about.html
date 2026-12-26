@@ -13,7 +13,7 @@ actions: <a class="btn btn-go" href="book.html">Book a service</a><a class="btn 
 <section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
     <h2 class="hd h2">Why we started</h2>
-    <div class="flex flex-col gap-6 text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[560px]">
+    <div class="flex flex-col gap-6 text-[15px] leading-[1.6] text-[#3A3A3A] max-w-[560px]">
       <p class="lead">Owning a car or a boat in Lagos means traffic, unreliable power, uneven workmanship and people to supervise. We built Eco One so that one message is enough.</p>
       <p>We open in stages. Care and Power are open now. Care cleans and details cars and boats. Power brings battery electricity to events, homes and shops.</p>
       <p>Sense, Assist, Supply, Connect and Membership come next, each when we can deliver it well.</p>
@@ -25,7 +25,7 @@ actions: <a class="btn btn-go" href="book.html">Book a service</a><a class="btn 
   <div class="wrap flex flex-col gap-10 lg:gap-14">
     <h2 class="hd h2">How a visit goes</h2>
     <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12" data-reveal>
-      {{> step n="1" title="You choose" text="Pick a service, a time and a place. Saloons and SUVs have a listed price. Everything else starts with a quote."}}
+      {{> step n="1" title="You choose" text="Pick a service, a time and a place. Sedans and SUVs have a listed price. Everything else starts with a quote."}}
       {{> step n="2" title="We confirm" text="You get your booking code, and we message you on WhatsApp."}}
       {{> step n="3" title="We arrive ready" text="{{> van}}"}}
       {{> step n="4" title="You check it" text="You go over the finished work with us before we leave."}}
@@ -36,6 +36,6 @@ actions: <a class="btn btn-go" href="book.html">Book a service</a><a class="btn 
 <section class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
     <h2 class="hd h2">Where we work</h2>
-    <ul class="facts hd text-[26px] md:text-[32px] leading-[1.1] tracking-[-.02em]"><li>Ikoyi</li><li>Victoria Island</li><li>Lekki Phase 1</li><li>Lekki Phase 2</li></ul>
+    <div class="panel"><ul class="list list-lg">{{items:Ikoyi;Victoria Island;Lekki Phase 1;Lekki Phase 2}}</ul></div>
   </div>
 </section>

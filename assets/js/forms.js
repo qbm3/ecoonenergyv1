@@ -116,7 +116,7 @@ $$('[data-form]').forEach(form => {
 
     if (CONFIG.BY_WHATSAPP) {
       const items = equipment.map(q => `${q.qty} \u00D7 ${q.item}${q.watts ? ` (${q.watts} W)` : ''}`).join(', ');
-      const intro = interest ? `Hi Eco One, please tell me when ${service} opens.` : `Hi Eco One, I'd like a quote: ${service}.`;
+      const intro = interest ? `Hi Eco One, please add me to the waitlist for Eco ${service}.` : `Hi Eco One, I'd like a quote: ${service}.`;
       sendByWhatsApp(form, intro, [...request.details, ['To power', items]], request);
       return;
     }
@@ -129,9 +129,9 @@ $$('[data-form]').forEach(form => {
       const d = await bookingsApi(null, { action: form.dataset.form, request });
       if (interest) {
         showDone(form, {
-          title: service === 'Membership' ? 'You\u2019re on the waitlist.' : 'We\u2019ve noted your interest.',
-          text: `We\u2019ll message you on WhatsApp when ${service} opens. There is nothing to pay.`,
-          waText: `Hi Eco One, I registered interest in ${service}.`, waLabel: 'Ask us something',
+          title: 'You\u2019re on the waitlist.',
+          text: `We\u2019ll message you on WhatsApp when ${service} opens.`,
+          waText: `Hi Eco One, I joined the waitlist for Eco ${service}.`, waLabel: 'Ask us something',
         });
       } else {
         showDone(form, {

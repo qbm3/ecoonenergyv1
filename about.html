@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=23">
+  <link rel="stylesheet" href="assets/css/styles.css?v=24">
 </head>
 <body>
 <a href="#main" class="skip btn btn-go">Skip to content</a>
@@ -75,16 +75,19 @@
 <section class="relative overflow-hidden min-h-[560px] lg:min-h-[640px] flex flex-col bg-black">
   <img class="absolute inset-0 size-full object-cover" src="assets/img/power-side-960.webp" srcset="assets/img/power-side-640.webp 640w, assets/img/power-side-960.webp 960w, assets/img/power-side-1400.webp 1400w, assets/img/power-side-1600.webp 1600w" sizes="100vw" decoding="async" alt="The Eco One van, side view" fetchpriority="high">
   <div class="absolute inset-0 bg-black/60"></div>
-  <div class="wrap relative flex-1 grid lg:grid-cols-2 gap-6 lg:gap-10 content-end lg:items-end pt-36 pb-10 md:pb-14">
-    <div class="flex flex-col gap-[22px]"><h1 class="hd text-[clamp(44px,5vw,72px)] leading-none">One business, seven connected services</h1></div>
-    <div class="flex flex-col gap-7"><p class="lead text-[#E2E2E2] max-w-[560px]">We look after cars and boats, and supply battery power, at your home, your office or the marina.</p><div class="flex flex-wrap gap-2"><a class="btn btn-go" href="book.html">Book a service</a><a class="btn btn-gry" href="index.html#offer">See all services</a></div></div>
+  <div class="wrap relative flex-1 flex flex-col justify-end gap-[22px] pt-36 pb-10 md:pb-14">
+    
+    <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
+    <h1 class="hd text-[clamp(44px,5vw,72px)] leading-none">One business, seven connected services</h1>
+    <div class="flex flex-col gap-9 lg:gap-11"><p class="lead text-[#E2E2E2] max-w-[560px]">We look after cars and boats, and supply battery power, at your home, your office or the marina.</p><div class="flex flex-wrap gap-2"><a class="btn btn-go" href="book.html">Book a service</a><a class="btn btn-gry" href="index.html#offer">See all services</a></div></div>
+    </div>
   </div>
 </section>
 
 <section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
     <h2 class="hd h2">Why we started</h2>
-    <div class="flex flex-col gap-6 text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[560px]">
+    <div class="flex flex-col gap-6 text-[15px] leading-[1.6] text-[#3A3A3A] max-w-[560px]">
       <p class="lead">Owning a car or a boat in Lagos means traffic, unreliable power, uneven workmanship and people to supervise. We built Eco One so that one message is enough.</p>
       <p>We open in stages. Care and Power are open now. Care cleans and details cars and boats. Power brings battery electricity to events, homes and shops.</p>
       <p>Sense, Assist, Supply, Connect and Membership come next, each when we can deliver it well.</p>
@@ -96,7 +99,7 @@
   <div class="wrap flex flex-col gap-10 lg:gap-14">
     <h2 class="hd h2">How a visit goes</h2>
     <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12" data-reveal>
-      <li class="flex flex-col gap-2.5"><span class="hd text-[40px] leading-none text-green">1</span><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">You choose</h3><p class="text-[15px] leading-[1.6] text-silver">Pick a service, a time and a place. Saloons and SUVs have a listed price. Everything else starts with a quote.</p></li>
+      <li class="flex flex-col gap-2.5"><span class="hd text-[40px] leading-none text-green">1</span><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">You choose</h3><p class="text-[15px] leading-[1.6] text-silver">Pick a service, a time and a place. Sedans and SUVs have a listed price. Everything else starts with a quote.</p></li>
       <li class="flex flex-col gap-2.5"><span class="hd text-[40px] leading-none text-green">2</span><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">We confirm</h3><p class="text-[15px] leading-[1.6] text-silver">You get your booking code, and we message you on WhatsApp.</p></li>
       <li class="flex flex-col gap-2.5"><span class="hd text-[40px] leading-none text-green">3</span><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">We arrive ready</h3><p class="text-[15px] leading-[1.6] text-silver">Our van carries its own water and battery power.</p></li>
       <li class="flex flex-col gap-2.5"><span class="hd text-[40px] leading-none text-green">4</span><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">You check it</h3><p class="text-[15px] leading-[1.6] text-silver">You go over the finished work with us before we leave.</p></li>
@@ -107,7 +110,7 @@
 <section class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
     <h2 class="hd h2">Where we work</h2>
-    <ul class="facts hd text-[26px] md:text-[32px] leading-[1.1] tracking-[-.02em]"><li>Ikoyi</li><li>Victoria Island</li><li>Lekki Phase 1</li><li>Lekki Phase 2</li></ul>
+    <div class="panel"><ul class="list list-lg"><li>Ikoyi</li><li>Victoria Island</li><li>Lekki Phase 1</li><li>Lekki Phase 2</li></ul></div>
   </div>
 </section>
 
@@ -118,7 +121,7 @@
   <div class="bg-green text-black rounded-[20px] p-6 md:p-10 grid lg:grid-cols-2 gap-10" data-pit-lid>
     <div class="flex flex-col justify-between gap-12 lg:gap-[60px]">
       <div class="flex flex-col gap-[22px] max-w-[420px]">
-        <p class="text-lg md:text-[22px] leading-[1.45]">Premium automobile and boat care for you in Ikoyi, Victoria Island and Lekki.</p>
+        <p class="text-base md:text-xl leading-[1.45]">Premium automobile and boat care for you in Ikoyi, Victoria Island and Lekki.</p>
         <a class="btn btn-blk self-start" data-pix="#ffffff" data-pix-ink="#000" href="book.html">Book a service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <div class="text-[15px] leading-[1.9] mt-2.5">
           <a href="#" data-wa class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 24 24" aria-label="WhatsApp" role="img"><use href="#i-wa"/></svg><span data-wa-label>+234 816 530 9432</span></a>
@@ -187,10 +190,10 @@
   <symbol id="i-link" viewBox="0 0 20 20"><circle cx="2" cy="6" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="18" cy="14" r="1.3"/></symbol>
 </svg>
 
-<script src="assets/js/config.js?v=23" defer></script>
-<script src="assets/js/main.js?v=23" defer></script>
+<script src="assets/js/config.js?v=24" defer></script>
+<script src="assets/js/main.js?v=24" defer></script>
 
-<script src="assets/js/bubbles.js?v=23" defer></script>
-<script src="assets/js/pixels.js?v=23" defer></script>
+<script src="assets/js/bubbles.js?v=24" defer></script>
+<script src="assets/js/pixels.js?v=24" defer></script>
 </body>
 </html>

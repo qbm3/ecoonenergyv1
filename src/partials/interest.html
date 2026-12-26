@@ -1,11 +1,14 @@
 <section id="register" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10">
     <div class="flex flex-col gap-[22px]"><h2 class="hd h2">{{heading}}</h2><p class="lead text-silver max-w-[520px]">{{lead}}</p></div>
-    <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="interest" data-service="{{service}}" novalidate>
+    <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="interest" data-service="{{service}}" data-keep-label novalidate>
           {{> contact}}
           {{select:area|Area|Ikoyi;Victoria Island;Lekki Phase 1;Lekki Phase 2;Somewhere else in Lagos}}
           {{> ask-{{slug}}}}
-          {{> submit button="{{button}}" small="Nothing to pay. We message you when it opens."}}
+          <div class="flex flex-col gap-3">
+            <button type="submit" class="btn btn-go w-full !h-14 !text-base"><span data-submit-label>Join waitlist</span> {{icon:arrow}}</button>
+            <p class="text-[15px] pay-note text-[#FF8A7D]" data-form-note role="status"></p>
+          </div>
     </form>
   </div>
 </section>

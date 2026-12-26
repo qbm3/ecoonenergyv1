@@ -70,8 +70,10 @@ Forms on `staging` finish in WhatsApp: they send nothing to the bookings sheet o
 | Part | Where | Use |
 |---|---|---|
 | Subpage hero | `{{> hero}}` | Photo, heading, one line and one or two buttons, set at the top of the page file |
-| Fact list | `.facts` | Lines with a rule between them |
-| Price tables | `{{carprices}}`, `{{boatprices}}`, `{{repeatrates}}` | Launch prices from `config.js`, with the full price crossed out until the offer ends |
+| Panel | `.panel` | The card a list sits in: white on light sections, dark on dark ones |
+| List | `{{> list icon title items}}`, `.list`, `.list-lg` | A titled list with green dots. Rules go only between items |
+| Fact list | `.facts` | A title and a line of text for each item. Rules go only between items |
+| Price cards | `{{carprices}}`, `{{boatprices}}` | Prices from `config.js`, one white card for each package or service |
 | Choices | `{{choose:…}}`, `{{tick:…}}` | One answer, or several. End with `|pick-line` to keep every choice on one line |
 | Equipment list | `{{equipment:…}}` | Rows that open to ask how many and watts |
 | Coming-soon label | `{{soon}}` | Any service that is not open |

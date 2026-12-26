@@ -70,13 +70,13 @@ if (car) {
     const price = row ? CONFIG.full(row[pkg]) * count : 0;
     const total = row ? CONFIG.price(row[pkg]) * count : 0;
     // Buses, trucks and other vehicles are priced by the team first.
-    return { vtype, pkg, price, total, quote: !row };
+    return { vtype, shown: vtype.replace('Saloon', 'Sedan'), pkg, price, total, quote: !row };
   };
 
   function draw() {
     const b = read();
     press($$('[data-count]', car), x => x.dataset.count === String(count));
-    out('unit').textContent = `${b.pkg} \u00B7 ${b.vtype} \u00D7 ${count}`;
+    out('unit').textContent = `${b.pkg} \u00B7 ${b.shown} \u00D7 ${count}`;
     $('[data-route="pay"]', car).hidden = b.quote;
     $('[data-route="quote"]', car).hidden = !b.quote;
     out('why').textContent = 'We price this vehicle by size and condition. We reply on WhatsApp, and you pay only after you accept.';
@@ -130,7 +130,7 @@ if (car) {
 
     if (CONFIG.BY_WHATSAPP) {
       sendByWhatsApp(car, b.quote ? "Hi Eco One, I'd like a quote for car care." : "Hi Eco One, I'd like to book car care.", [
-        ['Vehicle', `${b.vtype} \u00D7 ${count}`], ['Package', b.pkg],
+        ['Vehicle', `${b.shown} \u00D7 ${count}`], ['Package', b.pkg],
         ['Price shown', b.quote ? '' : naira(b.total)], ['Coupon', f('coupon')],
       ], who);
       return;

@@ -1,37 +1,24 @@
 <!--
-title: Eco Assist | Roadside help in Ikoyi, Victoria Island and Lekki | ECO ONE
-description: Coming soon: roadside help in Ikoyi, Victoria Island and Lekki Phase 1 and 2. This service is not running yet. Register your interest.
+title: Eco Assist | Rapid response in Ikoyi, Victoria Island and Lekki | ECO ONE
+description: Coming soon: rapid response for flat tyres, dead batteries and breakdowns in Ikoyi, Victoria Island and Lekki. Join the waitlist.
 scripts: forms
-photo: before-after-wheel
-alt: A car wheel in the dark
+photo: car-taillight
+alt: Car tail light in the rain
 label: {{soon:text-silver}}
-heading: Roadside help is coming.
-lead: Assist is not running yet. If you are stuck today, please call another service.
-actions: <a class="btn btn-go" href="#register">Register interest</a>
+heading: Rapid response service is coming.
+lead: Get Eco Assist to help you when your battery dies, a tyre goes flat or your car won’t move.
+actions: <a class="btn btn-go" href="#register">Join waitlist {{icon:arrow}}</a>
 -->
 {{> hero}}
 
 <section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-14">
     <div class="flex flex-col gap-6">
-      <h2 class="hd h2">What we plan to cover</h2>
+      <h2 class="hd h2">What we cover for you</h2>
       <p class="lead text-[#3A3A3A] max-w-[520px]">In Ikoyi, Victoria Island, and Lekki Phase 1 and 2.</p>
     </div>
-    <ul class="facts hd text-[26px] md:text-[32px] leading-[1.1] tracking-[-.02em]">
-      <li>Spare wheel fitted</li><li>Jump-start</li><li>Tyre inflation</li><li>Overheating</li><li>Electric car charge</li><li>Recovery</li>
-    </ul>
+    <div class="panel"><ul class="list list-lg">{{items:Spare wheel fitted;Jump-start;Tyre inflation;Overheating;Electric car charge;Recovery}}</ul></div>
   </div>
 </section>
 
-<section class="bg-black py-24 md:py-32 lg:py-[140px]">
-  <div class="wrap flex flex-col gap-10 lg:gap-14">
-    <h2 class="hd h2">How it will work</h2>
-    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12" data-reveal>
-      {{> step n="1" title="Say what’s wrong" text="Pick the problem and share where you are."}}
-      {{> step n="2" title="We check the area" text="We tell you if we can reach you."}}
-      {{> step n="3" title="We send help" text="You see who is coming before they arrive."}}
-      {{> step n="4" title="You get moving" text="If the car can’t be driven, we arrange recovery with a partner."}}
-    </ol>
-  </div>
-</section>
-{{> interest slug="assist" service="Assist" heading="Be told when Assist opens" lead="Your answers help us decide which problems to cover first." button="Register interest"}}
+{{> interest slug="assist" service="Assist" heading="Get Eco Assist immediately it’s launched" lead="Join the waitlist, and we’ll send you more information on WhatsApp."}}

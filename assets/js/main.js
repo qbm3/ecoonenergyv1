@@ -70,8 +70,6 @@ function showPrices() {
     if (CONFIG.SOON.includes(item)) { el.textContent = 'Coming soon'; return; }
     const n = priceRow(kind, item)[size];
     $('[data-now]', el).textContent = naira(CONFIG.price(n));
-    $('[data-was]', el).textContent = naira(CONFIG.full(n));
-    $('s', el).hidden = !offer;
   });
   $$('[data-from]').forEach(el => {
     const [kind, item] = el.dataset.from.split('|');
@@ -131,9 +129,8 @@ function openRow(group, index) {
     bar.classList.remove('run');
     if (open) { void bar.offsetWidth; bar.classList.add('run'); }
   });
-  // Each service has a photo and a green price tag in the media box.
+  // Each service has a photo in the media box.
   $$('.media img', group).forEach((el, i) => el.classList.toggle('on', i === index));
-  $$('.media .tag', group).forEach((el, i) => el.classList.toggle('on', i === index));
   group.dataset.open = index;
 }
 const activeGroup = () => groups.find(g => !g.hidden);
