@@ -5,7 +5,7 @@ photo: approach-wash
 alt: Detailer washing a black car outdoors
 label: 
 heading: Professional care, wherever your car or boat is.
-lead: We come to your home, office or berth in Ikoyi, Victoria Island and Lekki, with our own water and power.
+lead: At your home, office or berth in Ikoyi, Victoria Island and Lekki. Our van carries its own water and power.
 actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-gry" href="book.html?for=boat">Get a boat quote</a>
 -->
 {{> hero}}
@@ -14,7 +14,7 @@ actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-
 <section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-12 lg:gap-16">
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-8 lg:gap-10">
-      <h2 class="hd h2">Choose a package</h2>
+      <h2 class="hd h2">Choose your care</h2>
       <div role="tablist" aria-label="Car or boat" class="ptabs">
         <button type="button" role="tab" id="tab-car" class="ptab" aria-selected="true" aria-controls="svc-car" data-tab="car">Cars</button>
         <button type="button" role="tab" id="tab-boat" class="ptab" aria-selected="false" aria-controls="svc-boat" data-tab="boat" tabindex="-1">Boats</button>
@@ -30,7 +30,7 @@ actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-
       <div class="lg:order-1">
         {{> row id="car-1" item="Basic" title="Basic" side="{{from:car|Basic}}" text="Exterior wash, interior vacuum and wipe-down, with the glass and dashboard cleaned." href="book.html?package=Basic" button="Book Basic"}}
         {{> row id="car-2" item="Advanced" title="Advanced" side="{{from:car|Advanced}}" text="Basic, plus a deep clean inside: seats, mats, trim and the crevices between them." href="book.html?package=Advanced" button="Book Advanced"}}
-        {{> row id="car-3" item="Pro" title="Pro" side="{{from:car|Pro}}" text="Advanced, plus restored wheels and tyres, paint decontamination, and machine polishing of defects that can be polished out." href="book.html?package=Pro" button="Book Pro"}}
+        {{> row id="car-3" item="Pro" title="Pro" side="{{from:car|Pro}}" text="Advanced, plus wheel and tyre restoration, paint decontamination, and machine polishing for the defects that polishing can remove." href="book.html?package=Pro" button="Book Pro"}}
         {{> row id="car-4" item="Elite" title="Elite" side="{{from:car|Elite}}" text="Pro, plus a ceramic coating on the paint in place of standard wax or sealant." href="book.html?package=Elite" button="Book Elite"}}
         <div class="row"></div>
       </div>
@@ -66,7 +66,7 @@ actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-
     <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 lg:gap-14">
       <div class="flex flex-col gap-4">
         <h2 class="hd text-[30px] md:text-[40px] leading-[1.1]">Car prices</h2>
-        <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">Per vehicle. Book one to four at these prices.</p>
+        <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">Per vehicle, for one to four saloons or SUVs.</p>
         <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">Pickups, vans, buses and trucks are <a href="book.html" class="underline">priced by quote</a>. So are <a href="business.html" class="underline">five vehicles or more</a>.</p>
       </div>
       {{carprices}}
@@ -75,7 +75,7 @@ actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-
       <div class="flex flex-col gap-4">
         <h2 class="hd text-[30px] md:text-[40px] leading-[1.1]">Boat guide prices</h2>
         <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">By boat length. We confirm the price after we inspect your boat.</p>
-        <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">You can ask for any one of these on its own. Over 40 ft, a mix of services, or barnacle removal alone is priced after we assess it.</p>
+        <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">You can request any of these on its own. For boats over 40 ft, a mix of services, or barnacle removal alone, we price the work after an inspection.</p>
         <a class="btn btn-blk self-start" href="book.html?for=boat">Request a quote {{go}}</a>
       </div>
       {{boatprices}}
@@ -83,7 +83,7 @@ actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-
     <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 lg:gap-14">
       <div class="flex flex-col gap-4">
         <h2 class="hd text-[30px] md:text-[40px] leading-[1.1]">Repeat care for cars</h2>
-        <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">Commit to regular visits and pay less for each one. We set it up by quote.</p>
+        <p class="text-[17px] leading-[1.6] text-[#3A3A3A] max-w-[420px]">Commit to regular visits, and each one costs less. The longer you commit, the more you save.</p>
         <a class="btn btn-blk self-start" href="business.html#quote">Ask about repeat care {{go}}</a>
       </div>
       {{repeatrates}}
@@ -96,10 +96,10 @@ actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-
   <div class="wrap flex flex-col gap-10 lg:gap-14">
     <h2 class="hd h2">How a car visit goes</h2>
     <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12" data-reveal>
-      {{> step n="1" title="We look it over" text="With you, so we agree on its condition first."}}
+      {{> step n="1" title="We inspect it" text="With you, so we agree on its condition first."}}
       {{> step n="2" title="We clean outside" text="Body, glass and wheels, to the package you chose."}}
       {{> step n="3" title="We clean inside" text="Vacuum and wipe-down first, then any deep cleaning."}}
-      {{> step n="4" title="You check the work" text="We go round it together and hand it back."}}
+      {{> step n="4" title="You check the work" text="We walk round it together before we leave."}}
     </ol>
   </div>
 </section>
@@ -110,7 +110,7 @@ actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-
     <h2 class="hd h2">Why boats need more care</h2>
     <div class="flex flex-col gap-5">
       <p class="lead text-silver max-w-[560px]">Salt, humidity and sun wear a boat down even when it stays at the dock. Marine growth takes hold of the hull while it sits.</p>
-      <p class="text-[17px] leading-[1.6] text-silver max-w-[560px]">In the water, we can clean the decks, the inside and the surfaces above the waterline. For work below it, the boat may need to come out. The marina must allow the work either way.</p>
+      <p class="text-[17px] leading-[1.6] text-silver max-w-[560px]">At the berth, we clean the decks, the inside and the surfaces above the waterline. Work below the waterline may need the boat out of the water. Either way, the marina must allow the work.</p>
     </div>
   </div>
 </section>
@@ -118,7 +118,7 @@ actions: <a class="btn btn-go" href="book.html">Book a car</a><a class="btn btn-
 <!-- Later -->
 <section class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10">
-    <h2 class="hd h2">Property and equipment come later</h2>
+    <h2 class="hd h2">Next for Care: property and equipment</h2>
     <ul class="grid sm:grid-cols-2 gap-3" data-reveal>
         {{> soon-card icon="glass" title="Property" text="Glass, solar panels, furniture and outdoor areas."}}
         {{> soon-card icon="grid" title="Equipment" text="Commercial, farm and workshop machinery."}}

@@ -6,12 +6,12 @@
   <title>Eco One design system</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
   <!-- The live site's own stylesheet, so every example below is the real component. -->
-  <link rel="stylesheet" href="../assets/css/styles.css?v=19">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20">
   <link rel="stylesheet" href="ds.css">
 </head>
 <body>
@@ -37,8 +37,9 @@
 
 <header class="sticky top-0 z-40 h-0">
   <div class="relative flex items-center gap-2 px-3 pt-3 md:px-5 md:pt-5">
-    <a href="../index.html" aria-label="Eco One home" class="h-[38px] px-3.5 rounded-md bg-green flex items-center flex-none"><img src="../assets/img/logo-black.png" alt="Eco One" class="h-4 md:h-[18px] w-auto"></a>
+    <a href="../index.html" aria-label="Eco One home" class="h-[38px] px-3.5 rounded-md bg-green flex items-center flex-none"><img src="../assets/img/logo/eco-one-black.svg" alt="Eco One" width="597" height="108" class="h-4 md:h-[18px] w-auto"></a>
     <nav aria-label="Sections" class="hidden lg:flex gap-2 flex-1">
+      <a class="tab flex-1" href="#logo">Logo</a>
       <a class="tab flex-1" href="#colour">Colour</a>
       <a class="tab flex-1" href="#type">Type</a>
       <a class="tab flex-1" href="#layout">Layout</a>
@@ -55,6 +56,19 @@
   <div class="wrap grid lg:grid-cols-2 gap-8 lg:gap-10 lg:items-end">
     <h1 class="hd h2">Eco One design system</h1>
     <p class="lead text-silver max-w-[620px]">The colours, type and components of the live landing page, ready to reuse on new pages. The written rules are in README.md beside this file.</p>
+  </div>
+</section>
+
+<section id="logo" class="ds-dark bg-black py-24">
+  <div class="wrap ds-stack">
+    <h2 class="hd h2">Logo</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <figure class="flex flex-col gap-3"><div class="bg-green rounded-[18px] h-[180px] flex items-center justify-center px-8"><img src="../assets/img/logo/eco-one-black.svg" alt="Eco One, black" class="w-full max-w-[260px] h-auto"></div><figcaption class="ds-note">eco-one-black.svg. On green: the nav, the footer and the receipt.</figcaption></figure>
+      <figure class="flex flex-col gap-3"><div class="bg-d2 rounded-[18px] h-[180px] flex items-center justify-center px-8"><img src="../assets/img/logo/eco-one-green-white.svg" alt="Eco One, green and white" class="w-full max-w-[260px] h-auto"></div><figcaption class="ds-note">eco-one-green-white.svg. On black and dark photos, such as the link preview image.</figcaption></figure>
+      <figure class="flex flex-col gap-3"><div class="bg-white rounded-[18px] h-[180px] flex items-center justify-center px-8"><img src="../assets/img/logo/eco-one-green-black.svg" alt="Eco One, green and black" class="w-full max-w-[260px] h-auto"></div><figcaption class="ds-note">eco-one-green-black.svg. On white and light grey.</figcaption></figure>
+      <figure class="flex flex-col gap-3"><div class="bg-d2 rounded-[18px] h-[180px] flex items-center justify-center px-8"><img src="../assets/img/logo/eco-one-white.svg" alt="Eco One, white" class="w-full max-w-[260px] h-auto"></div><figcaption class="ds-note">eco-one-white.svg. One colour, on dark.</figcaption></figure>
+      <figure class="flex flex-col gap-3"><div class="bg-d2 rounded-[18px] h-[180px] flex items-center justify-center px-8"><img src="../assets/img/logo/eco-one-icon.svg" alt="Eco One icon" class="h-20 w-auto"></div><figcaption class="ds-note">eco-one-icon.svg. Small square spaces, such as the browser tab.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -338,6 +352,6 @@
 </footer>
 
 <script src="ds.js" defer></script>
-<script src="../assets/js/pixels.js?v=19" defer></script>
+<script src="../assets/js/pixels.js?v=20" defer></script>
 </body>
 </html>

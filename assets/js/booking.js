@@ -12,7 +12,7 @@ function countButtons(wrap) {
     b.className = wrap.dataset.seg;
     b.textContent = label;
     b.dataset.count = label;
-    if (label === '5+') b.setAttribute('aria-label', '5 or more, ask for a fleet quote');
+    if (label === '5+') b.setAttribute('aria-label', '5 or more, request a fleet quote');
     wrap.appendChild(b);
   });
 }
@@ -87,7 +87,7 @@ if (car) {
     out('save-label').textContent = 'Launch offer, 15% off';
     out('total').textContent = naira(b.total);
     if (CONFIG.BY_WHATSAPP) out('how').textContent = b.quote ? 'Nothing to pay now.' : 'Nothing to pay now. We confirm your visit and how to pay on WhatsApp.';
-    out('pay').textContent = CONFIG.BY_WHATSAPP ? 'Continue in WhatsApp' : b.quote ? 'Ask for a quote' : `Pay ${naira(b.total)} securely`;
+    out('pay').textContent = CONFIG.BY_WHATSAPP ? 'Continue in WhatsApp' : b.quote ? 'Request a quote' : `Pay ${naira(b.total)} securely`;
   }
   car.addEventListener('change', draw);
   car.addEventListener('click', e => {

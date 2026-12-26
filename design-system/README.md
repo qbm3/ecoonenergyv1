@@ -17,6 +17,8 @@ Pages are built from `src/pages` and `src/partials` (see the main README), so st
 
 ## Rules
 
+Logo files are in `assets/img/logo/`: black on green, green and white on dark, green and black on light. Use them as they are. Do not redraw or recolour them.
+
 **Colour**
 - Green `#37FC4D` is for the main action, the price, the footer card and icons on dark.
 - Text on green is black or green ink `#0B3D10`, never white (1.4:1).

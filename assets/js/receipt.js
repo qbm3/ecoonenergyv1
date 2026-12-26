@@ -83,7 +83,7 @@
       document.fonts.load(`300 80px ${HEAD}`), document.fonts.load(`400 30px ${HEAD}`),
       document.fonts.load(`400 28px ${BODY}`), document.fonts.load(`500 28px ${BODY}`),
     ]).catch(() => {});
-    const logo = await loadImg('assets/img/logo-black.png').catch(() => null);
+    const logo = await loadImg('assets/img/logo/eco-one-black.svg').catch(() => null);
 
     const c = document.createElement('canvas');
     c.width = W; c.height = H;

@@ -8,7 +8,8 @@ if (!out) throw new Error('Say where to put it, for example: node tools/preview.
 mkdirSync(out, { recursive: true });
 rmSync(`${out}/assets`, { recursive: true, force: true }); // so files removed here are removed there too
 for (const f of readdirSync('.').filter(name => name.endsWith('.html'))) {
-  const html = readFileSync(f, 'utf8');
+  // Links shared from the test site show its own preview image, not the live one.
+  const html = readFileSync(f, 'utf8').replaceAll('https://ecoonenergy.com/assets/', 'https://qbm3.github.io/ecoonenergy-test/assets/');
   const tag = '<meta name="robots" content="noindex, nofollow">';
   writeFileSync(`${out}/${f}`, html.includes('name="robots"') ? html : html.replace('</title>', `</title>\n  ${tag}`));
 }
