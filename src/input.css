@@ -362,6 +362,12 @@ label.dseg:has(:focus-visible), .eq-name:has(:focus-visible) { outline: 2px soli
 .ptable th:last-child, .ptable td:last-child { padding-right: 0; }
 @media (min-width: 768px) { .ptable tbody th { font-size: 17px; } .ptable td { font-size: 26px; } }
 
+/* Savings cards: fleet rates and repeat care */
+.save { display: flex; flex-direction: column; justify-content: space-between; gap: 36px; min-height: 180px; padding: 20px; border-radius: 18px; background: #fff; }
+.save-n { display: block; font: 300 clamp(30px, 9vw, 36px)/1 var(--font-head); letter-spacing: -.04em; }
+@media (min-width: 768px) { .save-n { font-size: clamp(40px, 4.4vw, 64px); } }
+@media (min-width: 1024px) { .save { min-height: 260px; padding: 28px; } }
+
 /* Plain lists of facts with thin rules, on dark or light */
 .facts > * { border-top: 1px solid rgba(140,140,140,.4); padding: 20px 0; }
 .facts > :last-child { border-bottom: 1px solid rgba(140,140,140,.4); }

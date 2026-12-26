@@ -17,7 +17,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const services = JSON.parse(read('src/services.json'));
 const CONFIG = new Function('location', read('assets/js/config.js') + '\nreturn CONFIG;')({ hostname: '' });
-const VERSION = '21'; // raise this when styles.css or a script changes
+const VERSION = '22'; // raise this when styles.css or a script changes
 
 const VIEW = { car: '0 0 52 32', boat: '0 0 52 36', canopy: '0 0 52 36', building: '0 0 52 36', mail: '0 0 24 24', chev: '0 0 20 12', check: '0 0 20 16', drag: '0 0 28 12', wa: '0 0 24 24', ig: '0 0 24 24', phone: '0 0 24 24' };
 const icon = (name, cls = 'text-[14px]') => `<svg class="ico ${cls}" viewBox="${VIEW[name] || '0 0 20 20'}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -56,7 +56,10 @@ const table = (first, heads, rows) => `<table class="ptable" role="table"><thead
 const priced = Object.entries(CONFIG.PRICES).filter(p => p[1]);
 const carprices = () => table('Package', priced.map(p => p[0]), CONFIG.PACKAGES.map(k => [k, priced.map(([type, p]) => money(`car|${k}|${type}`, p[k]))]));
 const boatprices = () => table('Service', CONFIG.LENGTHS, Object.entries(CONFIG.BOAT_PRICES).map(([name, p]) => [name, CONFIG.LENGTHS.map(l => money(`boat|${name}|${l}`, p[l]))]));
-const fleetrates = () => table('Cars in one visit', ['Off each car'], Object.entries(CONFIG.FLEET_OFF).map(([k, n]) => [k, [naira(n)]]));
+// Savings as cards, one per step: how much comes off, and what it takes to get it.
+const savings = (cols, unit, rows) => `<ul class="grid ${cols} gap-3">${rows.map(([step, off]) => `<li class="save"><span class="text-[17px] leading-[1.4]">${step}</span><span><span class="save-n">${off}</span><span class="block text-[15px] text-[#555] mt-3">${unit}</span></span></li>`).join('')}</ul>`;
+const fleetcards = () => savings('md:grid-cols-3', 'off each car', Object.entries(CONFIG.FLEET_OFF).map(([k, n]) => [k.replace('vehicles', 'cars'), naira(n)]));
+const repeatcards = () => savings('grid-cols-2 lg:grid-cols-4', 'off each visit', Object.entries(CONFIG.REPEAT_OFF).map(([k, n]) => [k, n + '%']));
 const repeatrates = () => table('Commitment', ['Off each visit'], Object.entries(CONFIG.REPEAT_OFF).map(([k, n]) => [k, [n + '%']]));
 const from = (kind, item) => `<span data-from="${kind}|${item}">From ${naira(Math.min(...(kind === 'boat' ? Object.values(CONFIG.BOAT_PRICES[item]) : priced.map(p => p[1][item]))))}</span>`;
 const soon = (cls = 'text-grey') => `<span class="lbl live !text-[11px] ${cls}">Coming soon</span>`;
@@ -69,7 +72,7 @@ const cards = () => services.filter(s => !s.open).map(s => `<li class="w-[78%] s
         </a></li>`).join('\n        ');
 const footlinks = () => services.filter(s => !s.open).map(s => `<a href="${s.slug}.html" class="hover:underline">${s.name}</a>`).join(' · ');
 
-const MACROS = { icon, photo, input, select, choose: choice('radio'), tick: choice('checkbox'), equipment, carprices, boatprices, fleetrates, repeatrates, from, soon, cards, footlinks, go: () => arrow, v: () => VERSION };
+const MACROS = { icon, photo, input, select, choose: choice('radio'), tick: choice('checkbox'), equipment, carprices, boatprices, fleetcards, repeatcards, repeatrates, from, soon, cards, footlinks, go: () => arrow, v: () => VERSION };
 
 function render(text, vars = {}) {
   const fill = t => t.replace(/\{\{([\w-]+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));

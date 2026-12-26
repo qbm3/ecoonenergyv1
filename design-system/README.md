@@ -71,11 +71,12 @@ Forms on `staging` finish in WhatsApp: they send nothing to the bookings sheet o
 |---|---|---|
 | Subpage hero | `{{> hero}}` | Photo, heading, one line and one or two buttons, set at the top of the page file |
 | Fact list | `.facts` | Lines with a rule between them |
-| Price tables | `{{carprices}}`, `{{boatprices}}`, `{{fleetrates}}`, `{{repeatrates}}` | Launch prices from `config.js`, with the full price crossed out until the offer ends |
+| Price tables | `{{carprices}}`, `{{boatprices}}`, `{{repeatrates}}` | Launch prices from `config.js`, with the full price crossed out until the offer ends |
 | Choices | `{{choose:…}}`, `{{tick:…}}` | One answer, or several |
 | Equipment list | `{{equipment:…}}` | Rows that open to ask how many and watts |
 | Coming-soon label | `{{soon}}` | Any service that is not open |
 | Start card | `{{> start}}` | Dot icon, title, one line and a button that turns green when the card is hovered |
+| Savings cards | `{{fleetcards}}`, `{{repeatcards}}` | Fleet rates and repeat care from `config.js`, one white card per step on a light section |
 | Interest form | `{{> interest …}}` | The last section of each coming-soon page |
 
 New icons: `drop`, `plus`, `link`, `mail`, `car`, `boat`, `canopy` and `building`, in `src/partials/foot.html`.
