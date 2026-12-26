@@ -38,26 +38,24 @@
   <div class="relative flex items-center gap-2 px-3 pt-3 md:px-5 md:pt-5">
     <a href="index.html" aria-label="Eco One home" class="h-[38px] px-3.5 rounded-md bg-green flex items-center flex-none"><img src="assets/img/logo/eco-one-black.svg" alt="Eco One" width="597" height="108" class="h-4 md:h-[18px] w-auto"></a>
     <nav aria-label="Main" class="hidden lg:flex gap-2 flex-1">
-      <button type="button" class="tab flex-1 cursor-pointer" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Services {{icon:chev text-[10px] opacity-80}}</button>
-      <a class="tab flex-1" href="index.html#approach">Our approach</a>
-      <a class="tab flex-1" href="business.html">For businesses</a>
-      <a class="tab flex-1" href="about.html">About us</a>
+      <button type="button" class="tab{{services-on}} flex-1 cursor-pointer" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>{{services-tab}} {{icon:chev text-[10px] opacity-80}}</button>
+      <a class="tab flex-1" href="business.html"{{at-business}}>For businesses</a>
+      <a class="tab flex-1" href="about.html"{{at-about}}>About us</a>
       <a class="tab flex-1" href="#" data-wa data-wa-text="Hi Eco One, I have a question." aria-label="WhatsApp +234 816 530 9432"><span data-wa-label>+234 816 530 9432</span> {{icon:wa text-[15px] opacity-80}}</a>
     </nav>
     <span class="flex-1 lg:hidden"></span>
-    <a class="btn btn-go !h-[38px] flex-none" href="book.html" data-pix="#ffffff">Book a service</a>
+    <a class="btn btn-go !h-[38px] flex-none" href="book.html" data-pix="#ffffff"{{at-book}}>Book a service</a>
     <button type="button" class="tab lg:!hidden !px-3 flex-none" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
       <span class="sr-only">Menu</span>
       <span data-menu-open class="flex">{{icon:grid text-base}}</span><span data-menu-close class="hidden">{{icon:close text-base}}</span>
     </button>
     <div id="site-menu" class="menu absolute left-3 right-3 md:left-5 md:right-5 top-[calc(100%+8px)] flex-col gap-1.5 p-2 rounded-xl bg-black/80 backdrop-blur-xl">
       <nav aria-label="Services" class="svcs">
-        {{menu}}
+        {{menu-list}}
       </nav>
       <nav aria-label="More pages" class="lg:hidden grid sm:grid-cols-2 gap-1.5">
-        <a class="tab !h-11" href="index.html#approach">Our approach</a>
-        <a class="tab !h-11" href="business.html">For businesses</a>
-        <a class="tab !h-11" href="about.html">About us</a>
+        <a class="tab !h-11" href="business.html"{{at-business}}>For businesses</a>
+        <a class="tab !h-11" href="about.html"{{at-about}}>About us</a>
         <a class="tab !h-11" href="#" data-wa data-wa-text="Hi Eco One, I have a question.">WhatsApp us {{icon:wa text-base}}</a>
       </nav>
     </div>

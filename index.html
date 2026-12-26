@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20">
+  <link rel="stylesheet" href="assets/css/styles.css?v=21">
 </head>
 <body>
 <a href="#main" class="skip btn btn-go">Skip to content</a>
@@ -42,7 +42,6 @@
     <a href="index.html" aria-label="Eco One home" class="h-[38px] px-3.5 rounded-md bg-green flex items-center flex-none"><img src="assets/img/logo/eco-one-black.svg" alt="Eco One" width="597" height="108" class="h-4 md:h-[18px] w-auto"></a>
     <nav aria-label="Main" class="hidden lg:flex gap-2 flex-1">
       <button type="button" class="tab flex-1 cursor-pointer" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Services <svg class="ico text-[10px] opacity-80" viewBox="0 0 20 12" aria-hidden="true"><use href="#i-chev"/></svg></button>
-      <a class="tab flex-1" href="index.html#approach">Our approach</a>
       <a class="tab flex-1" href="business.html">For businesses</a>
       <a class="tab flex-1" href="about.html">About us</a>
       <a class="tab flex-1" href="#" data-wa data-wa-text="Hi Eco One, I have a question." aria-label="WhatsApp +234 816 530 9432"><span data-wa-label>+234 816 530 9432</span> <svg class="ico text-[15px] opacity-80" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -64,7 +63,6 @@
         <a class="svc" href="membership.html"><span class="text-green flex"><svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ring"/></svg></span><span class="svc-name">Membership</span><span class="lbl live !text-[11px] text-silver">Coming soon</span></a>
       </nav>
       <nav aria-label="More pages" class="lg:hidden grid sm:grid-cols-2 gap-1.5">
-        <a class="tab !h-11" href="index.html#approach">Our approach</a>
         <a class="tab !h-11" href="business.html">For businesses</a>
         <a class="tab !h-11" href="about.html">About us</a>
         <a class="tab !h-11" href="#" data-wa data-wa-text="Hi Eco One, I have a question.">WhatsApp us <svg class="ico text-base" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -76,7 +74,7 @@
 <main id="main" tabindex="-1">
 <!-- Hero -->
 <section class="relative overflow-hidden min-h-[100svh] lg:min-h-[940px] flex flex-col">
-  <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/img/hero-poster.webp" aria-hidden="true" data-hero-video data-src-sm="assets/video/hero-sm.mp4" data-src-lg="assets/video/hero.mp4"></video>
+  <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/img/hero-poster.webp" aria-hidden="true" data-hero-video data-src-sm="assets/video/hero-sm.mp4?v=2" data-src-lg="assets/video/hero.mp4?v=2"></video>
   <div class="absolute inset-0 bg-black/50"></div>
   <div class="wrap relative flex-1 flex flex-col justify-end gap-10 pt-36 pb-6 md:pb-9 lg:pt-[260px]">
     <h1 class="hd text-[clamp(52px,8.9vw,140px)] leading-[.98] tracking-[-.045em] md:whitespace-nowrap hero-h1">Better care for <br class="hidden md:inline">what moves you.</h1>
@@ -91,9 +89,8 @@
 
       <!-- Get your price -->
       <form class="w-full lg:w-[520px] bg-green text-black rounded-[18px] p-5 md:p-[22px] grid sm:grid-cols-2 gap-x-4 gap-y-3.5" data-quick-price aria-labelledby="qp-h">
-        <div class="sm:col-span-2 flex justify-between items-start">
-          <div><h2 id="qp-h" class="lbl">Get your price</h2><p class="text-[15px] mt-2 text-green-ink" data-offer>15% off all detailing until 31 January 2027.</p></div>
-          <svg class="ico text-base" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <div class="sm:col-span-2">
+          <h2 id="qp-h" class="lbl">Get your price</h2><p class="text-[15px] mt-2 text-green-ink" data-offer>15% off all detailing until 31 January 2027.</p>
         </div>
         <div class="sm:col-span-2 flex gap-1.5" role="group" aria-label="Car or boat?">
           <button type="button" class="seg" data-kind="car" aria-pressed="true">Car</button>
@@ -104,7 +101,7 @@
         <div data-show="car"><span class="lab !text-green-ink" id="qp-count">How many?</span><div class="flex gap-1.5" role="group" aria-labelledby="qp-count" data-counts data-seg="seg"></div></div>
         <div data-show="boat" class="sm:col-span-2" hidden><label class="lab !text-green-ink" for="qp-boat">Boat length</label>
           <select id="qp-boat" class="linp" data-quick-length><option>Up to 20 ft</option><option>21 to 30 ft</option><option>31 to 40 ft</option><option>Over 40 ft</option></select></div>
-        <button type="submit" class="btn btn-blk sm:col-span-2 w-full"><span data-quick-go>Get my price</span> <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+        <button type="submit" class="btn btn-blk sm:col-span-2 w-full"><span>Book now</span> <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
       </form>
     </div>
   </div>
@@ -114,9 +111,9 @@
 <section id="approach" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-16 lg:gap-24">
     <div class="grid lg:grid-cols-2 gap-8 lg:gap-10">
-      <h2 class="hd h2">Enjoy what you own.<br class="hidden sm:block"> We’ll handle the upkeep.</h2>
+      <h2 class="hd h2">Enjoy all your rides while we handle the upkeep.</h2>
       <div class="flex flex-col gap-7">
-        <p class="lead text-[#D0D0D0] max-w-[620px]">Looking after a car or boat in Lagos takes time: the traffic, finding the right people, watching the work. Send us one message, and we come to you prepared.</p>
+        <p class="lead text-[#D0D0D0] max-w-[620px]">Dedicated to providing you with the care and assistance needed to make every boat cruise and vehicle ride memorable.</p>
         <div class="flex flex-wrap gap-2"><a class="btn btn-go" href="book.html">Book a service</a><a class="btn btn-gry" href="about.html">How we work</a></div>
       </div>
     </div>
@@ -124,22 +121,22 @@
       <article class="ben flex flex-col gap-5">
         <div class="rounded-[14px] overflow-hidden aspect-[4/3] bg-[#1a1a1a]"><img class="zoom size-full object-cover" src="assets/img/approach-crew-960.webp" srcset="assets/img/approach-crew-640.webp 640w, assets/img/approach-crew-960.webp 960w, assets/img/approach-crew-1400.webp 1400w, assets/img/approach-crew-1600.webp 1600w" sizes="(min-width: 1024px) 363px, (min-width: 640px) 50vw, 100vw" decoding="async" alt="Detailer working on the front of a car" loading="lazy"></div>
         <span class="text-green flex"><svg class="ico text-[22px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-grid"/></svg></span>
-        <div class="flex flex-col gap-2.5"><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">The same steps, every visit</h3><p class="text-[15px] leading-[1.6] text-grey">We inspect your car or boat with you first, and check the finished work with you at the end.</p></div>
+        <div class="flex flex-col gap-2.5"><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Experience professionals from the start</h3><p class="text-[15px] leading-[1.6] text-grey">We inspect your car or boat with you before we begin, and walk you through the finished work before we leave.</p></div>
       </article>
       <article class="ben flex flex-col gap-5">
         <div class="rounded-[14px] overflow-hidden aspect-[4/3] bg-[#1a1a1a]"><img class="zoom size-full object-cover" src="assets/img/approach-tyre-960.webp" srcset="assets/img/approach-tyre-640.webp 640w, assets/img/approach-tyre-960.webp 960w, assets/img/approach-tyre-1400.webp 1350w" sizes="(min-width: 1024px) 363px, (min-width: 640px) 50vw, 100vw" decoding="async" alt="Gloved hand brushing a tyre" loading="lazy"></div>
         <span class="text-green flex"><svg class="ico text-[22px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-shield"/></svg></span>
-        <div class="flex flex-col gap-2.5"><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Careful with your things</h3><p class="text-[15px] leading-[1.6] text-grey">We ask before we move anything in your car or boat.</p></div>
+        <div class="flex flex-col gap-2.5"><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Attention to every detail</h3><p class="text-[15px] leading-[1.6] text-grey">From the wheels to the gaps between your seats. And we always ask before moving anything of yours.</p></div>
       </article>
       <article class="ben flex flex-col gap-5">
         <div class="rounded-[14px] overflow-hidden aspect-[4/3] bg-[#1a1a1a]"><img class="zoom size-full object-cover" src="assets/img/approach-interior-960.webp" srcset="assets/img/approach-interior-640.webp 640w, assets/img/approach-interior-960.webp 960w, assets/img/approach-interior-1400.webp 1200w" sizes="(min-width: 1024px) 363px, (min-width: 640px) 50vw, 100vw" decoding="async" alt="Clean car interior" loading="lazy"></div>
         <span class="text-green flex"><svg class="ico text-[22px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-record"/></svg></span>
-        <div class="flex flex-col gap-2.5"><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Prices before you book</h3><p class="text-[15px] leading-[1.6] text-grey">Saloon and SUV prices are on this site. Boats have a guide price, which we confirm after we inspect.</p></div>
+        <div class="flex flex-col gap-2.5"><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Seamless booking experience</h3><p class="text-[15px] leading-[1.6] text-grey">Pick your service, see your price and choose a time that suits you, all in one place.</p></div>
       </article>
       <article class="ben flex flex-col gap-5">
         <div class="rounded-[14px] overflow-hidden aspect-[4/3] bg-[#1a1a1a]"><img class="zoom size-full object-cover" src="assets/img/approach-wash-960.webp" srcset="assets/img/approach-wash-640.webp 640w, assets/img/approach-wash-960.webp 960w, assets/img/approach-wash-1400.webp 1400w, assets/img/approach-wash-1600.webp 1600w" sizes="(min-width: 1024px) 363px, (min-width: 640px) 50vw, 100vw" decoding="async" alt="Detailer washing a black car outdoors" loading="lazy"></div>
         <span class="text-green flex"><svg class="ico text-[22px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-bolt"/></svg></span>
-        <div class="flex flex-col gap-2.5"><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Water and power on board</h3><p class="text-[15px] leading-[1.6] text-grey">Our van carries both, so we can clean your car where it is parked.</p></div>
+        <div class="flex flex-col gap-2.5"><h3 class="hd !font-normal text-2xl leading-[1.15] tracking-[-.015em]">Sustainable and <span class='whitespace-nowrap'>eco-friendly</span> technology</h3><p class="text-[15px] leading-[1.6] text-grey">Our tools run on battery power from our van, so there’s no generator noise or fumes while we work.</p></div>
       </article>
     </div>
   </div>
@@ -149,8 +146,8 @@
 <section id="offer" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-12 lg:gap-16">
     <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
-      <h2 class="hd h2">One contact for<br> seven services.</h2>
-      <p class="lead text-[#3A3A3A] max-w-[520px]">Care and Power are open now. Five more are on the way, and you can ask us to tell you when each one opens.</p>
+      <h2 class="hd h2">Enjoy all Eco One<br class="hidden sm:block"> has to offer.</h2>
+      <p class="lead text-[#3A3A3A] max-w-[520px]">From Eco Care and Eco Power to Eco Sense and support, Eco One is a full ecosystem tailored to your needs.</p>
     </div>
     <div class="grid lg:grid-cols-2 gap-3">
       <a href="care.html" class="ben media relative rounded-[18px] overflow-hidden h-[340px] md:h-[480px] bg-[#1a1a1a] block">
@@ -191,8 +188,8 @@
 <section class="bg-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-10 lg:gap-14">
     <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
-      <div class="flex flex-col gap-[22px]"><h2 class="hd h2">One wheel,<br> before and after.</h2></div>
-      <p class="lead text-silver max-w-[520px]">Drag the handle to compare. Wheel and tyre restoration comes with Pro and Elite.</p>
+      <div class="flex flex-col gap-[22px]"><h2 class="hd h2">Nothing beats seeing the change come to life.</h2></div>
+      <p class="lead text-silver max-w-[520px]">Experience the before and after of Pro and Elite detailing on your vehicle by Eco One.</p>
     </div>
     <div class="relative overflow-hidden h-[460px] md:h-[560px] lg:h-[680px] bg-[#111]" data-compare style="--pos:50%">
       <img src="assets/img/before-after-wheel-960.webp" srcset="assets/img/before-after-wheel-640.webp 640w, assets/img/before-after-wheel-960.webp 960w, assets/img/before-after-wheel-1400.webp 1350w" sizes="(min-width: 1024px) 1360px, (min-width: 768px) 688px, 280px" decoding="async" alt="After: a clean, detailed alloy wheel" class="absolute inset-0 size-full object-cover" loading="lazy">
@@ -212,7 +209,7 @@
 <!-- Reviews -->
 <section id="reviews" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]" aria-roledescription="carousel" aria-label="Reviews">
   <div class="wrap grid lg:grid-cols-2 gap-10">
-    <div class="flex flex-col gap-[22px]"><h2 class="hd h2">What a good visit<br>sounds like</h2><p class="lead text-[#3A3A3A] max-w-[520px]">Care that fits around your day, at home, at work or at the marina.</p></div>
+    <div class="flex flex-col gap-[22px]"><h2 class="hd h2">Trusted by many who wanted the best, like you.</h2></div>
     <div class="flex flex-col gap-10 min-h-[300px] md:min-h-[330px]" data-reviews>
       <div class="flex-1" aria-live="polite">
         <figure class="rev on" aria-roledescription="slide" aria-label="Review 1 of 6">
@@ -253,13 +250,29 @@
 
 <!-- Start here -->
 <section id="book" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
-  <div class="wrap grid lg:grid-cols-2 gap-10">
+  <div class="wrap grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10">
     <h2 class="hd text-[clamp(44px,5vw,72px)] leading-none">Choose where to start</h2>
-    <nav aria-label="Start here" class="facts">
-      <a class="group flex items-center justify-between gap-6" href="book.html"><span><span class="hd block text-[26px] md:text-[32px] leading-[1.1] tracking-[-.02em]">Clean my car</span><span class="block text-[15px] leading-[1.6] text-silver mt-1.5">Pick a package and a time. You see the price before you book.</span></span><span class="text-green flex transition-transform duration-300 group-hover:translate-x-1"><svg class="ico text-xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="group flex items-center justify-between gap-6" href="book.html?for=boat"><span><span class="hd block text-[26px] md:text-[32px] leading-[1.1] tracking-[-.02em]">Clean my boat</span><span class="block text-[15px] leading-[1.6] text-silver mt-1.5">See a guide price, then request a quote.</span></span><span class="text-green flex transition-transform duration-300 group-hover:translate-x-1"><svg class="ico text-xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="group flex items-center justify-between gap-6" href="power.html#quote"><span><span class="hd block text-[26px] md:text-[32px] leading-[1.1] tracking-[-.02em]">Power my event or home</span><span class="block text-[15px] leading-[1.6] text-silver mt-1.5">Tick what you want to run, and for how long. We send a quote.</span></span><span class="text-green flex transition-transform duration-300 group-hover:translate-x-1"><svg class="ico text-xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-      <a class="group flex items-center justify-between gap-6" href="business.html"><span><span class="hd block text-[26px] md:text-[32px] leading-[1.1] tracking-[-.02em]">Look after a fleet or estate</span><span class="block text-[15px] leading-[1.6] text-silver mt-1.5">Several vehicles in one visit, on one quote.</span></span><span class="text-green flex transition-transform duration-300 group-hover:translate-x-1"><svg class="ico text-xl" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+    <nav aria-label="Start here" class="grid sm:grid-cols-2 gap-3">
+      <a class="start" href="book.html">
+        <span class="text-green flex"><svg class="ico art" viewBox="0 0 52 32" aria-hidden="true"><use href="#i-car"/></svg></span>
+        <span class="flex flex-col gap-2.5"><span class="hd text-[26px] md:text-[30px] leading-[1.1] tracking-[-.02em]">Detail my car</span><span class="text-[15px] leading-[1.6] text-silver">Pick a package, see your price and book the time you want.</span></span>
+        <span class="btn btn-gry">Get started <svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="start" href="book.html?for=boat">
+        <span class="text-green flex"><svg class="ico art" viewBox="0 0 52 36" aria-hidden="true"><use href="#i-boat"/></svg></span>
+        <span class="flex flex-col gap-2.5"><span class="hd text-[26px] md:text-[30px] leading-[1.1] tracking-[-.02em]">Detail my boat</span><span class="text-[15px] leading-[1.6] text-silver">Get a guide price for your boat, then request your quote.</span></span>
+        <span class="btn btn-gry">Get started <svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="start" href="power.html#quote">
+        <span class="text-green flex"><svg class="ico art" viewBox="0 0 52 36" aria-hidden="true"><use href="#i-canopy"/></svg></span>
+        <span class="flex flex-col gap-2.5"><span class="hd text-[26px] md:text-[30px] leading-[1.1] tracking-[-.02em]">Power my event</span><span class="text-[15px] leading-[1.6] text-silver">Tell us what you want to run and for how long, and we’ll send you a quote.</span></span>
+        <span class="btn btn-gry">Get started <svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="start" href="business.html">
+        <span class="text-green flex"><svg class="ico art" viewBox="0 0 52 36" aria-hidden="true"><use href="#i-building"/></svg></span>
+        <span class="flex flex-col gap-2.5"><span class="hd text-[26px] md:text-[30px] leading-[1.1] tracking-[-.02em]">Take charge of my fleet</span><span class="text-[15px] leading-[1.6] text-silver">One visit and one quote for all your vehicles, at the office or on your estate.</span></span>
+        <span class="btn btn-gry">Get started <svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
     </nav>
   </div>
 </section>
@@ -271,12 +284,12 @@
   <div class="bg-green text-black rounded-[20px] p-6 md:p-10 grid lg:grid-cols-2 gap-10" data-pit-lid>
     <div class="flex flex-col justify-between gap-12 lg:gap-[60px]">
       <div class="flex flex-col gap-[22px] max-w-[420px]">
-        <p class="text-lg md:text-[22px] leading-[1.45]">Professional car and boat care, and quiet battery power, brought to you in Ikoyi, Victoria Island and Lekki.</p>
+        <p class="text-lg md:text-[22px] leading-[1.45]">Premium automobile and boat care for you in Ikoyi, Victoria Island and Lekki.</p>
         <a class="btn btn-blk self-start" data-pix="#ffffff" data-pix-ink="#000" href="book.html">Book a service <span class="text-green flex"><svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <div class="text-[15px] leading-[1.9] mt-2.5">
           <a href="#" data-wa class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 24 24" aria-label="WhatsApp" role="img"><use href="#i-wa"/></svg><span data-wa-label>+234 816 530 9432</span></a>
           <a href="#" data-tel class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 24 24" aria-label="Call" role="img"><use href="#i-phone"/></svg><span data-wa-label>+234 816 530 9432</span></a>
-          <a href="mailto:support@ecoonenergy.com" class="block hover:underline">support@ecoonenergy.com</a>
+          <a href="mailto:support@ecoonenergy.com" class="flex items-center gap-2 hover:underline"><svg class="ico text-[17px] text-black" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>support@ecoonenergy.com</a>
           <a href="https://instagram.com/ecoonenergy" target="_blank" rel="noopener" class="flex items-center gap-2 hover:underline" aria-label="Instagram ecoonenergy"><svg class="ico text-[17px] text-black" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>ecoonenergy</a>
         </div>
       </div>
@@ -284,10 +297,10 @@
     </div>
     <div class="flex flex-col justify-between gap-10">
       <nav aria-label="Footer">
-        <a class="flink" href="care.html">Care <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="flink" href="power.html">Power <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="flink" href="business.html">For businesses <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="flink" href="about.html">About us <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="flink" href="care.html"><span>Care</span> <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="flink" href="power.html"><span>Power</span> <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="flink" href="business.html"><span>For businesses</span> <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="flink" href="about.html"><span>About us</span> <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p class="text-[15px] leading-[1.9] mt-5">Coming soon: <a href="sense.html" class="hover:underline">Sense</a> · <a href="assist.html" class="hover:underline">Assist</a> · <a href="supply.html" class="hover:underline">Supply</a> · <a href="connect.html" class="hover:underline">Connect</a> · <a href="membership.html" class="hover:underline">Membership</a></p>
       </nav>
       <div class="lg:text-right text-sm leading-[1.8]">
@@ -342,13 +355,18 @@
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
   <symbol id="i-drop" viewBox="0 0 20 20"><circle cx="10" cy="2" r="1.3"/><circle cx="6" cy="6" r="1.3"/><circle cx="14" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="18" cy="14" r="1.3"/><circle cx="6" cy="18" r="1.3"/><circle cx="10" cy="18" r="1.3"/><circle cx="14" cy="18" r="1.3"/></symbol>
   <symbol id="i-plus" viewBox="0 0 20 20"><circle cx="10" cy="2" r="1.3"/><circle cx="10" cy="6" r="1.3"/><circle cx="2" cy="10" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="10" cy="14" r="1.3"/><circle cx="10" cy="18" r="1.3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 52 32"><circle cx="18" cy="2" r="1.3"/><circle cx="22" cy="2" r="1.3"/><circle cx="26" cy="2" r="1.3"/><circle cx="30" cy="2" r="1.3"/><circle cx="34" cy="2" r="1.3"/><circle cx="14" cy="6" r="1.3"/><circle cx="26" cy="6" r="1.3"/><circle cx="38" cy="6" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="26" cy="10" r="1.3"/><circle cx="42" cy="10" r="1.3"/><circle cx="6" cy="14" r="1.3"/><circle cx="10" cy="14" r="1.3"/><circle cx="14" cy="14" r="1.3"/><circle cx="18" cy="14" r="1.3"/><circle cx="22" cy="14" r="1.3"/><circle cx="26" cy="14" r="1.3"/><circle cx="30" cy="14" r="1.3"/><circle cx="34" cy="14" r="1.3"/><circle cx="38" cy="14" r="1.3"/><circle cx="42" cy="14" r="1.3"/><circle cx="46" cy="14" r="1.3"/><circle cx="2" cy="18" r="1.3"/><circle cx="50" cy="18" r="1.3"/><circle cx="2" cy="22" r="1.3"/><circle cx="10" cy="22" r="1.3"/><circle cx="14" cy="22" r="1.3"/><circle cx="38" cy="22" r="1.3"/><circle cx="42" cy="22" r="1.3"/><circle cx="50" cy="22" r="1.3"/><circle cx="6" cy="26" r="1.3"/><circle cx="18" cy="26" r="1.3"/><circle cx="22" cy="26" r="1.3"/><circle cx="26" cy="26" r="1.3"/><circle cx="30" cy="26" r="1.3"/><circle cx="34" cy="26" r="1.3"/><circle cx="46" cy="26" r="1.3"/><circle cx="10" cy="30" r="1.3"/><circle cx="14" cy="30" r="1.3"/><circle cx="38" cy="30" r="1.3"/><circle cx="42" cy="30" r="1.3"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 52 36"><circle cx="26" cy="2" r="1.3"/><circle cx="26" cy="6" r="1.3"/><circle cx="30" cy="6" r="1.3"/><circle cx="18" cy="10" r="1.3"/><circle cx="26" cy="10" r="1.3"/><circle cx="30" cy="10" r="1.3"/><circle cx="34" cy="10" r="1.3"/><circle cx="14" cy="14" r="1.3"/><circle cx="18" cy="14" r="1.3"/><circle cx="26" cy="14" r="1.3"/><circle cx="30" cy="14" r="1.3"/><circle cx="34" cy="14" r="1.3"/><circle cx="38" cy="14" r="1.3"/><circle cx="10" cy="18" r="1.3"/><circle cx="14" cy="18" r="1.3"/><circle cx="18" cy="18" r="1.3"/><circle cx="26" cy="18" r="1.3"/><circle cx="30" cy="18" r="1.3"/><circle cx="34" cy="18" r="1.3"/><circle cx="38" cy="18" r="1.3"/><circle cx="42" cy="18" r="1.3"/><circle cx="26" cy="22" r="1.3"/><circle cx="2" cy="26" r="1.3"/><circle cx="6" cy="26" r="1.3"/><circle cx="10" cy="26" r="1.3"/><circle cx="14" cy="26" r="1.3"/><circle cx="18" cy="26" r="1.3"/><circle cx="22" cy="26" r="1.3"/><circle cx="26" cy="26" r="1.3"/><circle cx="30" cy="26" r="1.3"/><circle cx="34" cy="26" r="1.3"/><circle cx="38" cy="26" r="1.3"/><circle cx="42" cy="26" r="1.3"/><circle cx="46" cy="26" r="1.3"/><circle cx="50" cy="26" r="1.3"/><circle cx="6" cy="30" r="1.3"/><circle cx="46" cy="30" r="1.3"/><circle cx="10" cy="34" r="1.3"/><circle cx="14" cy="34" r="1.3"/><circle cx="18" cy="34" r="1.3"/><circle cx="22" cy="34" r="1.3"/><circle cx="26" cy="34" r="1.3"/><circle cx="30" cy="34" r="1.3"/><circle cx="34" cy="34" r="1.3"/><circle cx="38" cy="34" r="1.3"/><circle cx="42" cy="34" r="1.3"/></symbol>
+  <symbol id="i-canopy" viewBox="0 0 52 36"><circle cx="26" cy="2" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="22" cy="6" r="1.3"/><circle cx="30" cy="6" r="1.3"/><circle cx="34" cy="6" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="38" cy="10" r="1.3"/><circle cx="42" cy="10" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="6" cy="14" r="1.3"/><circle cx="10" cy="14" r="1.3"/><circle cx="14" cy="14" r="1.3"/><circle cx="18" cy="14" r="1.3"/><circle cx="22" cy="14" r="1.3"/><circle cx="26" cy="14" r="1.3"/><circle cx="30" cy="14" r="1.3"/><circle cx="34" cy="14" r="1.3"/><circle cx="38" cy="14" r="1.3"/><circle cx="42" cy="14" r="1.3"/><circle cx="46" cy="14" r="1.3"/><circle cx="50" cy="14" r="1.3"/><circle cx="2" cy="18" r="1.3"/><circle cx="14" cy="18" r="1.3"/><circle cx="26" cy="18" r="1.3"/><circle cx="38" cy="18" r="1.3"/><circle cx="50" cy="18" r="1.3"/><circle cx="6" cy="22" r="1.3"/><circle cx="10" cy="22" r="1.3"/><circle cx="18" cy="22" r="1.3"/><circle cx="22" cy="22" r="1.3"/><circle cx="30" cy="22" r="1.3"/><circle cx="34" cy="22" r="1.3"/><circle cx="42" cy="22" r="1.3"/><circle cx="46" cy="22" r="1.3"/><circle cx="6" cy="26" r="1.3"/><circle cx="46" cy="26" r="1.3"/><circle cx="6" cy="30" r="1.3"/><circle cx="46" cy="30" r="1.3"/><circle cx="6" cy="34" r="1.3"/><circle cx="46" cy="34" r="1.3"/></symbol>
+  <symbol id="i-building" viewBox="0 0 52 36"><circle cx="6" cy="2" r="1.3"/><circle cx="10" cy="2" r="1.3"/><circle cx="14" cy="2" r="1.3"/><circle cx="18" cy="2" r="1.3"/><circle cx="22" cy="2" r="1.3"/><circle cx="26" cy="2" r="1.3"/><circle cx="30" cy="2" r="1.3"/><circle cx="6" cy="6" r="1.3"/><circle cx="30" cy="6" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="22" cy="10" r="1.3"/><circle cx="30" cy="10" r="1.3"/><circle cx="6" cy="14" r="1.3"/><circle cx="30" cy="14" r="1.3"/><circle cx="34" cy="14" r="1.3"/><circle cx="38" cy="14" r="1.3"/><circle cx="42" cy="14" r="1.3"/><circle cx="46" cy="14" r="1.3"/><circle cx="50" cy="14" r="1.3"/><circle cx="6" cy="18" r="1.3"/><circle cx="14" cy="18" r="1.3"/><circle cx="22" cy="18" r="1.3"/><circle cx="30" cy="18" r="1.3"/><circle cx="50" cy="18" r="1.3"/><circle cx="6" cy="22" r="1.3"/><circle cx="30" cy="22" r="1.3"/><circle cx="38" cy="22" r="1.3"/><circle cx="42" cy="22" r="1.3"/><circle cx="50" cy="22" r="1.3"/><circle cx="6" cy="26" r="1.3"/><circle cx="14" cy="26" r="1.3"/><circle cx="22" cy="26" r="1.3"/><circle cx="30" cy="26" r="1.3"/><circle cx="50" cy="26" r="1.3"/><circle cx="6" cy="30" r="1.3"/><circle cx="30" cy="30" r="1.3"/><circle cx="38" cy="30" r="1.3"/><circle cx="42" cy="30" r="1.3"/><circle cx="50" cy="30" r="1.3"/><circle cx="2" cy="34" r="1.3"/><circle cx="6" cy="34" r="1.3"/><circle cx="10" cy="34" r="1.3"/><circle cx="14" cy="34" r="1.3"/><circle cx="18" cy="34" r="1.3"/><circle cx="22" cy="34" r="1.3"/><circle cx="26" cy="34" r="1.3"/><circle cx="30" cy="34" r="1.3"/><circle cx="34" cy="34" r="1.3"/><circle cx="38" cy="34" r="1.3"/><circle cx="42" cy="34" r="1.3"/><circle cx="46" cy="34" r="1.3"/><circle cx="50" cy="34" r="1.3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
   <symbol id="i-link" viewBox="0 0 20 20"><circle cx="2" cy="6" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="18" cy="14" r="1.3"/></symbol>
 </svg>
 
-<script src="assets/js/config.js?v=20" defer></script>
-<script src="assets/js/main.js?v=20" defer></script>
-<script src="assets/js/booking.js?v=20" defer></script>
-<script src="assets/js/bubbles.js?v=20" defer></script>
-<script src="assets/js/pixels.js?v=20" defer></script>
+<script src="assets/js/config.js?v=21" defer></script>
+<script src="assets/js/main.js?v=21" defer></script>
+<script src="assets/js/booking.js?v=21" defer></script>
+<script src="assets/js/bubbles.js?v=21" defer></script>
+<script src="assets/js/pixels.js?v=21" defer></script>
 </body>
 </html>

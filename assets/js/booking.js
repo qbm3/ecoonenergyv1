@@ -28,7 +28,6 @@ if (quick) {
     press($$('[data-kind]', quick), b => b.dataset.kind === s.kind);
     press($$('[data-count]', quick), b => b.dataset.count === s.count);
     $$('[data-show]', quick).forEach(el => { el.hidden = el.dataset.show !== s.kind; });
-    $('[data-quick-go]', quick).textContent = s.kind === 'car' ? 'Get my price' : 'Get a boat quote';
   };
   quick.addEventListener('click', e => {
     const kind = e.target.closest('[data-kind]');

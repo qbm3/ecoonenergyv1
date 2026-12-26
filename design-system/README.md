@@ -75,6 +75,7 @@ Forms on `staging` finish in WhatsApp: they send nothing to the bookings sheet o
 | Choices | `{{choose:…}}`, `{{tick:…}}` | One answer, or several |
 | Equipment list | `{{equipment:…}}` | Rows that open to ask how many and watts |
 | Coming-soon label | `{{soon}}` | Any service that is not open |
+| Start card | `{{> start}}` | Dot icon, title, one line and a button that turns green when the card is hovered |
 | Interest form | `{{> interest …}}` | The last section of each coming-soon page |
 
-New icons: `drop`, `plus` and `link`, in `src/partials/foot.html`.
+New icons: `drop`, `plus`, `link`, `mail`, `car`, `boat`, `canopy` and `building`, in `src/partials/foot.html`.

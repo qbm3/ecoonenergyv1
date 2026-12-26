@@ -8,7 +8,7 @@
      {{input:name|Label|type|placeholder|error}}   a form field (an error text makes it required)
      {{select:name|Label|One;Two}}  {{choose:name|Label|One;Two}}  {{tick:name|Label|One;Two}}
      {{carprices}}  {{boatprices}}  {{from:car|Basic}}   prices, read from assets/js/config.js
-     {{menu}}  {{cards}}  {{footlinks}}      lists made from src/services.json */
+     {{cards}}  {{footlinks}}      lists made from src/services.json */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,9 +17,9 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const services = JSON.parse(read('src/services.json'));
 const CONFIG = new Function('location', read('assets/js/config.js') + '\nreturn CONFIG;')({ hostname: '' });
-const VERSION = '20'; // raise this when styles.css or a script changes
+const VERSION = '21'; // raise this when styles.css or a script changes
 
-const VIEW = { chev: '0 0 20 12', check: '0 0 20 16', drag: '0 0 28 12', wa: '0 0 24 24', ig: '0 0 24 24', phone: '0 0 24 24' };
+const VIEW = { car: '0 0 52 32', boat: '0 0 52 36', canopy: '0 0 52 36', building: '0 0 52 36', mail: '0 0 24 24', chev: '0 0 20 12', check: '0 0 20 16', drag: '0 0 28 12', wa: '0 0 24 24', ig: '0 0 24 24', phone: '0 0 24 24' };
 const icon = (name, cls = 'text-[14px]') => `<svg class="ico ${cls}" viewBox="${VIEW[name] || '0 0 20 20'}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const arrow = `<span class="text-green flex">${icon('arrow')}</span>`;
 const naira = n => '₦' + n.toLocaleString('en-US');
@@ -61,14 +61,15 @@ const repeatrates = () => table('Commitment', ['Off each visit'], Object.entries
 const from = (kind, item) => `<span data-from="${kind}|${item}">From ${naira(Math.min(...(kind === 'boat' ? Object.values(CONFIG.BOAT_PRICES[item]) : priced.map(p => p[1][item]))))}</span>`;
 const soon = (cls = 'text-grey') => `<span class="lbl live !text-[11px] ${cls}">Coming soon</span>`;
 
-const menu = () => services.map(s => `<a class="svc" href="${s.slug}.html"><span class="text-green flex">${icon(s.icon, 'text-lg')}</span><span class="svc-name">${s.name}</span>${s.open ? '' : soon('text-silver')}</a>`).join('\n        ');
+const here = ' aria-current="page"';
+const menu = page => services.map(s => `<a class="svc" href="${s.slug}.html"${s.slug === page ? here : ''}><span class="text-green flex">${icon(s.icon, 'text-lg')}</span><span class="svc-name">${s.name}</span>${s.open ? '' : soon('text-silver')}</a>`).join('\n        ');
 const cards = () => services.filter(s => !s.open).map(s => `<li class="w-[78%] sm:w-auto flex-none"><a href="${s.slug}.html" class="card-link bg-d2 rounded-[18px] p-6 min-h-[220px] lg:min-h-[260px] flex flex-col justify-between gap-8 text-white h-full">
           <span class="flex justify-between items-start"><span class="text-green flex">${icon(s.icon, 'text-2xl')}</span>${soon()}</span>
           <span class="block"><span class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em] flex justify-between items-center gap-3">${s.name} ${icon('arrow')}</span><span class="block text-sm leading-normal text-grey mt-2.5">${s.line}</span></span>
         </a></li>`).join('\n        ');
 const footlinks = () => services.filter(s => !s.open).map(s => `<a href="${s.slug}.html" class="hover:underline">${s.name}</a>`).join(' · ');
 
-const MACROS = { icon, photo, input, select, choose: choice('radio'), tick: choice('checkbox'), equipment, carprices, boatprices, fleetrates, repeatrates, from, soon, menu, cards, footlinks, go: () => arrow, v: () => VERSION };
+const MACROS = { icon, photo, input, select, choose: choice('radio'), tick: choice('checkbox'), equipment, carprices, boatprices, fleetrates, repeatrates, from, soon, cards, footlinks, go: () => arrow, v: () => VERSION };
 
 function render(text, vars = {}) {
   const fill = t => t.replace(/\{\{([\w-]+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
@@ -94,6 +95,12 @@ for (const file of fs.readdirSync(path.join(root, 'src/pages'))) {
   vars.url = 'https://ecoonenergy.com/' + (file === 'index.html' ? '' : file.replace('.html', ''));
   vars.scripts = (vars.scripts || '').split(' ').filter(Boolean).map(s => `<script src="assets/js/${s}.js?v=${VERSION}" defer></script>`).join('\n');
   vars.extra = vars.extra || '';
+  // The menu shows which page is open. On a service page, the Services tab takes that service's name.
+  const page = file.replace('.html', ''), service = services.find(s => s.slug === page);
+  for (const p of ['book', 'business', 'about']) vars['at-' + p] = p === page ? here : '';
+  vars['services-tab'] = service ? `<span><span class="sr-only">Services: </span>${service.name}</span>` : 'Services';
+  vars['services-on'] = service ? ' on' : '';
+  vars['menu-list'] = menu(page);
   const body = src.slice(m[0].length);
   const out = `<!doctype html>\n<html lang="en">\n<!-- Built from src/pages/${file}. Edit that file, then run "npm run build". -->\n` + render(`{{> head}}\n${body}\n{{> foot}}\n`, vars);
   fs.writeFileSync(path.join(root, file), out);

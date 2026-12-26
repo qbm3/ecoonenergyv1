@@ -66,8 +66,8 @@ Prices are in two places, and `npm test` fails if they differ: `PRICES` in `asse
 
 ## Before this goes live
 
-1. Set the notice period and refund amount in `src/pages/cancellations.html`, and have the three legal pages approved. They say "Draft for approval" at the top.
-2. The six reviews on the home page (names, photos and quotes) and the before and after wheel photo are placeholders. Swap them for real ones before launch.
+1. Set the notice period and refund amount in `src/pages/cancellations.html`, and have the three legal pages approved.
+2. The six reviews on the home page (names, photos and quotes) and the before and after wheel photo are placeholders. Swap them for real ones before launch, and check that the heading "Trusted by many" still fits.
 3. Update the live Apps Script first (steps in `booking/SETUP.md`). The new script also works with the old landing page. The new pages don't work with the old script.
 4. Merge `staging` into `main`.
 5. Make one real booking and one quote request, and check both rows.

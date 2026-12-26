@@ -6,7 +6,7 @@ extra: {{> fleet}}
 -->
 <!-- Hero -->
 <section class="relative overflow-hidden min-h-[100svh] lg:min-h-[940px] flex flex-col">
-  <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/img/hero-poster.webp" aria-hidden="true" data-hero-video data-src-sm="assets/video/hero-sm.mp4" data-src-lg="assets/video/hero.mp4"></video>
+  <video class="absolute inset-0 size-full object-cover" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/img/hero-poster.webp" aria-hidden="true" data-hero-video data-src-sm="assets/video/hero-sm.mp4?v=2" data-src-lg="assets/video/hero.mp4?v=2"></video>
   <div class="absolute inset-0 bg-black/50"></div>
   <div class="wrap relative flex-1 flex flex-col justify-end gap-10 pt-36 pb-6 md:pb-9 lg:pt-[260px]">
     <h1 class="hd text-[clamp(52px,8.9vw,140px)] leading-[.98] tracking-[-.045em] md:whitespace-nowrap hero-h1">Better care for <br class="hidden md:inline">what moves you.</h1>
@@ -21,9 +21,8 @@ extra: {{> fleet}}
 
       <!-- Get your price -->
       <form class="w-full lg:w-[520px] bg-green text-black rounded-[18px] p-5 md:p-[22px] grid sm:grid-cols-2 gap-x-4 gap-y-3.5" data-quick-price aria-labelledby="qp-h">
-        <div class="sm:col-span-2 flex justify-between items-start">
-          <div><h2 id="qp-h" class="lbl">Get your price</h2><p class="text-[15px] mt-2 text-green-ink" data-offer>15% off all detailing until 31 January 2027.</p></div>
-          {{icon:arrow text-base}}
+        <div class="sm:col-span-2">
+          <h2 id="qp-h" class="lbl">Get your price</h2><p class="text-[15px] mt-2 text-green-ink" data-offer>15% off all detailing until 31 January 2027.</p>
         </div>
         <div class="sm:col-span-2 flex gap-1.5" role="group" aria-label="Car or boat?">
           <button type="button" class="seg" data-kind="car" aria-pressed="true">Car</button>
@@ -34,7 +33,7 @@ extra: {{> fleet}}
         <div data-show="car"><span class="lab !text-green-ink" id="qp-count">How many?</span><div class="flex gap-1.5" role="group" aria-labelledby="qp-count" data-counts data-seg="seg"></div></div>
         <div data-show="boat" class="sm:col-span-2" hidden><label class="lab !text-green-ink" for="qp-boat">Boat length</label>
           <select id="qp-boat" class="linp" data-quick-length><option>Up to 20 ft</option><option>21 to 30 ft</option><option>31 to 40 ft</option><option>Over 40 ft</option></select></div>
-        <button type="submit" class="btn btn-blk sm:col-span-2 w-full"><span data-quick-go>Get my price</span> {{go}}</button>
+        <button type="submit" class="btn btn-blk sm:col-span-2 w-full"><span>Book now</span> {{go}}</button>
       </form>
     </div>
   </div>
@@ -44,17 +43,17 @@ extra: {{> fleet}}
 <section id="approach" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-16 lg:gap-24">
     <div class="grid lg:grid-cols-2 gap-8 lg:gap-10">
-      <h2 class="hd h2">Enjoy what you own.<br class="hidden sm:block"> We’ll handle the upkeep.</h2>
+      <h2 class="hd h2">Enjoy all your rides while we handle the upkeep.</h2>
       <div class="flex flex-col gap-7">
-        <p class="lead text-[#D0D0D0] max-w-[620px]">Looking after a car or boat in Lagos takes time: the traffic, finding the right people, watching the work. Send us one message, and we come to you prepared.</p>
+        <p class="lead text-[#D0D0D0] max-w-[620px]">Dedicated to providing you with the care and assistance needed to make every boat cruise and vehicle ride memorable.</p>
         <div class="flex flex-wrap gap-2"><a class="btn btn-go" href="book.html">Book a service</a><a class="btn btn-gry" href="about.html">How we work</a></div>
       </div>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12" data-reveal>
-      {{> benefit photo="approach-crew" alt="Detailer working on the front of a car" icon="grid" title="The same steps, every visit" text="We inspect your car or boat with you first, and check the finished work with you at the end."}}
-      {{> benefit photo="approach-tyre" alt="Gloved hand brushing a tyre" icon="shield" title="Careful with your things" text="We ask before we move anything in your car or boat."}}
-      {{> benefit photo="approach-interior" alt="Clean car interior" icon="record" title="Prices before you book" text="Saloon and SUV prices are on this site. Boats have a guide price, which we confirm after we inspect."}}
-      {{> benefit photo="approach-wash" alt="Detailer washing a black car outdoors" icon="bolt" title="Water and power on board" text="Our van carries both, so we can clean your car where it is parked."}}
+      {{> benefit photo="approach-crew" alt="Detailer working on the front of a car" icon="grid" title="Experience professionals from the start" text="We inspect your car or boat with you before we begin, and walk you through the finished work before we leave."}}
+      {{> benefit photo="approach-tyre" alt="Gloved hand brushing a tyre" icon="shield" title="Attention to every detail" text="From the wheels to the gaps between your seats. And we always ask before moving anything of yours."}}
+      {{> benefit photo="approach-interior" alt="Clean car interior" icon="record" title="Seamless booking experience" text="Pick your service, see your price and choose a time that suits you, all in one place."}}
+      {{> benefit photo="approach-wash" alt="Detailer washing a black car outdoors" icon="bolt" title="Sustainable and <span class='whitespace-nowrap'>eco-friendly</span> technology" text="Our tools run on battery power from our van, so there’s no generator noise or fumes while we work."}}
     </div>
   </div>
 </section>
@@ -63,8 +62,8 @@ extra: {{> fleet}}
 <section id="offer" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-12 lg:gap-16">
     <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
-      <h2 class="hd h2">One contact for<br> seven services.</h2>
-      <p class="lead text-[#3A3A3A] max-w-[520px]">Care and Power are open now. Five more are on the way, and you can ask us to tell you when each one opens.</p>
+      <h2 class="hd h2">Enjoy all Eco One<br class="hidden sm:block"> has to offer.</h2>
+      <p class="lead text-[#3A3A3A] max-w-[520px]">From Eco Care and Eco Power to Eco Sense and support, Eco One is a full ecosystem tailored to your needs.</p>
     </div>
     <div class="grid lg:grid-cols-2 gap-3">
       <a href="care.html" class="ben media relative rounded-[18px] overflow-hidden h-[340px] md:h-[480px] bg-[#1a1a1a] block">
@@ -86,8 +85,8 @@ extra: {{> fleet}}
 <section class="bg-black py-24 md:py-32 lg:py-[140px]">
   <div class="wrap flex flex-col gap-10 lg:gap-14">
     <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 lg:items-end">
-      <div class="flex flex-col gap-[22px]"><h2 class="hd h2">One wheel,<br> before and after.</h2></div>
-      <p class="lead text-silver max-w-[520px]">Drag the handle to compare. Wheel and tyre restoration comes with Pro and Elite.</p>
+      <div class="flex flex-col gap-[22px]"><h2 class="hd h2">Nothing beats seeing the change come to life.</h2></div>
+      <p class="lead text-silver max-w-[520px]">Experience the before and after of Pro and Elite detailing on your vehicle by Eco One.</p>
     </div>
     <div class="relative overflow-hidden h-[460px] md:h-[560px] lg:h-[680px] bg-[#111]" data-compare style="--pos:50%">
       <img src="assets/img/before-after-wheel-960.webp" srcset="assets/img/before-after-wheel-640.webp 640w, assets/img/before-after-wheel-960.webp 960w, assets/img/before-after-wheel-1400.webp 1350w" sizes="(min-width: 1024px) 1360px, (min-width: 768px) 688px, 280px" decoding="async" alt="After: a clean, detailed alloy wheel" class="absolute inset-0 size-full object-cover" loading="lazy">
@@ -107,7 +106,7 @@ extra: {{> fleet}}
 <!-- Reviews -->
 <section id="reviews" class="bg-lt text-black py-24 md:py-32 lg:py-[140px]" aria-roledescription="carousel" aria-label="Reviews">
   <div class="wrap grid lg:grid-cols-2 gap-10">
-    <div class="flex flex-col gap-[22px]"><h2 class="hd h2">What a good visit<br>sounds like</h2><p class="lead text-[#3A3A3A] max-w-[520px]">Care that fits around your day, at home, at work or at the marina.</p></div>
+    <div class="flex flex-col gap-[22px]"><h2 class="hd h2">Trusted by many who wanted the best, like you.</h2></div>
     <div class="flex flex-col gap-10 min-h-[300px] md:min-h-[330px]" data-reviews>
       <div class="flex-1" aria-live="polite">
         <figure class="rev on" aria-roledescription="slide" aria-label="Review 1 of 6">
@@ -148,13 +147,13 @@ extra: {{> fleet}}
 
 <!-- Start here -->
 <section id="book" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
-  <div class="wrap grid lg:grid-cols-2 gap-10">
+  <div class="wrap grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10">
     <h2 class="hd text-[clamp(44px,5vw,72px)] leading-none">Choose where to start</h2>
-    <nav aria-label="Start here" class="facts">
-      {{> route href="book.html" title="Clean my car" text="Pick a package and a time. You see the price before you book."}}
-      {{> route href="book.html?for=boat" title="Clean my boat" text="See a guide price, then request a quote."}}
-      {{> route href="power.html#quote" title="Power my event or home" text="Tick what you want to run, and for how long. We send a quote."}}
-      {{> route href="business.html" title="Look after a fleet or estate" text="Several vehicles in one visit, on one quote."}}
+    <nav aria-label="Start here" class="grid sm:grid-cols-2 gap-3">
+      {{> start icon="car" href="book.html" title="Detail my car" text="Pick a package, see your price and book the time you want."}}
+      {{> start icon="boat" href="book.html?for=boat" title="Detail my boat" text="Get a guide price for your boat, then request your quote."}}
+      {{> start icon="canopy" href="power.html#quote" title="Power my event" text="Tell us what you want to run and for how long, and we’ll send you a quote."}}
+      {{> start icon="building" href="business.html" title="Take charge of my fleet" text="One visit and one quote for all your vehicles, at the office or on your estate."}}
     </nav>
   </div>
 </section>

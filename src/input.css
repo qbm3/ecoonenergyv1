@@ -198,8 +198,8 @@
     padding: 10px 0; font: 300 28px/1.1 var(--font-head); letter-spacing: -.02em; color: #000;
   }
   @media (min-width: 768px) { .flink { font-size: 38px; } }
-  .flink .ico { transition: transform .2s var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .flink:hover .ico { transform: translateX(-8px); } }
+  .flink > span { transition: transform .25s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .flink:hover > span { transform: translateX(12px); } }
 
   dialog.sheet { border: 0; padding: 0; margin: auto; inset: 0; position: fixed; background: transparent; max-width: 480px; width: calc(100% - 40px); max-height: calc(100dvh - 40px); }
   dialog.sheet::backdrop { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -255,8 +255,8 @@
   .rev.on, .rev.on.back { animation: fadein .2s ease both; }
   .menu, .menu.open, dialog.sheet > div, .reveal > * { transform: none; }
   @starting-style { .menu.open, dialog.sheet[open] > div { transform: none; } }
-  .zoom, .flink .ico, .row .arrow { transition: none; }
-  .ben:hover .zoom, .flink:hover .ico { transform: none; }
+  .zoom, .flink > span, .row .arrow { transition: none; }
+  .ben:hover .zoom, .flink:hover > span { transform: none; }
   .btn:active, .tab:active, .seg:active, .dseg:active, .ptab:active, .row-b:active, .sq:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -298,6 +298,19 @@ button[aria-busy="true"] { cursor: progress; opacity: .85; }
 .svcs { display: grid; gap: 6px; }
 .svc { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 6px; color: #fff; background: rgba(150,150,150,.22); transition: background-color .2s ease; }
 .svc:hover { background: rgba(150,150,150,.4); }
+
+/* The page that is open: white in the menu */
+.tab[aria-current], .tab.on, .svc[aria-current], .btn-go[aria-current] { background: #fff; color: #000; }
+.svc[aria-current] .text-green { color: #000; }
+.svc[aria-current] .lbl { color: #444; }
+.pix.btn-go[aria-current] { --pix-base: #fff; }
+
+/* Start cards: the whole card is the link, and its button turns green */
+.start { display: flex; flex-direction: column; gap: 36px; min-height: 300px; padding: 24px; border-radius: 18px; background: var(--color-d2); color: #fff; }
+.start .btn { align-self: flex-start; margin-top: auto; }
+.start .art { width: 78px; height: 54px; }
+@media (hover: hover) and (pointer: fine) { .start:hover .btn { background: var(--color-green); color: #000; } }
+.start:focus-visible .btn { background: var(--color-green); color: #000; }
 .svc .lbl { margin-left: auto; }
 .svc-name { font-size: 15px; }
 @media (min-width: 1024px) {
