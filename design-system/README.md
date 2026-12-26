@@ -72,7 +72,7 @@ Forms on `staging` finish in WhatsApp: they send nothing to the bookings sheet o
 | Subpage hero | `{{> hero}}` | Photo, heading, one line and one or two buttons, set at the top of the page file |
 | Fact list | `.facts` | Lines with a rule between them |
 | Price tables | `{{carprices}}`, `{{boatprices}}`, `{{repeatrates}}` | Launch prices from `config.js`, with the full price crossed out until the offer ends |
-| Choices | `{{choose:…}}`, `{{tick:…}}` | One answer, or several |
+| Choices | `{{choose:…}}`, `{{tick:…}}` | One answer, or several. End with `|pick-line` to keep every choice on one line |
 | Equipment list | `{{equipment:…}}` | Rows that open to ask how many and watts |
 | Coming-soon label | `{{soon}}` | Any service that is not open |
 | Start card | `{{> start}}` | Dot icon, title, one line and a button that turns green when the card is hovered |

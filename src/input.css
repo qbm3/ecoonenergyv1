@@ -324,6 +324,10 @@ button[aria-busy="true"] { cursor: progress; opacity: .85; }
 
 /* Choices that are real radio buttons and tick boxes, drawn like .dseg */
 .pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 6px; }
+/* Every choice on one line of its own width: two across on phones, four where there is room */
+.pick-line { grid-template-columns: repeat(2, 1fr); }
+.pick-line .dseg { white-space: nowrap; }
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) { .pick-line { grid-template-columns: repeat(4, 1fr); } }
 .pick-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
 label.dseg { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; min-height: 46px; height: auto; line-height: 1.2; }
 label.dseg input, .eq-name input { position: absolute; opacity: 0; pointer-events: none; }

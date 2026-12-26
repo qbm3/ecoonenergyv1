@@ -86,7 +86,7 @@ $$('[data-form]').forEach(form => {
   const note = $('[data-form-note]', form);
   const button = $('button[type="submit"]', form);
   const label = $('[data-submit-label]', form);
-  if (CONFIG.BY_WHATSAPP) label.textContent = 'Continue in WhatsApp';
+  if (CONFIG.BY_WHATSAPP && !('keepLabel' in form.dataset)) label.textContent = 'Continue in WhatsApp';
   watchForm(form);
 
   // "Say what" boxes appear only when "Other" is picked.

@@ -46,13 +46,13 @@ actions: <a class="btn btn-go" href="#quote">Request a quote</a><a class="btn bt
 <section id="quote" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10">
     <div class="flex flex-col gap-[22px]"><h2 class="hd h2">Get a quote for your fleet now</h2><p class="lead text-silver max-w-[520px]">Tell us how many vehicles you need us to care for. Estimates are welcome. We’ll reach out on WhatsApp with your quote, and provide all the support you may need.</p></div>
-    <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="quote" data-service="Business" novalidate>
-      {{choose:kind|Who is it for?|Company;Estate;Hotel or club;Marina;Dealer or rental;Family}}
-      {{input:company|Company, estate or family name|text||Please add a name.}}
+    <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="quote" data-service="Business" data-keep-label novalidate>
+      {{choose:kind|Who is it for?|Company;Estate;Club;Hotel;Marina;Car dealer;Rental;Family|pick-line}}
+      {{input:company|Business or family name|text||Please add a name.}}
       <fieldset><legend class="lab">How many of each?</legend><div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
         {{input:n_sedan|Saloons|number|0|}}{{input:n_suv|SUVs|number|0|}}{{input:n_van|Pickups and vans|number|0|}}{{input:n_bus|Buses|number|0|}}{{input:n_truck|Trucks|number|0|}}{{input:n_boat|Boats|number|0|}}
       </div></fieldset>
-      {{choose:often|How often?|Once;Weekly;Every 2 weeks;Monthly}}
+      {{choose:often|How often?|Once;Weekly;Every 2 weeks;Monthly|pick-line}}
       {{select:commit|Repeat care|Not now;Monthly;3 months;6 months;12 months}}
       <div class="grid sm:grid-cols-2 gap-4">
         {{select:area|Area|Ikoyi;Victoria Island;Lekki Phase 1;Lekki Phase 2}}
@@ -62,7 +62,7 @@ actions: <a class="btn btn-go" href="#quote">Request a quote</a><a class="btn bt
       {{input:rules|Site rules (optional)|text|For example: ID at the gate, no work before 9 AM|}}
       {{input:invoice|Invoice needs (optional)|text|For example: purchase order number|}}
       {{> contact}}
-      {{> submit button="Request a quote" small="Nothing to pay now."}}
+      {{> submit button="Get quote" small="Nothing to pay now. We’ll send your quote on WhatsApp."}}
     </form>
   </div>
 </section>

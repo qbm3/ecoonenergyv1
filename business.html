@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=22">
+  <link rel="stylesheet" href="assets/css/styles.css?v=23">
 </head>
 <body>
 <a href="#main" class="skip btn btn-go">Skip to content</a>
@@ -116,13 +116,13 @@
 <section id="quote" class="bg-d1 py-24 md:py-32 lg:py-[140px]">
   <div class="wrap grid lg:grid-cols-2 gap-10">
     <div class="flex flex-col gap-[22px]"><h2 class="hd h2">Get a quote for your fleet now</h2><p class="lead text-silver max-w-[520px]">Tell us how many vehicles you need us to care for. Estimates are welcome. We’ll reach out on WhatsApp with your quote, and provide all the support you may need.</p></div>
-    <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="quote" data-service="Business" novalidate>
-      <fieldset data-label="Who is it for?"><legend class="lab">Who is it for?</legend><div class="pick"><label class="dseg"><input type="radio" name="kind" value="Company" checked>Company</label><label class="dseg"><input type="radio" name="kind" value="Estate">Estate</label><label class="dseg"><input type="radio" name="kind" value="Hotel or club">Hotel or club</label><label class="dseg"><input type="radio" name="kind" value="Marina">Marina</label><label class="dseg"><input type="radio" name="kind" value="Dealer or rental">Dealer or rental</label><label class="dseg"><input type="radio" name="kind" value="Family">Family</label></div></fieldset>
-      <div><label class="lab" for="f-company">Company, estate or family name</label><input id="f-company" name="company" class="inp" type="text" autocomplete="organization" required><p class="err">Please add a name.</p></div>
+    <form class="bg-d2 rounded-[18px] p-5 md:p-8 flex flex-col gap-[22px]" data-form="quote" data-service="Business" data-keep-label novalidate>
+      <fieldset data-label="Who is it for?"><legend class="lab">Who is it for?</legend><div class="pick pick-line"><label class="dseg"><input type="radio" name="kind" value="Company" checked>Company</label><label class="dseg"><input type="radio" name="kind" value="Estate">Estate</label><label class="dseg"><input type="radio" name="kind" value="Club">Club</label><label class="dseg"><input type="radio" name="kind" value="Hotel">Hotel</label><label class="dseg"><input type="radio" name="kind" value="Marina">Marina</label><label class="dseg"><input type="radio" name="kind" value="Car dealer">Car dealer</label><label class="dseg"><input type="radio" name="kind" value="Rental">Rental</label><label class="dseg"><input type="radio" name="kind" value="Family">Family</label></div></fieldset>
+      <div><label class="lab" for="f-company">Business or family name</label><input id="f-company" name="company" class="inp" type="text" autocomplete="organization" required><p class="err">Please add a name.</p></div>
       <fieldset><legend class="lab">How many of each?</legend><div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
         <div><label class="lab" for="f-n_sedan">Saloons</label><input id="f-n_sedan" name="n_sedan" class="inp" type="number" placeholder="0" min="0" inputmode="numeric"></div><div><label class="lab" for="f-n_suv">SUVs</label><input id="f-n_suv" name="n_suv" class="inp" type="number" placeholder="0" min="0" inputmode="numeric"></div><div><label class="lab" for="f-n_van">Pickups and vans</label><input id="f-n_van" name="n_van" class="inp" type="number" placeholder="0" min="0" inputmode="numeric"></div><div><label class="lab" for="f-n_bus">Buses</label><input id="f-n_bus" name="n_bus" class="inp" type="number" placeholder="0" min="0" inputmode="numeric"></div><div><label class="lab" for="f-n_truck">Trucks</label><input id="f-n_truck" name="n_truck" class="inp" type="number" placeholder="0" min="0" inputmode="numeric"></div><div><label class="lab" for="f-n_boat">Boats</label><input id="f-n_boat" name="n_boat" class="inp" type="number" placeholder="0" min="0" inputmode="numeric"></div>
       </div></fieldset>
-      <fieldset data-label="How often?"><legend class="lab">How often?</legend><div class="pick"><label class="dseg"><input type="radio" name="often" value="Once" checked>Once</label><label class="dseg"><input type="radio" name="often" value="Weekly">Weekly</label><label class="dseg"><input type="radio" name="often" value="Every 2 weeks">Every 2 weeks</label><label class="dseg"><input type="radio" name="often" value="Monthly">Monthly</label></div></fieldset>
+      <fieldset data-label="How often?"><legend class="lab">How often?</legend><div class="pick pick-line"><label class="dseg"><input type="radio" name="often" value="Once" checked>Once</label><label class="dseg"><input type="radio" name="often" value="Weekly">Weekly</label><label class="dseg"><input type="radio" name="often" value="Every 2 weeks">Every 2 weeks</label><label class="dseg"><input type="radio" name="often" value="Monthly">Monthly</label></div></fieldset>
       <div><label class="lab" for="f-commit">Repeat care</label><select id="f-commit" name="commit" class="inp"><option>Not now</option><option>Monthly</option><option>3 months</option><option>6 months</option><option>12 months</option></select></div>
       <div class="grid sm:grid-cols-2 gap-4">
         <div><label class="lab" for="f-area">Area</label><select id="f-area" name="area" class="inp"><option>Ikoyi</option><option>Victoria Island</option><option>Lekki Phase 1</option><option>Lekki Phase 2</option></select></div>
@@ -137,9 +137,9 @@
             <div><label class="lab" for="f-email">Email</label><input id="f-email" name="email" class="inp" type="email" placeholder="you@example.com" autocomplete="email" required><p class="err">Please add a valid email.</p></div>
           </div>
       <div class="flex flex-col gap-3">
-            <button type="submit" class="btn btn-go w-full !h-14 !text-base"><span data-submit-label>Request a quote</span> <svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="submit" class="btn btn-go w-full !h-14 !text-base"><span data-submit-label>Get quote</span> <svg class="ico text-[14px]" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <p class="text-[15px] pay-note text-[#FF8A7D]" data-form-note role="status"></p>
-            <p class="text-[13px] leading-[1.6] text-silver">Nothing to pay now. We use your details only to answer this request. See our <a href="privacy.html" class="underline">privacy notice</a>.</p>
+            <p class="text-[13px] leading-[1.6] text-silver">Nothing to pay now. We’ll send your quote on WhatsApp. We use your details only to answer this request. See our <a href="privacy.html" class="underline">privacy notice</a>.</p>
           </div>
     </form>
   </div>
@@ -169,7 +169,6 @@
         <a class="flink" href="power.html"><span>Power</span> <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="flink" href="business.html"><span>For businesses</span> <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="flink" href="about.html"><span>About us</span> <svg class="ico text-lg" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <p class="text-[15px] leading-[1.9] mt-5">Coming soon: <a href="sense.html" class="hover:underline">Sense</a> · <a href="assist.html" class="hover:underline">Assist</a> · <a href="supply.html" class="hover:underline">Supply</a> · <a href="connect.html" class="hover:underline">Connect</a> · <a href="membership.html" class="hover:underline">Membership</a></p>
       </nav>
       <div class="lg:text-right text-sm leading-[1.8]">
         © 2026 Eco One<br>
@@ -222,10 +221,10 @@
   <symbol id="i-link" viewBox="0 0 20 20"><circle cx="2" cy="6" r="1.3"/><circle cx="2" cy="14" r="1.3"/><circle cx="6" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="14" cy="10" r="1.3"/><circle cx="18" cy="6" r="1.3"/><circle cx="18" cy="14" r="1.3"/></symbol>
 </svg>
 
-<script src="assets/js/config.js?v=22" defer></script>
-<script src="assets/js/main.js?v=22" defer></script>
-<script src="assets/js/forms.js?v=22" defer></script>
-<script src="assets/js/bubbles.js?v=22" defer></script>
-<script src="assets/js/pixels.js?v=22" defer></script>
+<script src="assets/js/config.js?v=23" defer></script>
+<script src="assets/js/main.js?v=23" defer></script>
+<script src="assets/js/forms.js?v=23" defer></script>
+<script src="assets/js/bubbles.js?v=23" defer></script>
+<script src="assets/js/pixels.js?v=23" defer></script>
 </body>
 </html>

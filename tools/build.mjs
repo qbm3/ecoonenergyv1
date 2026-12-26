@@ -8,7 +8,7 @@
      {{input:name|Label|type|placeholder|error}}   a form field (an error text makes it required)
      {{select:name|Label|One;Two}}  {{choose:name|Label|One;Two}}  {{tick:name|Label|One;Two}}
      {{carprices}}  {{boatprices}}  {{from:car|Basic}}   prices, read from assets/js/config.js
-     {{cards}}  {{footlinks}}      lists made from src/services.json */
+     {{cards}}      list made from src/services.json */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const services = JSON.parse(read('src/services.json'));
 const CONFIG = new Function('location', read('assets/js/config.js') + '\nreturn CONFIG;')({ hostname: '' });
-const VERSION = '22'; // raise this when styles.css or a script changes
+const VERSION = '23'; // raise this when styles.css or a script changes
 
 const VIEW = { car: '0 0 52 32', boat: '0 0 52 36', canopy: '0 0 52 36', building: '0 0 52 36', mail: '0 0 24 24', chev: '0 0 20 12', check: '0 0 20 16', drag: '0 0 28 12', wa: '0 0 24 24', ig: '0 0 24 24', phone: '0 0 24 24' };
 const icon = (name, cls = 'text-[14px]') => `<svg class="ico ${cls}" viewBox="${VIEW[name] || '0 0 20 20'}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -44,7 +44,7 @@ function input(name, label, type = 'text', hint = '', err = '') {
   return `<div><label class="lab" for="${id}">${label}</label>${tag}${err ? `<p class="err">${err}</p>` : ''}</div>`;
 }
 const select = (name, label, opts) => { const id = newId(name); return `<div><label class="lab" for="${id}">${label}</label><select id="${id}" name="${name}" class="inp">${opts.split(';').map(o => `<option>${o}</option>`).join('')}</select></div>`; };
-const choice = type => (name, label, opts) => `<fieldset data-label="${label}"><legend class="lab">${label}</legend><div class="pick">${opts.split(';').map((o, i) => `<label class="dseg"><input type="${type}" name="${name}" value="${o}"${type === 'radio' && !i ? ' checked' : ''}>${o}</label>`).join('')}</div></fieldset>`;
+const choice = type => (name, label, opts, cls = '') => `<fieldset data-label="${label}"><legend class="lab">${label}</legend><div class="pick ${cls}">${opts.split(';').map((o, i) => `<label class="dseg"><input type="${type}" name="${name}" value="${o}"${type === 'radio' && !i ? ' checked' : ''}>${o}</label>`).join('')}</div></fieldset>`;
 
 const equipment = list => `<div class="flex flex-col gap-1.5">${list.split(';').map(o => `<div class="eq"><label class="eq-name"><input type="checkbox" data-eq="${o}"><span>${o}</span></label><div class="eq-more"><label><span class="lab">How many</span><input class="inp" type="number" min="1" max="99" value="1" data-eq-qty></label><label><span class="lab">Watts each, if you know</span><input class="inp" type="number" min="1" placeholder="Optional" data-eq-watts></label></div></div>`).join('')}</div>`;
 
@@ -70,9 +70,8 @@ const cards = () => services.filter(s => !s.open).map(s => `<li class="w-[78%] s
           <span class="flex justify-between items-start"><span class="text-green flex">${icon(s.icon, 'text-2xl')}</span>${soon()}</span>
           <span class="block"><span class="hd !font-normal text-[23px] leading-[1.15] tracking-[-.015em] flex justify-between items-center gap-3">${s.name} ${icon('arrow')}</span><span class="block text-sm leading-normal text-grey mt-2.5">${s.line}</span></span>
         </a></li>`).join('\n        ');
-const footlinks = () => services.filter(s => !s.open).map(s => `<a href="${s.slug}.html" class="hover:underline">${s.name}</a>`).join(' · ');
 
-const MACROS = { icon, photo, input, select, choose: choice('radio'), tick: choice('checkbox'), equipment, carprices, boatprices, fleetcards, repeatcards, repeatrates, from, soon, cards, footlinks, go: () => arrow, v: () => VERSION };
+const MACROS = { icon, photo, input, select, choose: choice('radio'), tick: choice('checkbox'), equipment, carprices, boatprices, fleetcards, repeatcards, repeatrates, from, soon, cards, go: () => arrow, v: () => VERSION };
 
 function render(text, vars = {}) {
   const fill = t => t.replace(/\{\{([\w-]+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
